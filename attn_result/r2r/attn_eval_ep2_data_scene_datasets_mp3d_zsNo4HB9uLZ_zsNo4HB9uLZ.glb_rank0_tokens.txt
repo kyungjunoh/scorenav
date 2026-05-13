@@ -1,0 +1,22 @@
+episode_id: 2
+scene_id: data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Leave ▁the ▁bedroom ▁and ▁proceed ▁through ▁the ▁kitchen ▁into ▁the ▁sitting ▁room . ▁Navig ate ▁between ▁the ▁island ▁and ▁the ▁cou ch , ▁continue ▁past ▁the ▁black ▁cou ch , ▁and ▁come ▁to ▁a ▁stop . </s>
+
+[detokenized]
+Leave the bedroom and proceed through the kitchen into the sitting room. Navigate between the island and the couch, continue past the black couch, and come to a stop.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	bedroom:0.242198 the:0.147779 kitchen:0.120377 Leave:0.103080 couch,:0.070946 couch,:0.062355 stop.:0.051769 room.:0.048204 and:0.027882 and:0.023047
+1	5	kitchen:0.289227 through:0.150477 proceed:0.113573 Navigate:0.078650 couch,:0.053196 couch,:0.049906 and:0.034059 the:0.032126 the:0.029053 Leave:0.027624
+2	9	kitchen:0.480884 couch,:0.066155 stop.:0.058236 couch,:0.056646 Navigate:0.054518 the:0.047106 room.:0.046734 and:0.037256 through:0.035441 and:0.034244
+3	10	the:0.160602 through:0.132879 couch,:0.128321 the:0.093745 into:0.083824 couch,:0.050896 Navigate:0.050735 and:0.038497 the:0.035841 room.:0.028708
+4	13	couch,:0.227730 the:0.120676 and:0.109175 couch,:0.092636 room.:0.080324 and:0.069297 stop.:0.055264 and:0.053188 through:0.035508 island:0.030001
+5	17	a:0.145579 continue:0.126701 to:0.075723 kitchen:0.074631 black:0.071422 Navigate:0.068827 the:0.066810 bedroom:0.054147 come:0.034507 proceed:0.026246
+6	23	a:0.247093 continue:0.183658 to:0.077801 past:0.074351 between:0.073938 the:0.055904 bedroom:0.053593 come:0.038107 black:0.031913 the:0.027004
+7	25	a:0.200938 past:0.137822 come:0.121423 continue:0.112956 the:0.083918 to:0.081157 stop.:0.046022 between:0.044686 the:0.028869 couch,:0.027382
+8	0	to:0.439786 a:0.175767 the:0.073953 and:0.068954 continue:0.062251 past:0.056254 stop.:0.055227 couch,:0.024812 come:0.015861 and:0.010721

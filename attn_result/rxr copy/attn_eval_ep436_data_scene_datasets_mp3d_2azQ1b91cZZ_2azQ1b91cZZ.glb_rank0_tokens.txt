@@ -1,0 +1,32 @@
+episode_id: 436
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 54098
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁will ▁start ▁by ▁fac ing ▁the ▁pool ▁table . ▁On ▁the ▁left ▁side ▁of ▁the ▁pool ▁table ▁there ▁is ▁a ▁large ▁opening . ▁Walk ▁towards ▁the ▁opening . ▁Once ▁you ▁are ▁inside ▁you ▁will ▁see ▁the ▁living ▁room ▁on ▁your ▁left ▁and ▁lounge ▁area ▁on ▁your ▁right . ▁Just ▁ahead ▁of ▁you ▁there ' s ▁an ▁ar ched ▁opening . ▁Walk ▁towards ▁that . ▁Once ▁you ▁are ▁here ▁you ▁will ▁see ▁a ▁round ▁til ed ▁floor s . ▁Take ▁a ▁step ▁to ▁the ▁right ▁you ▁will ▁see ▁the ▁stair case ▁on ▁your ▁right ▁and ▁just ▁next ▁to ▁the ▁stair case ▁there ▁is ▁an ▁opening . ▁Walk ▁inside ▁the ▁opening . ▁You ▁will ▁see ▁another ▁round ▁area . ▁Exact ly ▁in ▁front ▁of ▁you ▁there ▁is ▁an ▁ar ched ▁opening ▁that ▁lead ▁to ▁a ▁bedroom . ▁Walk ▁towards ▁the ▁opening ▁and ▁inside ▁the ▁bedroom . ▁Continue ▁to ▁walk ▁forward ▁pas sing ▁the ▁bed ▁and ▁towards ▁a ▁n arrow ▁opening . ▁Here ▁you ▁will ▁see ▁an ▁empty ▁close t ▁and ▁you ' re ▁done . </s>
+
+[detokenized]
+You will start by facing the pool table. On the left side of the pool table there is a large opening. Walk towards the opening. Once you are inside you will see the living room on your left and lounge area on your right. Just ahead of you there's an arched opening. Walk towards that. Once you are here you will see a round tiled floors. Take a step to the right you will see the staircase on your right and just next to the staircase there is an opening. Walk inside the opening. You will see another round area. Exactly in front of you there is an arched opening that lead to a bedroom. Walk towards the opening and inside the bedroom. Continue to walk forward passing the bed and towards a narrow opening. Here you will see an empty closet and you're done.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	3	left:0.323492 Walk:0.178976 towards:0.092082 the:0.082033 opening.:0.064828 side:0.022018 bedroom.:0.010648 On:0.007704 staircase:0.007280 arched:0.007266
+1	5	the:0.117960 table:0.111164 Once:0.078863 facing:0.076520 side:0.035863 opening.:0.029245 tiled:0.026438 arched:0.023369 floors.:0.019165 pool:0.018002
+2	10	opening.:0.092716 the:0.078028 inside:0.073705 table:0.053700 ahead:0.053102 your:0.049449 facing:0.041051 opening.:0.033730 see:0.031189 will:0.026185
+3	14	Walk:0.139828 see:0.105267 and:0.096268 ahead:0.084534 staircase:0.064766 right.:0.043911 the:0.027557 closet:0.017823 bedroom.:0.015840 arched:0.015467
+4	15	towards:0.110277 Walk:0.105571 Just:0.096371 lounge:0.055151 see:0.043124 ahead:0.037286 your:0.033141 step:0.026293 staircase:0.025193 closet:0.024810
+5	20	arched:0.093137 see:0.075386 Walk:0.061064 towards:0.056308 that.:0.046062 an:0.042026 a:0.031564 will:0.031386 there's:0.029325 Take:0.026613
+6	21	Take:0.116251 the:0.103146 a:0.099466 to:0.096922 right:0.067641 Once:0.065856 left:0.035611 that.:0.024308 side:0.021791 narrow:0.021044
+7	26	floors.:0.138047 closet:0.052711 see:0.052578 tiled:0.048609 step:0.047646 a:0.041497 an:0.037072 empty:0.034159 you:0.031202 left:0.030649
+8	28	right:0.169004 the:0.137613 to:0.098001 left:0.066597 Take:0.036093 left:0.028501 you:0.027790 the:0.017686 table:0.015598 staircase:0.015271
+9	33	another:0.111611 to:0.108631 Walk:0.083380 next:0.070741 round:0.070283 passing:0.029055 closet:0.026509 the:0.020904 area.:0.020659 empty:0.018851
+10	35	right:0.230779 a:0.068433 you:0.042867 see:0.041764 to:0.040125 will:0.033393 arched:0.032843 Exactly:0.027598 you:0.023947 pool:0.023811
+11	37	Exactly:0.185201 opening:0.054514 the:0.035646 will:0.034007 is:0.033458 passing:0.032632 there:0.032156 opening.:0.025916 right:0.024941 you:0.021172
+12	42	front:0.154852 Walk:0.095061 in:0.071614 closet:0.063285 Exactly:0.061766 an:0.055196 the:0.042198 empty:0.034672 passing:0.033016 towards:0.032016
+13	45	front:0.189394 opening:0.105416 passing:0.075702 in:0.075104 closet:0.048204 to:0.044243 next:0.039096 the:0.035265 a:0.031994 bedroom.:0.027686
+14	46	and:0.183539 passing:0.116218 to:0.103297 bedroom.:0.064234 a:0.051770 the:0.051186 front:0.047176 in:0.043309 closet:0.023336 there's:0.021241
+15	48	inside:0.305690 and:0.120010 passing:0.078741 an:0.052990 the:0.043172 closet:0.040950 empty:0.030615 staircase:0.020152 opening.:0.019354 see:0.018297
+16	50	forward:0.140841 bed:0.091984 and:0.062475 closet:0.048279 a:0.047049 the:0.045195 bedroom.:0.044820 Continue:0.040541 an:0.039338 your:0.038626
+17	53	towards:0.179028 empty:0.165004 closet:0.140929 Continue:0.059673 that.:0.019197 a:0.019155 there's:0.017281 opening.:0.014032 right.:0.013891 floors.:0.011202
+18	0	an:0.142125 will:0.129659 opening.:0.088350 closet:0.082731 see:0.081740 you're:0.062268 a:0.058190 you:0.044608 narrow:0.028507 towards:0.026099

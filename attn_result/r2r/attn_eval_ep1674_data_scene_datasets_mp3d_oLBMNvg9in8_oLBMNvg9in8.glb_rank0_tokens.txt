@@ -1,0 +1,25 @@
+episode_id: 1674
+scene_id: data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Walk ▁up ▁the ▁stair s ▁and ▁make ▁a ▁sharp ▁turn ▁left . ▁Walk ▁up ▁the ▁stair s ▁and ▁turn ▁left . ▁Stop ▁at ▁the ▁bottom ▁of ▁the ▁stair s . </s>
+
+[detokenized]
+Walk up the stairs and make a sharp turn left. Walk up the stairs and turn left. Stop at the bottom of the stairs.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	6	left.:0.282223 stairs:0.099855 Walk:0.090605 turn:0.078466 sharp:0.075749 make:0.073101 the:0.048931 left.:0.038067 stairs.:0.037265 and:0.029903
+2	8	left.:0.240089 turn:0.158122 stairs:0.154477 the:0.096478 left.:0.051775 up:0.042345 stairs.:0.032823 and:0.032696 make:0.032421 Stop:0.030340
+3	12	Walk:0.313650 turn:0.151437 turn:0.110880 left.:0.095878 left.:0.075999 stairs:0.035765 the:0.031375 the:0.017456 stairs.:0.017101 bottom:0.016911
+4	13	at:0.165688 turn:0.156493 Walk:0.118569 the:0.089757 left.:0.085224 of:0.062102 stairs:0.061884 stairs:0.058544 a:0.038595 stairs.:0.020143
+5	14	left.:0.132905 left.:0.128495 Walk:0.097308 Stop:0.096030 the:0.077344 stairs:0.075081 and:0.074791 sharp:0.067838 stairs.:0.059714 turn:0.056156
+6	17	left.:0.223982 Walk:0.177883 turn:0.142679 sharp:0.092323 stairs:0.055113 Stop:0.049939 stairs.:0.045351 the:0.040542 and:0.036243 left.:0.035984
+7	18	turn:0.265457 left.:0.104360 the:0.097900 Walk:0.096431 at:0.090386 stairs:0.073726 make:0.054175 of:0.036676 a:0.033188 left.:0.030569
+8	20	Walk:0.176778 left.:0.141686 turn:0.104055 left.:0.101593 turn:0.090103 Stop:0.085655 stairs:0.081907 stairs.:0.078996 and:0.033136 and:0.025083
+9	22	turn:0.260285 left.:0.164418 Walk:0.148780 stairs.:0.050474 up:0.044818 stairs:0.043437 left.:0.035293 a:0.034381 and:0.032389 sharp:0.023824
+10	24	turn:0.259716 Walk:0.176378 at:0.079231 sharp:0.071340 the:0.052837 left.:0.052520 up:0.039451 stairs:0.038835 bottom:0.036539 stairs.:0.033765
+11	26	turn:0.299357 left.:0.275586 Stop:0.071243 stairs.:0.057914 and:0.049876 left.:0.045718 Walk:0.043720 a:0.038218 sharp:0.036653 and:0.033848
+12	0	stairs.:0.454536 left.:0.154673 bottom:0.100120 of:0.088670 the:0.081398 a:0.078132 at:0.024112 turn:0.010129 left.:0.002381 and:0.002246

@@ -1,0 +1,38 @@
+episode_id: 312
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 103179
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁in ▁a ▁family ▁room ▁type ▁area . ▁Fac ing ▁out ▁into ▁the ▁back yard , ▁turn ▁180 ▁degree s ▁and ▁walk ▁right ▁between ▁the ▁coffee ▁table ▁and ▁the ▁fire place ▁and ▁walk ▁straight ▁ahead ▁under ▁the ▁brown ▁wood en ▁ar ch ▁in ▁front ▁of ▁you . ▁Once ▁you ▁are ▁through ▁the ▁ar ch , ▁turn ▁right . ▁You ▁will ▁be ▁next ▁to ▁a ▁sin k ▁on ▁your ▁left ▁with ▁several ▁micro wa ves ▁and ▁a ▁to a ster ▁oven . ▁Keep ▁walking ▁straight ▁through ▁the ▁open ▁wood en ▁door s , ▁past ▁both ▁door s , ▁keep ▁going ▁through ▁the ▁third ▁door ▁till ▁you ▁reach ▁the ▁room ▁with ▁the ▁small ▁window ▁on ▁the ▁wall ▁directly ▁in ▁front ▁of ▁you ▁and ▁a ▁light ▁hang ing ▁down . ▁You ▁can ▁go ▁right ▁or ▁left , ▁go ▁left . ▁Once ▁you ▁go ▁left , ▁the ▁first ▁door ▁on ▁your ▁left ▁is ▁a ▁bathroom , ▁walk ▁into ▁the ▁bathroom . ▁Stand ▁in ▁front ▁of ▁the ▁sin k . ▁You ' re ▁here </s>
+
+[detokenized]
+You are in a family room type area. Facing out into the backyard, turn 180 degrees and walk right between the coffee table and the fireplace and walk straight ahead under the brown wooden arch in front of you. Once you are through the arch, turn right. You will be next to a sink on your left with several microwaves and a toaster oven. Keep walking straight through the open wooden doors, past both doors, keep going through the third door till you reach the room with the small window on the wall directly in front of you and a light hanging down. You can go right or left, go left. Once you go left, the first door on your left is a bathroom, walk into the bathroom. Stand in front of the sink. You're here
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	180:0.336640 turn:0.188602 degrees:0.070658 out:0.056042 left.:0.030513 and:0.026947 backyard,:0.022323 doors,:0.015400 and:0.011080 your:0.010427
+1	7	fireplace:0.257212 straight:0.167776 coffee:0.057008 arch,:0.036236 sink.:0.024457 the:0.023100 arch:0.022903 you:0.022627 Once:0.014617 under:0.013360
+2	9	through:0.185516 the:0.114505 sink.:0.054812 left.:0.045860 you:0.044926 the:0.031738 ahead:0.022970 brown:0.022891 or:0.020493 bathroom,:0.019692
+3	13	right.:0.212236 arch,:0.111566 with:0.089121 through:0.083496 turn:0.069202 and:0.051018 or:0.048784 are:0.025333 next:0.024311 the:0.023570
+4	15	sink:0.101420 Once:0.095264 sink.:0.095045 of:0.087187 are:0.053199 right.:0.043323 microwaves:0.037331 doors,:0.036778 walking:0.033122 straight:0.031147
+5	19	next:0.083591 Keep:0.076853 straight:0.066462 doors,:0.062645 you.:0.060397 bathroom,:0.054610 bathroom.:0.049758 walking:0.049362 sink.:0.042442 sink:0.042419
+6	21	sink.:0.118090 straight:0.091516 of:0.069287 bathroom.:0.057260 bathroom,:0.054558 doors,:0.047441 toaster:0.034719 you.:0.034403 Stand:0.033653 walking:0.028543
+7	22	right.:0.085280 turn:0.056912 bathroom.:0.045573 arch,:0.041642 sink.:0.037284 a:0.037036 You:0.034826 doors,:0.034526 are:0.032414 of:0.030157
+8	25	of:0.132108 walking:0.068244 you.:0.064324 bathroom.:0.061906 sink:0.052511 sink.:0.047802 toaster:0.038815 are:0.036986 bathroom,:0.035982 oven.:0.032730
+9	26	right.:0.342480 oven.:0.096240 arch,:0.074697 turn:0.072591 a:0.065269 fireplace:0.057830 coffee:0.026934 microwaves:0.024772 to:0.020010 sink:0.019394
+10	29	walking:0.201570 Keep:0.139427 are:0.106804 you.:0.040904 left:0.029414 left.:0.025520 you:0.023053 door:0.021583 sink.:0.020827 the:0.020811
+11	32	are:0.136935 Keep:0.092147 bathroom.:0.073333 straight:0.064790 walking:0.051356 through:0.045692 doors,:0.042597 area.:0.040432 through:0.040243 bathroom,:0.035258
+12	35	straight:0.157242 Keep:0.080513 bathroom.:0.063747 through:0.047115 bathroom,:0.043312 walking:0.039064 till:0.038341 sink.:0.036905 third:0.034008 are:0.033061
+13	38	straight:0.169646 going:0.090135 keep:0.077822 past:0.072503 bathroom,:0.059771 sink.:0.058184 bathroom.:0.052890 third:0.050532 till:0.034853 go:0.029352
+14	40	left:0.291234 both:0.104426 going:0.081641 right:0.057082 keep:0.054891 third:0.049516 go:0.036053 past:0.030427 through:0.022630 left,:0.020294
+15	43	left:0.205774 going:0.133975 third:0.116272 through:0.060913 down.:0.059691 keep:0.058540 sink.:0.039574 you:0.031246 straight:0.030800 till:0.027069
+16	44	through:0.187435 go:0.079242 keep:0.052740 going:0.045751 left,:0.042846 you:0.040697 or:0.037274 can:0.034251 bathroom,:0.028542 straight:0.028499
+17	47	you:0.198008 go:0.122000 left,:0.075828 left,:0.075510 through:0.059650 go:0.050954 bathroom,:0.030513 sink.:0.027008 you.:0.022210 bathroom.:0.020306
+18	50	you:0.291452 go:0.138129 left,:0.077320 left.:0.049919 through:0.033106 sink.:0.032378 left,:0.029673 reach:0.029130 left:0.028460 your:0.025892
+19	51	you:0.135707 left,:0.114091 go:0.108650 left.:0.076808 go:0.073914 bathroom,:0.042888 window:0.029699 till:0.027881 reach:0.027716 sink.:0.023133
+20	56	left,:0.183070 go:0.181799 left.:0.077321 you:0.060344 go:0.048368 bathroom,:0.034622 Once:0.031576 sink.:0.028355 left:0.024529 the:0.022851
+21	58	left,:0.236027 Once:0.120934 go:0.109356 you:0.090063 sink.:0.052686 the:0.045436 left:0.039563 bathroom,:0.024321 the:0.021242 left,:0.018838
+22	61	first:0.149667 the:0.137897 left,:0.110623 left:0.077095 sink.:0.076045 is:0.072427 the:0.048566 bathroom,:0.045690 left.:0.043458 the:0.031405
+23	64	first:0.416620 of:0.094988 the:0.079195 front:0.077272 sink.:0.063164 in:0.059143 is:0.040469 a:0.028347 bathroom,:0.018840 go:0.017000
+24	65	first:0.366765 of:0.083118 a:0.079080 front:0.074144 in:0.072411 bathroom,:0.055936 sink.:0.050410 the:0.045457 left.:0.022591 door:0.021196

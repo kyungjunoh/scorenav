@@ -1,0 +1,27 @@
+episode_id: 521
+scene_id: data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Walk ▁past ▁the ▁chair ▁and ▁up ▁the ▁stair s . ▁Walk ▁down ▁the ▁hall ▁way ▁and ▁up ▁the ▁stair s . ▁Stop ▁in ▁the ▁first ▁door way ▁on ▁the ▁right . </s>
+
+[detokenized]
+Walk past the chair and up the stairs. Walk down the hall way and up the stairs. Stop in the first doorway on the right.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	6	past:0.336430 up:0.187546 doorway:0.093133 stairs.:0.070729 right.:0.058917 and:0.058468 stairs.:0.035493 Walk:0.022119 the:0.021076 Stop:0.017339
+2	9	past:0.279525 stairs.:0.114072 chair:0.084316 right.:0.068401 doorway:0.066995 the:0.058483 stairs.:0.058036 the:0.033563 the:0.028095 way:0.025435
+3	12	right.:0.160041 stairs.:0.084942 the:0.075587 down:0.074841 Walk:0.062150 stairs.:0.058733 the:0.055718 the:0.052545 Walk:0.046378 Stop:0.045513
+4	10	stairs.:0.319079 the:0.116942 Walk:0.091353 the:0.084225 chair:0.071654 right.:0.071235 stairs.:0.048871 way:0.026390 and:0.025481 and:0.024782
+5	14	stairs.:0.252037 the:0.139432 Walk:0.126662 past:0.096334 and:0.078096 stairs.:0.063961 Walk:0.049323 up:0.045096 right.:0.043580 chair:0.041437
+6	19	the:0.181862 stairs.:0.176507 Walk:0.171197 up:0.126792 Walk:0.093708 way:0.040027 hall:0.031690 and:0.029932 the:0.029308 past:0.026773
+7	11	stairs.:0.314543 up:0.111667 Walk:0.107790 the:0.106941 the:0.086084 chair:0.061232 Walk:0.049110 and:0.035004 past:0.026915 and:0.026169
+8	31	past:0.149585 stairs.:0.144287 down:0.094474 the:0.088232 up:0.074261 chair:0.066764 the:0.053918 the:0.047340 right.:0.038685 Walk:0.034818
+9	33	stairs.:0.225264 right.:0.097473 up:0.089814 and:0.077614 the:0.074592 chair:0.057781 Walk:0.052380 the:0.042974 and:0.033130 past:0.031835
+10	29	stairs.:0.252770 Walk:0.165309 the:0.101924 past:0.081352 way:0.061154 the:0.047352 chair:0.041445 up:0.040043 and:0.036447 and:0.029918
+11	37	stairs.:0.247729 Walk:0.157086 up:0.101323 the:0.096935 the:0.065918 chair:0.046989 way:0.042445 down:0.038570 and:0.035190 and:0.035122
+12	20	down:0.129859 the:0.102295 way:0.086597 stairs.:0.078371 stairs.:0.059003 Walk:0.053980 in:0.052813 right.:0.051201 hall:0.050728 chair:0.047221
+13	42	stairs.:0.201537 chair:0.184245 the:0.142030 up:0.082806 Walk:0.062125 the:0.058105 up:0.045320 and:0.038263 right.:0.033400 stairs.:0.029991
+14	24	stairs.:0.254775 chair:0.138398 and:0.089171 up:0.085072 the:0.067065 Walk:0.059628 past:0.051643 down:0.048376 way:0.047861 and:0.038224

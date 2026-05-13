@@ -1,0 +1,19 @@
+episode_id: 5
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 72546
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Okay ▁right ▁now ▁you ▁are ▁fac ing ▁the ▁black ▁ra iling . ▁Turn ▁slightly ▁left ▁and ▁climb ▁down ▁the ▁stair s . ▁Once ▁you ▁climb ▁down ▁the ▁stair s , ▁turn ▁slightly ▁to ▁your ▁right ▁and ▁you ▁see ▁one ▁open ▁door ▁in ▁front ▁of ▁you ▁to ▁the ▁right . ▁Walk ▁straight ▁towards ▁that ▁open ▁door . ▁Now ▁turn ▁slightly ▁to ▁your ▁right ▁and ▁you ▁see ▁a ▁she lv es ▁in ▁front ▁of ▁you ▁with ▁books . ▁Walk ▁straight ▁towards ▁that ▁she lv es ▁and ▁stop ▁near ▁the ▁sorry ▁in ▁front ▁of ▁the ▁she lf . ▁That ▁is ▁the ▁end ▁point . </s>
+
+[detokenized]
+Okay right now you are facing the black railing. Turn slightly left and climb down the stairs. Once you climb down the stairs, turn slightly to your right and you see one open door in front of you to the right. Walk straight towards that open door. Now turn slightly to your right and you see a shelves in front of you with books. Walk straight towards that shelves and stop near the sorry in front of the shelf. That is the end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	3	left:0.480969 slightly:0.077875 right:0.077266 Turn:0.047046 shelves:0.022693 railing.:0.017566 books.:0.017408 and:0.016894 facing:0.016066 the:0.015643
+1	5	right:0.213518 right.:0.094756 you:0.084969 left:0.078646 turn:0.068649 Turn:0.029761 are:0.028111 shelves:0.027435 shelf.:0.026446 shelves:0.026252
+2	10	you:0.184944 right:0.114454 and:0.089262 shelf.:0.064497 that:0.054473 straight:0.049600 to:0.030224 left:0.028066 is:0.024326 of:0.024267
+3	15	straight:0.268074 stop:0.085348 towards:0.075126 of:0.072145 shelf.:0.050870 in:0.048622 the:0.041679 near:0.035250 stairs.:0.034793 front:0.028709
+4	16	straight:0.249941 stop:0.110746 towards:0.079449 shelf.:0.062842 near:0.060818 the:0.045393 in:0.037196 stairs.:0.035743 that:0.033650 slightly:0.029911
+5	0	near:0.177703 of:0.159574 that:0.093948 That:0.065201 in:0.047635 front:0.042848 shelf.:0.038547 the:0.034931 straight:0.034317 you:0.028361

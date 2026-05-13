@@ -1,0 +1,30 @@
+episode_id: 119
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 384
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ' re ▁fac ing ▁to ▁the ▁curta ins . ▁Turn ▁around , ▁walk ▁towards ▁the ▁mirror . ▁Turn ▁right , ▁walk ▁out ▁of ▁the ▁room . ▁You ▁have ▁the ▁bed ▁in ▁front ▁of ▁you , ▁walk ▁straight ▁and ▁exit ▁the ▁room . ▁Continue ▁straight ▁into ▁the ▁passage , ▁where ▁you ▁can ▁see ▁stair s ▁on ▁your ▁left . ▁Walk ▁to ▁the ▁stair s . ▁Go ▁up ▁the ▁stair s ▁and ▁stop ▁right ▁below ▁the ▁cand le ▁holder . ▁It ▁is ▁your ▁destination . </s>
+
+[detokenized]
+You're facing to the curtains. Turn around, walk towards the mirror. Turn right, walk out of the room. You have the bed in front of you, walk straight and exit the room. Continue straight into the passage, where you can see stairs on your left. Walk to the stairs. Go up the stairs and stop right below the candle holder. It is your destination.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	around,:0.475753 Turn:0.149084 curtains.:0.061692 room.:0.033075 left.:0.031793 stairs.:0.031360 holder.:0.029354 destination.:0.028729 room.:0.027117 right,:0.024139
+1	5	right,:0.300701 of:0.065163 Turn:0.061883 bed:0.046382 You're:0.042421 destination.:0.036035 mirror.:0.033589 the:0.021186 stairs.:0.020172 you,:0.020009
+2	7	you,:0.181236 walk:0.156571 bed:0.079464 the:0.053048 mirror.:0.039857 stairs:0.035512 left.:0.031901 Continue:0.029483 passage,:0.024572 stairs.:0.024280
+3	10	straight:0.174812 walk:0.158931 you,:0.068939 room.:0.056692 passage,:0.045186 stairs:0.044180 You're:0.040491 Continue:0.028751 and:0.027828 stairs.:0.027014
+4	11	exit:0.179838 straight:0.137604 mirror.:0.045180 the:0.042080 walk:0.040939 stairs:0.040605 passage,:0.039674 left.:0.037149 the:0.029496 your:0.025382
+5	16	where:0.210290 passage,:0.122303 left.:0.097527 into:0.083871 your:0.054493 Continue:0.052765 room.:0.047620 on:0.044671 stairs:0.043055 stairs.:0.032895
+6	17	Continue:0.194765 straight:0.180836 your:0.076019 passage,:0.058456 stairs.:0.055994 left.:0.048127 stairs:0.045359 where:0.032661 room.:0.031488 the:0.029809
+7	19	Walk:0.207487 stairs:0.109739 Continue:0.081479 see:0.064097 passage,:0.062444 up:0.051403 the:0.045428 straight:0.045236 stairs.:0.044679 Go:0.035937
+8	22	Walk:0.262460 stairs:0.095209 where:0.084288 below:0.063795 the:0.061025 up:0.049074 Go:0.041753 see:0.039701 Continue:0.036350 holder.:0.029823
+9	24	your:0.115671 You're:0.093424 you:0.057396 left.:0.056773 stairs:0.040751 curtains.:0.036160 passage,:0.035854 room.:0.034556 around,:0.031022 room.:0.030508
+10	28	the:0.132201 stairs:0.086001 the:0.079075 holder.:0.075369 stairs.:0.065207 on:0.057087 below:0.035433 candle:0.029769 your:0.028138 right,:0.025976
+11	31	holder.:0.131941 the:0.090782 stop:0.087307 below:0.081376 stairs:0.056503 the:0.050595 stairs.:0.049208 to:0.045234 Go:0.025728 right,:0.024448
+12	33	Go:0.146458 stairs:0.122189 holder.:0.109429 up:0.097385 below:0.081759 right:0.060190 the:0.056804 the:0.045650 stop:0.033551 right,:0.023233
+13	36	stop:0.240547 Go:0.152615 below:0.120497 right:0.077675 up:0.047529 your:0.039911 stairs:0.032841 room.:0.019239 holder.:0.018477 the:0.016558
+14	37	stop:0.473810 right:0.150798 your:0.040636 below:0.039744 left.:0.025536 room.:0.024584 mirror.:0.019871 on:0.018063 curtains.:0.012167 holder.:0.011284
+15	40	stop:0.240668 right:0.211818 up:0.064738 below:0.062271 stairs:0.049899 the:0.046776 your:0.028310 room.:0.025858 facing:0.019662 mirror.:0.018963
+16	0	the:0.252770 holder.:0.227571 right:0.185565 stop:0.089019 below:0.078285 room.:0.023019 walk:0.017812 destination.:0.017107 towards:0.014585 Turn:0.012914

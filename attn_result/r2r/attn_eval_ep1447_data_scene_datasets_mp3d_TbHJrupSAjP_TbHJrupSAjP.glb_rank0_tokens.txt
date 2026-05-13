@@ -1,0 +1,16 @@
+episode_id: 1447
+scene_id: data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Walk ▁into ▁the ▁hall ▁ahead . ▁Walk ▁down ▁the ▁flight ▁of ▁stair s ▁with ▁an ▁ir on ▁ra iling . ▁Continue ▁to ▁the ▁bottom ▁of ▁the ▁stair s ▁and ▁stop ▁near ▁the ▁ben ch ▁at ▁the ▁bottom ▁next ▁to ▁a ▁closed ▁door . </s>
+
+[detokenized]
+Walk into the hall ahead. Walk down the flight of stairs with an iron railing. Continue to the bottom of the stairs and stop near the bench at the bottom next to a closed door.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	9	ahead.:0.153511 the:0.153140 hall:0.147707 bench:0.085345 into:0.075012 closed:0.030231 railing.:0.030176 the:0.029963 bottom:0.029209 door.:0.027687
+2	10	hall:0.355398 stairs:0.198843 the:0.101455 railing.:0.042556 stairs:0.031140 iron:0.026413 bench:0.021521 door.:0.017386 down:0.016857 Walk:0.014941
+3	17	stairs:0.334915 railing.:0.212822 Walk:0.087479 ahead.:0.072614 iron:0.053781 flight:0.045206 down:0.040106 into:0.029343 hall:0.018534 bench:0.015855

@@ -1,0 +1,20 @@
+episode_id: 6
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 75244
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁We ▁start ▁off ▁looking ▁into ▁an ▁open ▁ar ch way ▁down ▁a ▁flight ▁of ▁stair s . ▁Take ▁a ▁step ▁down ▁to ▁the ▁bottom ▁step . ▁Take ▁the ▁open ▁door way ▁to ▁the ▁right . ▁You ▁will ▁now ▁see ▁a ▁circular ▁rug ▁on ▁the ▁floor . ▁Take ▁a ▁step ▁on to ▁the ▁circular ▁rug . ▁And ▁take ▁one ▁more ▁step ▁past ▁the ▁circular ▁rug ▁right ▁in ▁front ▁of ▁the ▁books . ▁You ' ll ▁see ▁a ▁glob e ▁on ▁the ▁left . ▁You ' re ▁done . </s>
+
+[detokenized]
+We start off looking into an open archway down a flight of stairs. Take a step down to the bottom step. Take the open doorway to the right. You will now see a circular rug on the floor. Take a step onto the circular rug. And take one more step past the circular rug right in front of the books. You'll see a globe on the left. You're done.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	to:0.184837 Take:0.100694 step:0.058442 to:0.046847 the:0.038742 rug.:0.032496 books.:0.032468 the:0.030997 a:0.030074 floor.:0.024414
+1	7	flight:0.174982 to:0.158331 step.:0.072564 down:0.065712 doorway:0.052934 circular:0.026731 see:0.022669 rug.:0.020692 books.:0.018762 open:0.017827
+2	8	right.:0.159646 the:0.105144 to:0.052677 Take:0.037542 a:0.033912 You:0.028315 Take:0.026498 down:0.025923 You'll:0.025299 globe:0.024514
+3	11	Take:0.313052 see:0.067832 a:0.040634 front:0.038213 see:0.032714 of:0.032315 in:0.030523 You'll:0.029430 on:0.028187 rug:0.024142
+4	15	left.:0.207665 take:0.105952 past:0.091200 right.:0.077821 one:0.071797 Take:0.034633 onto:0.032964 on:0.027669 down:0.027170 archway:0.026510
+5	18	more:0.299590 right:0.088669 take:0.081518 see:0.046760 one:0.046758 left.:0.042033 past:0.028977 a:0.025024 globe:0.024408 on:0.023941
+6	0	right:0.275081 globe:0.128883 of:0.071892 more:0.066027 see:0.054179 one:0.043650 take:0.041480 front:0.031078 down:0.022753 left.:0.022650

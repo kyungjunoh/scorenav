@@ -53,11 +53,21 @@ import torch.distributed as distr
 import gzip
 import json
 from copy import deepcopy
+from contextlib import contextmanager
 from torch.cuda.amp import autocast, GradScaler
 from vlnce_baselines.common.ops import pad_tensors_wgrad, gen_seq_masks
 from torch.nn.utils.rnn import pad_sequence
 import cv2
 from collections import OrderedDict
+try:
+    from vlnce_baselines.models.etp.scoring_reranker import ScoringReranker, ScoringRerankerConfig
+    from vlnce_baselines.models.etp.scoring_head import ScoringHead
+except Exception as _sh_import_err:
+    print(f"[SH] import error: {_sh_import_err}", flush=True)
+    import traceback; traceback.print_exc()
+    ScoringReranker = None
+    ScoringRerankerConfig = None
+    ScoringHead = None
 
 @baseline_registry.register_trainer(name="SS-ETP-R1")
 class RLTrainer(BaseVLNCETrainer):
@@ -65,6 +75,209 @@ class RLTrainer(BaseVLNCETrainer):
         super().__init__(config)
         self.max_len = int(config.IL.max_traj_len) #  * 0.97 transfered gt path got 0.96 spl
         self.illegal_episodes_count = 0
+        self.scoring_reranker = None
+        self.scoring_head = None
+        self.sh_optimizer = None
+        # ── Joint Score FT (J1 experiment) ──────────────────────────────────
+        self.teacher_vln_bert = None
+        self.joint_optimizer = None    # per-module-LR optimizer
+        self._joint_ft_mode = False    # True when JOINT_SCORE_FT=True
+        self._joint_train_iter = 0     # tracks steps for beta/alpha scheduling
+        self._init_scoring_reranker()
+
+    @staticmethod
+    def _cfg_get(cfg, name, default=None):
+        try:
+            return getattr(cfg, name)
+        except Exception:
+            return default
+
+    @staticmethod
+    def _unwrap_net(policy):
+        net = getattr(policy, "net", policy)
+        return net.module if hasattr(net, "module") else net
+
+    @staticmethod
+    @contextmanager
+    def _maybe_train_mode(net, enable):
+        if not enable:
+            with torch.no_grad():
+                yield
+            return
+        was_training = net.training
+        net.train()
+        try:
+            yield
+        finally:
+            if not was_training:
+                net.eval()
+
+    def _get_cfg(self, node, name, default):
+        try:
+            return getattr(node, name)
+        except Exception:
+            return default
+
+    def _init_scoring_reranker(self):
+        """Initialize ScoringHead reranker from config.MODEL.WM if present."""
+        self.scoring_reranker = None
+        if ScoringReranker is None or ScoringRerankerConfig is None:
+            print("[SH] import failed — ScoringReranker is None", flush=True)
+            return
+        wm_cfg = self._cfg_get(self.config.MODEL, "WM", None)
+        if wm_cfg is None:
+            print("[SH] config.MODEL.WM not found — skipping reranker", flush=True)
+            return
+        enabled = bool(self._cfg_get(wm_cfg, "ENABLE", self._cfg_get(wm_cfg, "ENABLED", False)))
+        print(f"[SH] WM config found, ENABLE={enabled}", flush=True)
+        if not enabled:
+            return
+
+        cfg = ScoringRerankerConfig(
+            root_topk=int(self._cfg_get(wm_cfg, "ROOT_TOPK", 8)),
+            rerank_topk=int(self._cfg_get(wm_cfg, "RERANK_TOPK", 4)),
+            horizon=int(self._cfg_get(wm_cfg, "HORIZON", 2)),
+            lambda_fusion=float(self._cfg_get(wm_cfg, "LAMBDA_FUSION", 0.25)),
+            score_mode=str(self._cfg_get(wm_cfg, "SCORE_MODE", "sh_score")),
+            lambda_ndtw=float(self._cfg_get(wm_cfg, "LAMBDA_NDTW", 3.0)),
+        )
+        self.scoring_reranker = ScoringReranker(cfg)
+
+    def _init_scoring_head(self):
+        """Initialize Phase 1 ScoringHead: [instruction + ghost_etp + visited_seq] → nDTW (simulator-free)."""
+        self.scoring_head = None
+        self.sh_optimizer = None
+        if ScoringHead is None:
+            return
+        wm_cfg = self._cfg_get(self.config.MODEL, "WM", None)
+        if wm_cfg is None:
+            return
+        train_sh = bool(self._cfg_get(wm_cfg, "TRAIN_SCORE_HEAD", False))
+        eval_sh  = (self._cfg_get(wm_cfg, "SCORE_MODE", "spearman") in ["sh_score", "sh_a1_i2"])
+        if not (train_sh or eval_sh):
+            return
+        hidden_dim     = int(self._cfg_get(wm_cfg, "SH_HIDDEN_DIM", 256))
+        dropout        = float(self._cfg_get(wm_cfg, "SH_DROPOUT", 0.1))
+        sh_lr          = float(self._cfg_get(wm_cfg, "SH_LR", 1e-4))
+        etp_dim        = int(self._cfg_get(wm_cfg, "SH_ETP_DIM", 768))
+        extra_feat_dim = int(self._cfg_get(wm_cfg, "SH_EXTRA_FEAT_DIM", 8))
+        device = next(self.policy.parameters()).device
+        self.scoring_head = ScoringHead(
+            txt_dim=768, etp_dim=etp_dim, hidden_dim=hidden_dim,
+            dropout=dropout,
+            extra_feat_dim=extra_feat_dim,
+        ).to(device)
+        joint_mode = bool(self._cfg_get(wm_cfg, "JOINT_SCORE_FT", False))
+        if train_sh and not joint_mode:
+            self.sh_optimizer = torch.optim.Adam(self.scoring_head.parameters(), lr=sh_lr)
+            # Phase 1 (sh_score): ETPNav fixed, only ScoringHead learns
+            for param in self.policy.parameters():
+                param.requires_grad_(False)
+            print("[SH] Base policy FROZEN — sh_score mode, only ScoringHead trains", flush=True)
+        elif train_sh and joint_mode:
+            # Joint mode: optimizer and freeze handled by _init_joint_score_ft()
+            print("[SH] JOINT_SCORE_FT=True — sh_optimizer skipped (will use joint_optimizer)", flush=True)
+        print(
+            f"[SH] ScoringHead initialized: hidden={hidden_dim}, lr={sh_lr}, "
+            f"train={train_sh}, eval_rerank={eval_sh}, joint_mode={joint_mode}",
+            flush=True,
+        )
+
+    def _init_joint_score_ft(self):
+        """J1 experiment: joint fine-tune SH + vln_bert together.
+
+        Freeze: entire policy (image encoder, waypoint predictor stay frozen).
+        Unfreeze: all of vln_bert, then score_head on top.
+        Per-module LRs applied via optimizer param groups.
+        Creates frozen teacher copy for KL loss.
+        """
+        wm_cfg = self._cfg_get(self.config.MODEL, "WM", None)
+        if wm_cfg is None:
+            return
+        if not bool(self._cfg_get(wm_cfg, "JOINT_SCORE_FT", False)):
+            return
+
+        self._joint_ft_mode = True
+
+        net = self._unwrap_net(self.policy)   # ETP instance
+        vln_bert = net.vln_bert               # GlocalTextPathNavCMT
+
+        # ── 1. Freeze entire policy; unfreeze only vln_bert ──────────────────
+        for p in self.policy.parameters():
+            p.requires_grad_(False)
+        for p in vln_bert.parameters():
+            p.requires_grad_(True)
+        print("[Joint] policy frozen → vln_bert unfrozen.", flush=True)
+
+        joint_lr = float(self._cfg_get(wm_cfg, "JOINT_LR", 1e-5))
+
+        all_params = []
+        if self.scoring_head is not None:
+            for p in self.scoring_head.parameters():
+                p.requires_grad_(True)
+            all_params += list(self.scoring_head.parameters())
+        all_params += [p for p in vln_bert.parameters() if p.requires_grad]
+        param_groups = [{'params': [p for p in all_params if p.requires_grad], 'lr': joint_lr}]
+        print(f"[Joint] unified lr={joint_lr}", flush=True)
+
+        # ── 8. Build joint optimizer ──────────────────────────────────────────
+        if param_groups:
+            self.joint_optimizer = torch.optim.AdamW(param_groups, weight_decay=0.01)
+            print(f"[Joint] joint_optimizer created, lr={joint_lr}", flush=True)
+
+
+        total_trainable = sum(p.numel() for p in self.policy.parameters() if p.requires_grad)
+        if self.scoring_head is not None:
+            total_trainable += sum(p.numel() for p in self.scoring_head.parameters() if p.requires_grad)
+        print(f"[Joint] Setup complete. Total trainable: {total_trainable/1e6:.2f}M params", flush=True)
+
+    def _scoring_topk(self):
+        wm_cfg = self._cfg_get(self.config.MODEL, "WM", None)
+        return int(self._cfg_get(wm_cfg, "TRAIN_SCORE_TOPK", 4)) if wm_cfg is not None else 4
+
+    def _load_gt_data(self):
+        self.gt_data = {}
+        gt_path_cfg = self.config.TASK_CONFIG.TASK.NDTW.GT_PATH
+        roles = list(getattr(self.config.TASK_CONFIG.DATASET, "ROLES", []))
+        loaded = False
+        if roles:
+            for role in roles:
+                try:
+                    with gzip.open(gt_path_cfg.format(split=self.split, role=role), "rt") as f:
+                        self.gt_data.update(json.load(f))
+                        loaded = True
+                except Exception:
+                    continue
+        if not loaded:
+            try:
+                gt_path = gt_path_cfg.format(split=self.split)
+            except Exception:
+                gt_path = gt_path_cfg
+            with gzip.open(gt_path, "rt") as f:
+                self.gt_data.update(json.load(f))
+
+    def _scoring_enabled_for_rollout(self, mode):
+        wm_cfg = self._cfg_get(self.config.MODEL, "WM", None)
+        if self.scoring_reranker is None or wm_cfg is None:
+            return False
+        if mode not in ["eval", "infer"]:
+            return False
+        return bool(self._cfg_get(wm_cfg, "EVAL_ENABLE_RERANK", False))
+
+    def _log_scoring_debug(self, stepk, nav_outs, scoring_out):
+        wm_cfg = self._cfg_get(self.config.MODEL, "WM", None)
+        if wm_cfg is None or not bool(self._cfg_get(wm_cfg, "DEBUG", False)):
+            return
+        try:
+            base_top = nav_outs["global_logits"].argmax(dim=-1).detach().cpu().tolist()
+            fused_top = scoring_out["reranked_logits"].argmax(dim=-1).detach().cpu().tolist()
+            bonus_nonzero = (scoring_out["scoring_bonus"].abs() > 1e-6).sum(dim=-1).detach().cpu().tolist()
+            logger.info(
+                "[scoring] step=%s base_top=%s fused_top=%s bonus_nonzero=%s",
+                stepk, base_top, fused_top, bonus_nonzero,
+            )
+        except Exception as e:
+            logger.info("[scoring] debug logging failed: %s", str(e))
 
     def _make_dirs(self):
         if self.config.local_rank == 0:
@@ -74,26 +287,19 @@ class RLTrainer(BaseVLNCETrainer):
                 self._make_results_dir()
 
     def save_checkpoint(self, iteration: int):
-        if self.config.ONLY_LAST_SAVEALL and (not iteration == self.config.IL.iters):
-            torch.save(
-                        obj={
-                            "state_dict": self.policy.state_dict(),
-                            "config": self.config,
-                            "iteration": iteration
-                        },
-                        f=os.path.join(self.config.CHECKPOINT_FOLDER, f"ckpt.iter{iteration}.pth"),
-                    )
-        else:
-            torch.save(
-                obj={
-                    "state_dict": self.policy.state_dict(),
-                    "config": self.config,
-                    "optim_state": self.optimizer.state_dict(),
-                    "scheduler_state": self.scheduler.state_dict(),
-                    "iteration": iteration,
-                },
-                f=os.path.join(self.config.CHECKPOINT_FOLDER, f"ckpt.iter{iteration}.pth"),
-            )
+        sh_state = self.scoring_head.state_dict() if self.scoring_head is not None else None
+        sh_optim_state = self.sh_optimizer.state_dict() if self.sh_optimizer is not None else None
+        joint_optim_state = self.joint_optimizer.state_dict() if self.joint_optimizer is not None else None
+        torch.save(
+            obj={
+                "state_dict": self.policy.state_dict(),
+                "config": self.config,
+                "iteration": iteration,
+                "sh_state_dict": sh_state,
+                "joint_train_iter": self._joint_train_iter,
+            },
+            f=os.path.join(self.config.CHECKPOINT_FOLDER, f"ckpt.iter{iteration}.pth"),
+        )
 
     def _set_config(self):
         self.split = self.config.TASK_CONFIG.DATASET.SPLIT
@@ -131,6 +337,7 @@ class RLTrainer(BaseVLNCETrainer):
             self.config.TASK_CONFIG.TASK.MEASUREMENTS.append("DISTANCE_TO_GOAL")
             self.config.TASK_CONFIG.TASK.MEASUREMENTS.append("SUCCESS")
             self.config.TASK_CONFIG.TASK.MEASUREMENTS.append("SPL")
+            self.config.TASK_CONFIG.TASK.MEASUREMENTS.append("COLLISIONS")
             os.makedirs(self.config.VIDEO_DIR, exist_ok=True)
             shift = 0.
             orient_dict = {
@@ -257,9 +464,8 @@ class RLTrainer(BaseVLNCETrainer):
             if config.IL.is_requeue:
                 import glob
                 search_pattern = os.path.join(config.CHECKPOINT_FOLDER, "*.pth")
-                ckpt_list = glob.glob(search_pattern)
-                ckpt_list.sort(key=os.path.getmtime)
-                ckpt_path = ckpt_list[-1]
+                ckpt_list = sorted(glob.glob(search_pattern), key=os.path.getmtime)
+                ckpt_path = ckpt_list[-1] if ckpt_list else config.IL.ckpt_to_load
             else:
                 ckpt_path = config.IL.ckpt_to_load
             ckpt_dict = self.load_checkpoint(ckpt_path, map_location="cpu")
@@ -307,6 +513,11 @@ class RLTrainer(BaseVLNCETrainer):
                 self.optimizer.load_state_dict(ckpt_dict["optim_state"])
                 if "scheduler_state" in ckpt_dict:
                     self.scheduler.load_state_dict(ckpt_dict["scheduler_state"])
+
+            if self.scoring_head is not None and "sh_state_dict" in ckpt_dict:
+                self.scoring_head.load_state_dict(ckpt_dict["sh_state_dict"], strict=False)
+            if self.sh_optimizer is not None and "sh_optim_state" in ckpt_dict:
+                self.sh_optimizer.load_state_dict(ckpt_dict["sh_optim_state"])
             logger.info(f"Loaded weights from checkpoint: {ckpt_path}, iteration: {start_iter}")
 			
         params = sum(param.numel() for param in self.policy.parameters())
@@ -315,6 +526,20 @@ class RLTrainer(BaseVLNCETrainer):
         )
         logger.info(f"Agent parameters: {params/1e6:.2f} MB. Trainable: {params_t/1e6:.2f} MB.")
         logger.info("Finished setting up policy.")
+
+        self._init_scoring_reranker()
+        self._init_scoring_head()
+        self._init_joint_score_ft()   # J1: must come after scoring_head init
+
+        if load_from_ckpt:
+            if self.scoring_head is not None and "sh_state_dict" in ckpt_dict and ckpt_dict["sh_state_dict"] is not None:
+                self.scoring_head.load_state_dict(ckpt_dict["sh_state_dict"], strict=False)
+                print("[SH] loaded sh_state_dict", flush=True)
+            if self.joint_optimizer is not None and ckpt_dict.get("joint_optim_state") is not None:
+                self.joint_optimizer.load_state_dict(ckpt_dict["joint_optim_state"])
+                print("[Joint] loaded joint_optim_state", flush=True)
+            if self._joint_ft_mode and ckpt_dict.get("joint_train_iter") is not None:
+                self._joint_train_iter = int(ckpt_dict["joint_train_iter"])
 
         return start_iter
 
@@ -380,8 +605,9 @@ class RLTrainer(BaseVLNCETrainer):
     def _vp_feature_variable(self, obs):
         batch_rgb_fts, batch_dep_fts, batch_loc_fts = [], [], []
         batch_nav_types, batch_view_lens = [], []
+        batch_size = len(obs['cand_angles'])
         
-        for i in range(self.envs.num_envs):
+        for i in range(batch_size):
             rgb_fts, dep_fts, loc_fts , nav_types = [], [], [], []
             cand_idxes = np.zeros(12, dtype=np.bool)
             cand_idxes[obs['cand_img_idxes'][i]] = True
@@ -412,15 +638,15 @@ class RLTrainer(BaseVLNCETrainer):
             'rgb_fts': batch_rgb_fts, 'dep_fts': batch_dep_fts, 'loc_fts': batch_loc_fts,
             'nav_types': batch_nav_types, 'view_lens': batch_view_lens,
         }
-        
-    def _nav_gmap_variable(self, cur_vp, cur_pos, cur_ori, task_type):
+
+    def _nav_gmap_variable_from_maps(self, gmaps, cur_vp, cur_pos, cur_ori, task_type):
         batch_gmap_vp_ids, batch_gmap_step_ids, batch_gmap_lens = [], [], []
         batch_gmap_img_fts, batch_gmap_pos_fts = [], []
         batch_gmap_pair_dists, batch_gmap_visited_masks = [], []
         batch_no_vp_left = []
         batch_gmap_task_embeddings = []
 
-        for i, gmap in enumerate(self.gmaps):
+        for i, gmap in enumerate(gmaps):
             node_vp_ids = list(gmap.node_pos.keys())
             ghost_vp_ids = list(gmap.ghost_pos.keys())
             if len(ghost_vp_ids) == 0:
@@ -477,7 +703,7 @@ class RLTrainer(BaseVLNCETrainer):
         batch_gmap_masks = gen_seq_masks(batch_gmap_lens).cuda()
         batch_gmap_visited_masks = pad_sequence(batch_gmap_visited_masks, batch_first=True).cuda()
 
-        bs = self.envs.num_envs
+        bs = len(gmaps)
         max_gmap_len = max(batch_gmap_lens)
         gmap_pair_dists = torch.zeros(bs, max_gmap_len, max_gmap_len).float()
         for i in range(bs):
@@ -489,6 +715,380 @@ class RLTrainer(BaseVLNCETrainer):
             'gmap_img_fts': batch_gmap_img_fts, 'gmap_pos_fts': batch_gmap_pos_fts, 
             'gmap_masks': batch_gmap_masks, 'gmap_visited_masks': batch_gmap_visited_masks, 'gmap_pair_dists': gmap_pair_dists,
             'no_vp_left': batch_no_vp_left, 'gmap_task_embeddings': batch_gmap_task_embeddings
+        }
+
+    def _nav_gmap_variable(self, cur_vp, cur_pos, cur_ori, task_type):
+        return self._nav_gmap_variable_from_maps(
+            self.gmaps, cur_vp, cur_pos, cur_ori, task_type
+        )
+
+    def _slice_nav_inputs_single(self, nav_inputs, b_idx):
+        sliced = {}
+        for key, value in nav_inputs.items():
+            if isinstance(value, torch.Tensor):
+                sliced[key] = value[b_idx:b_idx+1]
+            elif isinstance(value, list):
+                sliced[key] = [value[b_idx]]
+            else:
+                sliced[key] = value
+        return sliced
+
+    def _preview_single_batch(self, observation, task_type):
+        obs_list = extract_instruction_tokens(
+            [observation],
+            self.config.TASK_CONFIG.TASK.INSTRUCTION_SENSOR_UUID,
+            max_length=self.config.IL.max_text_len,
+            pad_id=1,
+            task_type=task_type,
+        )
+        batch = batch_obs(obs_list, self.device)
+        return apply_obs_transforms_batch(batch, self.obs_transforms)
+
+    def _scoring_build_actual_preview_state(self, b_idx, nav_inputs, gmap, cur_vp, cur_pos, cur_ori, task_type, stepk):
+        gt_path = None
+        gt_index = 0
+        cur_episodes = self.envs.current_episodes()
+        ep_id = str(cur_episodes[b_idx].episode_id)
+        if hasattr(self, 'gt_data') and ep_id in self.gt_data:
+            gt_path = self.gt_data[ep_id]['locations']
+            if len(gt_path) > 0:
+                gt_arr = np.asarray(gt_path)
+                gt_index = int(np.argmin(np.linalg.norm(gt_arr - np.asarray(cur_pos), axis=1)))
+        return {
+            'gmap': self._clone_graph_map(gmap),
+            'nav_inputs': self._slice_nav_inputs_single(nav_inputs, b_idx),
+            'cur_vp': cur_vp,
+            'cur_pos': np.array(cur_pos),
+            'cur_ori': np.array(cur_ori),
+            'task_type': task_type,
+            'stepk': int(stepk),
+            'gt_path': gt_path,
+            'gt_index': gt_index,
+            'pred_path_positions': [np.asarray(cur_pos).tolist()],
+            'local_ndtw': 0.0,
+        }
+
+    def _clone_graph_map(self, gmap):
+        cloned = GraphMap(
+            False,
+            gmap.loc_noise,
+            gmap.merge_ghost,
+            gmap.ghost_aug,
+        )
+        cloned.graph_nx = gmap.graph_nx.copy()
+        cloned.node_pos = {k: np.array(v).copy() for k, v in gmap.node_pos.items()}
+        cloned.node_embeds = {
+            k: (v.detach().clone() if torch.is_tensor(v) else deepcopy(v))
+            for k, v in gmap.node_embeds.items()
+        }
+        cloned.node_stepId = dict(gmap.node_stepId)
+
+        cloned.ghost_cnt = gmap.ghost_cnt
+        cloned.ghost_pos = {k: [np.array(p).copy() for p in v] for k, v in gmap.ghost_pos.items()}
+        cloned.ghost_mean_pos = {k: np.array(v).copy() for k, v in gmap.ghost_mean_pos.items()}
+        cloned.ghost_embeds = {}
+        for k, v in gmap.ghost_embeds.items():
+            emb = v[0].detach().clone() if torch.is_tensor(v[0]) else deepcopy(v[0])
+            cloned.ghost_embeds[k] = [emb, int(v[1])]
+        cloned.ghost_fronts = {k: list(v) for k, v in gmap.ghost_fronts.items()}
+        cloned.ghost_real_pos = {}
+
+        cloned.shortest_path = deepcopy(gmap.shortest_path)
+        cloned.shortest_dist = deepcopy(gmap.shortest_dist)
+        cloned.node_stop_scores = dict(gmap.node_stop_scores)
+        cloned.collisions = deepcopy(getattr(gmap, "collisions", []))
+        cloned.ghost_aug_pos = {k: np.array(v).copy() for k, v in gmap.ghost_aug_pos.items()}
+        return cloned
+
+    def _scoring_compute_local_ndtw(self, gt_path, gt_index, pred_path_positions):
+        if gt_path is None or len(pred_path_positions) < 2:
+            return 0.0
+        gt_end = min(len(gt_path), gt_index + len(pred_path_positions))
+        gt_segment = np.asarray(gt_path[gt_index:gt_end], dtype=np.float32)
+        pred_segment = np.asarray(pred_path_positions[:len(gt_segment)], dtype=np.float32)
+        if len(gt_segment) < 2 or len(pred_segment) < 2:
+            return 0.0
+        dtw_distance = fastdtw(pred_segment, gt_segment, dist=NDTW.euclidean_distance)[0]
+        return float(np.exp(-dtw_distance / (len(gt_segment) * 3.0)))
+
+    def _scoring_current_local_ndtw(self, gt_path, gt_index, cur_pos):
+        cur = np.asarray(cur_pos).tolist()
+        return self._scoring_compute_local_ndtw(gt_path, gt_index, [cur, cur])
+
+    @staticmethod
+    def _score_head_extra_feat(pos_fts_row, ghost_logit, ghost_logits):
+        pos_row = pos_fts_row.detach().float()
+        g = ghost_logits.detach().float()
+        if g.numel() > 1:
+            logit_z = (ghost_logit.detach().float() - g.mean()) / g.std().clamp(min=1e-4)
+        else:
+            logit_z = ghost_logit.detach().float() * 0.0
+        return torch.cat([pos_row, logit_z.view(1)], dim=0)
+
+    def _scoring_candidate_score_targets(
+        self, nav_logits, nav_outs, nav_inputs, cur_vp, cur_pos, cur_ori, task_type, stepk, teacher_actions=None
+    ):
+        if self.scoring_head is None or self.scoring_reranker is None:
+            return None
+
+        if not hasattr(self, "gt_data"):
+            return None
+
+        B = nav_logits.size(0)
+        targets = [None for _ in range(B)]
+        topk_cap = max(self._scoring_topk(), 1)
+
+        for b in range(B):
+            vp_ids = nav_inputs['gmap_vp_ids'][b]
+            gmap_b = self.gmaps[b]
+            ghost_idxs = [
+                i for i, vp in enumerate(vp_ids)
+                if vp is not None and vp.startswith('g') and vp in gmap_b.ghost_aug_pos
+            ]
+            if len(ghost_idxs) < 2:
+                continue
+
+            if self._joint_ft_mode:
+                gmap_embeds_b = nav_outs['gmap_embeds'][b:b+1]
+            else:
+                gmap_embeds_b = nav_outs['gmap_embeds'][b:b+1].detach()
+
+            ep_id = str(self.envs.current_episodes()[b].episode_id)
+            gt_path = self.gt_data.get(ep_id, {}).get('locations', None)
+            gt_index = 0
+            if gt_path is not None and len(gt_path) > 0:
+                gt_arr = np.asarray(gt_path)
+                gt_index = int(np.argmin(np.linalg.norm(gt_arr - np.asarray(cur_pos[b]), axis=1)))
+            cur_p = list(cur_pos[b]) if hasattr(cur_pos[b], '__iter__') else cur_pos[b]
+            baseline_ndtw = self._scoring_compute_local_ndtw(gt_path, gt_index, [cur_p, cur_p])
+
+            # teacher action ghost only
+            t_action = int(teacher_actions[b].item()) if teacher_actions is not None else -100
+            if t_action <= 0 or t_action >= len(vp_ids):  # 0=STOP, -100=ignore
+                continue
+            t_vp = vp_ids[t_action]
+            if t_vp is None or not t_vp.startswith('g') or t_vp not in gmap_b.ghost_aug_pos:
+                continue
+
+            ghost_logits = nav_logits[b, ghost_idxs]
+            ghost_pos = gmap_b.ghost_aug_pos[t_vp].tolist()
+            next_ndtw = self._scoring_compute_local_ndtw(gt_path, gt_index, [cur_p, ghost_pos])
+            target_score = next_ndtw - baseline_ndtw  # raw delta nDTW
+
+            extra_feat = self._score_head_extra_feat(
+                nav_inputs['gmap_pos_fts'][b, t_action],
+                nav_logits[b, t_action],
+                ghost_logits,
+            )
+            if self._joint_ft_mode:
+                pair_ghost_etp  = gmap_embeds_b[:, t_action]
+                pair_txt_embeds = nav_inputs['txt_embeds'][b:b+1]
+            else:
+                pair_ghost_etp  = gmap_embeds_b[:, t_action].detach()
+                pair_txt_embeds = nav_inputs['txt_embeds'][b:b+1].detach()
+
+            scoring_pairs_b = [{
+                'txt_embeds':   pair_txt_embeds,
+                'txt_masks':    nav_inputs['txt_masks'][b:b+1],
+                'ghost_etp':    pair_ghost_etp,
+                'extra_feat':   extra_feat.unsqueeze(0),
+                'target_score': float(target_score),
+                'group_id':     int(b),
+            }]
+
+            targets[b] = {
+                "indices": ghost_idxs,
+                "scoring_pairs": scoring_pairs_b,
+            }
+
+        return targets
+
+    def _scoring_aux_loss(self, nav_logits, nav_outs, nav_inputs, cur_vp, cur_pos, cur_ori, task_type, stepk, teacher_actions=None):
+        targets = self._scoring_candidate_score_targets(
+            nav_logits, nav_outs, nav_inputs, cur_vp, cur_pos, cur_ori, task_type, stepk, teacher_actions=teacher_actions
+        )
+        if targets is None:
+            return None
+
+        sh_stats = None
+        num_scoring_pairs_val = None
+        sh_loss_tensor = None
+
+        all_sh_pairs = []
+        for target in targets:
+            if target is not None:
+                all_sh_pairs.extend(target.get("scoring_pairs", []))
+        if all_sh_pairs:
+            wm_cfg = self._cfg_get(self.config.MODEL, "WM", None)
+            sh_n_update = int(self._cfg_get(wm_cfg, "SH_UPDATE_STEPS", 1)) if wm_cfg is not None else 1
+            txt_embeds  = torch.cat([p['txt_embeds']  for p in all_sh_pairs], dim=0)
+            txt_masks   = torch.cat([p['txt_masks']   for p in all_sh_pairs], dim=0)
+            ghost_etps  = torch.cat([p['ghost_etp']   for p in all_sh_pairs], dim=0)
+            extra_feats = torch.cat([p['extra_feat']  for p in all_sh_pairs], dim=0)
+            target_scores = torch.tensor(
+                [p['target_score'] for p in all_sh_pairs], dtype=torch.float32, device=txt_embeds.device
+            )
+            num_scoring_pairs_val = int(len(all_sh_pairs))
+            if self._joint_ft_mode:
+                pred_logit = self.scoring_head(
+                    txt_embeds, txt_masks,
+                    ghost_etp=ghost_etps, extra_feats=extra_feats,
+                )
+                sh_loss_tensor = self.scoring_head.compute_loss(pred_logit, target_scores)
+            else:
+                for update_i in range(sh_n_update):
+                    self.sh_optimizer.zero_grad()
+                    pred_logit = self.scoring_head(
+                        txt_embeds, txt_masks,
+                        ghost_etp=ghost_etps, extra_feats=extra_feats,
+                    )
+                    sh_loss = self.scoring_head.compute_loss(pred_logit, target_scores)
+                    sh_loss.backward()
+                    if torch.distributed.is_initialized():
+                        world_size = torch.distributed.get_world_size()
+                        for param in self.scoring_head.parameters():
+                            if param.grad is not None:
+                                torch.distributed.all_reduce(param.grad, op=torch.distributed.ReduceOp.SUM)
+                                param.grad /= world_size
+                    self.sh_optimizer.step()
+            sh_stats = ScoringHead.stats(pred_logit, target_scores)
+
+        out = {}
+        if sh_loss_tensor is not None:
+            out["sh_loss_tensor"] = sh_loss_tensor
+            out["sh_mse_loss"] = float(sh_loss_tensor.detach())
+        if sh_stats is not None:
+            out.update(sh_stats)
+        if num_scoring_pairs_val is not None:
+            out["num_scoring_pairs"] = num_scoring_pairs_val
+        return out
+
+    def _scoring_actual_forward_step(self, b_idx, state, action_idx, task_type):
+        gmap = state['gmap']
+        nav_inputs = state['nav_inputs']
+        mc_dropout = False
+        net = self._unwrap_net(self.policy)
+        vp_ids = nav_inputs['gmap_vp_ids'][0]
+        if action_idx <= 0 or action_idx >= len(vp_ids):
+            return None
+
+        ghost_vp = vp_ids[action_idx]
+        if ghost_vp is None or not ghost_vp.startswith('g') or ghost_vp not in gmap.ghost_aug_pos:
+            return None
+        if ghost_vp not in gmap.ghost_fronts:
+            return None
+
+        ghost_pos = gmap.ghost_aug_pos[ghost_vp]
+        _, front_vp = gmap.front_to_ghost_dist(ghost_vp)
+        if state['cur_vp'] not in gmap.shortest_path or front_vp not in gmap.shortest_path[state['cur_vp']]:
+            return None
+
+        back_path_nodes = gmap.shortest_path[state['cur_vp']][front_vp]
+        back_path = [gmap.node_pos[vp].tolist() for vp in back_path_nodes[1:]]
+        use_tryout = (
+            self.config.IL.tryout
+            and not self.config.TASK_CONFIG.SIMULATOR.HABITAT_SIM_V0.ALLOW_SLIDING
+        )
+        preview = self.envs.call_at(
+            b_idx,
+            "preview_nav_observation",
+            {
+                "source_pos": state['cur_pos'].tolist(),
+                "source_ori": state['cur_ori'].tolist(),
+                "back_path": back_path,
+                "ghost_pos": ghost_pos.tolist(),
+                "tryout": use_tryout,
+            },
+        )
+        for pos in preview.get("path_positions", []):
+            if len(state['pred_path_positions']) == 0 or pos != state['pred_path_positions'][-1]:
+                state['pred_path_positions'].append(pos)
+
+        preview_batch = self._preview_single_batch(preview["observation"], task_type)
+        with self._maybe_train_mode(net, mc_dropout):
+            with torch.no_grad():
+                wp_outputs = self.policy.net(
+                    mode="waypoint",
+                    waypoint_predictor=self.waypoint_predictor,
+                    observations=preview_batch,
+                    in_train=False,
+                )
+                vp_inputs = self._vp_feature_variable(wp_outputs)
+                vp_inputs.update({'mode': 'panorama'})
+                pano_embeds, pano_masks = self.policy.net(**vp_inputs)
+                avg_pano_embeds = torch.sum(pano_embeds * pano_masks.unsqueeze(2), 1) / \
+                                  torch.sum(pano_masks, 1, keepdim=True)
+
+        next_pos = np.array(preview["position"])
+        next_ori = np.array(preview["orientation"])
+        cur_vp, cand_vp, cand_pos = gmap.identify_node(
+            next_pos,
+            next_ori,
+            wp_outputs['cand_angles'][0],
+            wp_outputs['cand_distances'][0],
+        )
+        cand_embeds = pano_embeds[0][vp_inputs['nav_types'][0] == 1]
+        gmap.update_graph(
+            front_vp,
+            state['stepk'] + 1,
+            cur_vp,
+            next_pos,
+            avg_pano_embeds[0],
+            cand_vp,
+            cand_pos,
+            cand_embeds,
+            None,
+        )
+        if self.config.MODEL.consume_ghost and ghost_vp in gmap.ghost_pos:
+            gmap.delete_ghost(ghost_vp)
+
+        next_nav_inputs = self._nav_gmap_variable_from_maps(
+            [gmap],
+            [cur_vp],
+            [next_pos],
+            [next_ori],
+            task_type,
+        )
+        next_nav_inputs.update({
+            'mode': 'navigation',
+            'txt_embeds': nav_inputs['txt_embeds'],
+            'txt_masks': nav_inputs['txt_masks'],
+            'return_attentions': True,
+        })
+        next_nav_inputs.pop('no_vp_left')
+        with self._maybe_train_mode(net, mc_dropout):
+            with torch.no_grad():
+                nav_outs = self.policy.net(**next_nav_inputs)
+        local_ndtw = self._scoring_compute_local_ndtw(
+            state.get('gt_path'),
+            state.get('gt_index', 0),
+            state.get('pred_path_positions', []),
+        )
+        try:
+            goal_dist = float(self.envs.call_at(
+                b_idx, "point_dist_to_goal",
+                {"pos": next_pos.tolist(), "is_train": True},
+            ))
+        except Exception:
+            goal_dist = 0.0
+
+        return {
+            'gmap': gmap,
+            'nav_inputs': next_nav_inputs,
+            'cur_vp': cur_vp,
+            'cur_pos': next_pos,
+            'cur_ori': next_ori,
+            'task_type': task_type,
+            'stepk': state['stepk'] + 1,
+            'nav_outs': nav_outs,
+            'gt_path': state.get('gt_path'),
+            'gt_index': state.get('gt_index', 0),
+            'pred_path_positions': state.get('pred_path_positions', []),
+            'local_ndtw': local_ndtw,
+            'goal_dist': goal_dist,
+            'wp_angles': wp_outputs['cand_angles'][0],
+            'wp_distances': wp_outputs['cand_distances'][0],
+            'pano_rgb': wp_outputs['pano_rgb'].detach(),
         }
 
     def _history_variable(self, obs):
@@ -513,14 +1113,10 @@ class RLTrainer(BaseVLNCETrainer):
 
     def train(self):
         self._set_config()
-        if self.config.MODEL.task_type == 'rxr':
-            self.gt_data = {}
-            for role in self.config.TASK_CONFIG.DATASET.ROLES:
-                with gzip.open(
-                    self.config.TASK_CONFIG.TASK.NDTW.GT_PATH.format(
-                        split=self.split, role=role
-                    ), "rt") as f:
-                    self.gt_data.update(json.load(f))
+        wm_cfg = self._cfg_get(self.config.MODEL, "WM", None)
+        train_sh = bool(self._cfg_get(wm_cfg, "TRAIN_SCORE_HEAD", False)) if wm_cfg is not None else False
+        if train_sh or self.config.MODEL.task_type == 'rxr':
+            self._load_gt_data()
 
         observation_space, action_space = self._init_envs()
         start_iter = self._initialize_policy(
@@ -560,7 +1156,13 @@ class RLTrainer(BaseVLNCETrainer):
                     logs[k] = np.mean(v)
                     loss_str += f'{k}: {logs[k]:.3f}, '
                     writer.add_scalar(f'loss/{k}', logs[k], cur_iter)
-                current_lr = self.optimizer.param_groups[0]['lr']
+                if self._joint_ft_mode and self.joint_optimizer is not None:
+                    current_lr = self.joint_optimizer.param_groups[0]['lr']
+                    for pg in self.joint_optimizer.param_groups:
+                        pg_name = pg.get('name', 'joint')
+                        writer.add_scalar(f'train/joint_lr_{pg_name}', pg['lr'], cur_iter)
+                else:
+                    current_lr = self.optimizer.param_groups[0]['lr']
                 writer.add_scalar('train/lr', current_lr, cur_iter)
                 logger.info(loss_str)
                 logger.info(f"lr: {current_lr}")
@@ -576,6 +1178,10 @@ class RLTrainer(BaseVLNCETrainer):
             self.policy.net.depth_encoder.eval()
         self.waypoint_predictor.eval()
 
+        # In joint mode, also keep the teacher frozen and in eval
+        if self._joint_ft_mode and self.teacher_vln_bert is not None:
+            self.teacher_vln_bert.eval()
+
         if self.local_rank < 1:
             pbar = tqdm.trange(interval, leave=False, dynamic_ncols=True)
         else:
@@ -584,15 +1190,25 @@ class RLTrainer(BaseVLNCETrainer):
 
         self.sap_loss = 0.
         for idx in pbar:
-            self.optimizer.zero_grad()
+            if self._joint_ft_mode:
+                self.joint_optimizer.zero_grad()
+            else:
+                self.optimizer.zero_grad()
             self.loss = 0.
-            
+
             with autocast():
                 self.rollout('train', ml_weight, sample_ratio)
-            self.scaler.scale(self.loss).backward()
-            self.scaler.step(self.optimizer)
-            self.scheduler.step()
-            self.scaler.update()
+            if isinstance(self.loss, torch.Tensor) and self.loss.requires_grad:
+                self.scaler.scale(self.loss).backward()
+                if self._joint_ft_mode:
+                    self.scaler.step(self.joint_optimizer)
+                else:
+                    self.scaler.step(self.optimizer)
+                    self.scheduler.step()
+                self.scaler.update()
+            else:
+                # WM-only / frozen-base training
+                pass
 
             if self.local_rank < 1:
                 pbar.set_postfix({'iter': f'{idx+1}/{interval}'})
@@ -682,6 +1298,16 @@ class RLTrainer(BaseVLNCETrainer):
         self.policy.eval()
         self.waypoint_predictor.eval()
 
+        # oracle_ndtw reranker requires gt_data at eval time
+        wm_cfg_eval = self._cfg_get(self.config.MODEL, "WM", None)
+        eval_rerank  = bool(self._cfg_get(wm_cfg_eval, "EVAL_ENABLE_RERANK", False)) if wm_cfg_eval else False
+        score_mode   = str(self._cfg_get(wm_cfg_eval, "SCORE_MODE", "")) if wm_cfg_eval else ""
+        if eval_rerank and score_mode == "oracle_ndtw":
+            if not hasattr(self, 'split'):
+                self.split = self.config.TASK_CONFIG.DATASET.SPLIT
+            self._load_gt_data()
+            print(f"[oracle_ndtw] gt_data loaded: {len(self.gt_data)} episodes", flush=True)
+
         if self.config.EVAL.EPISODE_COUNT == -1:
             eps_to_eval = sum(self.envs.number_of_episodes)
         else:
@@ -698,10 +1324,19 @@ class RLTrainer(BaseVLNCETrainer):
             distr.barrier()
         aggregated_states = {}
         num_episodes = len(self.stat_eps)
-        for stat_key in next(iter(self.stat_eps.values())).keys():
-            aggregated_states[stat_key] = (
-                sum(v[stat_key] for v in self.stat_eps.values()) / num_episodes
-            )
+        first_metrics = next(iter(self.stat_eps.values()))
+        
+        for stat_key in first_metrics.keys():
+            # 값이 문자열(str)이면 평균 계산 건너뛰기
+            if isinstance(first_metrics[stat_key], str):
+                continue
+                
+            try:
+                aggregated_states[stat_key] = (
+                    sum(v[stat_key] for v in self.stat_eps.values()) / num_episodes
+                )
+            except TypeError:
+                pass # 혹시 모를 에러 방지
         total = torch.tensor(num_episodes).cuda()
         if self.world_size > 1:
             distr.reduce(total,dst=0)
@@ -860,6 +1495,40 @@ class RLTrainer(BaseVLNCETrainer):
         ori = [x[1] for x in pos_ori]
         return pos, ori
 
+    def _nav_gmap_imag_variable_single(self, b_idx, orig_nav_inputs,
+                                        imag_cur_vp, imag_cur_pos, imag_cur_ori,
+                                        visited_ghosts):
+        """Single-batch nav_inputs for one imagined step (graph-only, Stage A)."""
+        gmap = self.gmaps[b_idx]
+        vp_ids = orig_nav_inputs['gmap_vp_ids'][b_idx]
+        L = len(vp_ids)
+        orig_max_L = orig_nav_inputs['gmap_img_fts'].shape[1]
+
+        new_pos_fts = gmap.get_pos_fts(imag_cur_vp, imag_cur_pos, imag_cur_ori, vp_ids)
+        new_pos_fts_t = torch.from_numpy(new_pos_fts).float().unsqueeze(0).cuda()
+        if L < orig_max_L:
+            new_pos_fts_t = F.pad(new_pos_fts_t, (0, 0, 0, orig_max_L - L))
+
+        new_visited = orig_nav_inputs['gmap_visited_masks'][b_idx].clone()
+        for idx, vp in enumerate(vp_ids):
+            if vp in visited_ghosts and idx < new_visited.shape[0]:
+                new_visited[idx] = True
+
+        return {
+            'gmap_vp_ids':          [vp_ids],
+            'gmap_step_ids':        orig_nav_inputs['gmap_step_ids'][b_idx:b_idx+1],
+            'gmap_img_fts':         orig_nav_inputs['gmap_img_fts'][b_idx:b_idx+1],
+            'gmap_pos_fts':         new_pos_fts_t,
+            'gmap_masks':           orig_nav_inputs['gmap_masks'][b_idx:b_idx+1],
+            'gmap_visited_masks':   new_visited.unsqueeze(0),
+            'gmap_pair_dists':      orig_nav_inputs['gmap_pair_dists'][b_idx:b_idx+1],
+            'gmap_task_embeddings': orig_nav_inputs['gmap_task_embeddings'][b_idx:b_idx+1],
+            'mode':                 'navigation',
+            'txt_embeds':           orig_nav_inputs['txt_embeds'][b_idx:b_idx+1],
+            'txt_masks':            orig_nav_inputs['txt_masks'][b_idx:b_idx+1],
+            'return_attentions':    True,
+        }
+
     def rollout(self, mode, ml_weight=None, sample_ratio=None):
         if mode == 'train':
             feedback = 'sample'
@@ -912,6 +1581,287 @@ class RLTrainer(BaseVLNCETrainer):
             txt_masks=all_txt_masks,
         )
 
+        scoring_eval_on = self._scoring_enabled_for_rollout(mode)
+        print(f"[SH] rollout mode={mode} scoring_eval_on={scoring_eval_on} scoring_reranker={self.scoring_reranker}", flush=True)
+        dump_instr_attn = (
+            bool(getattr(self.config.MODEL, "DUMP_INSTR_ATTN", False))
+            and (mode in ["eval", "infer"])
+            and self.local_rank < 1
+        )
+        attn_dir = None
+        attn_states = None
+        if dump_instr_attn:
+            base_attn_dir = str(
+                getattr(
+                    self.config.MODEL,
+                    "INSTR_ATTN_DIR",
+                    "/data/kyungjun/VLN/ETPNav/attn_dump",
+                )
+            )
+            task_tag = str(getattr(self.config.MODEL, "task_type", "unknown"))
+            attn_dir = os.path.join(base_attn_dir, task_tag)
+            os.makedirs(attn_dir, exist_ok=True)
+
+            def _detokenize_fallback(tokens: List[str]) -> str:
+                # Fallback detokenizer when tokenizer isn't available.
+                if any("▁" in t for t in tokens):
+                    # sentencepiece-style (XLM-R)
+                    s = "".join([t.replace("▁", " ") for t in tokens])
+                    return " ".join(s.split())
+                # wordpiece-style (BERT)
+                out = []
+                for tok in tokens:
+                    if len(out) == 0:
+                        out.append(tok)
+                        continue
+                    if tok.startswith("##"):
+                        out[-1] = out[-1] + tok[2:]
+                    else:
+                        out.append(tok)
+                return " ".join(out)
+
+            def _build_merge_groups(tokens_masked: List[str], special_tokens=None):
+                # Build word-level groups over subword tokens.
+                # Returns (merged_tokens, groups) where groups is a list of lists of indices into tokens_masked.
+                special = set(special_tokens) if special_tokens is not None else set()
+                if len(special) == 0:
+                    special = {
+                        "[PAD]", "[CLS]", "[SEP]",
+                        "<pad>", "<s>", "</s>", "<unk>", "<mask>",
+                    }
+
+                is_wordpiece = any(t.startswith("##") for t in tokens_masked)
+                is_sentencepiece = (not is_wordpiece) and any("▁" in t for t in tokens_masked)
+
+                merged_tokens = []
+                groups = []
+                for j, tok in enumerate(tokens_masked):
+                    if tok in special:
+                        continue
+
+                    if is_wordpiece:
+                        if tok.startswith("##") and len(merged_tokens) > 0:
+                            merged_tokens[-1] = merged_tokens[-1] + tok[2:]
+                            groups[-1].append(j)
+                        else:
+                            merged_tokens.append(tok)
+                            groups.append([j])
+                    elif is_sentencepiece:
+                        # XLM-R sentencepiece: tokens starting with '▁' typically begin a new word.
+                        if tok.startswith("▁") or len(merged_tokens) == 0:
+                            clean = tok[1:] if tok.startswith("▁") else tok
+                            merged_tokens.append(clean)
+                            groups.append([j])
+                        else:
+                            merged_tokens[-1] = merged_tokens[-1] + tok
+                            groups[-1].append(j)
+                    else:
+                        merged_tokens.append(tok)
+                        groups.append([j])
+
+                # normalize empty strings (can happen with standalone '▁')
+                merged_tokens = [t if t != "" else "_" for t in merged_tokens]
+                return merged_tokens, groups
+
+            def _cross_attn_token_weights(cross_attn_scores, env_idx: int, query_idx: int) -> torch.Tensor:
+                # cross_attn_scores: Tensor (B, H, Q, L) or list/tuple of such.
+                # Return: (L,) averaged over heads (and layers if list) with softmax over L.
+                if cross_attn_scores is None:
+                    return torch.empty(0)
+
+                def _one(scores: torch.Tensor) -> torch.Tensor:
+                    s = scores
+                    if s.dim() == 4:
+                        s = s[int(env_idx)]
+                    # now (H, Q, L)
+                    probs = torch.softmax(s, dim=-1)
+                    if probs.dim() == 3 and 0 <= int(query_idx) < int(probs.shape[1]):
+                        return probs[:, int(query_idx), :].mean(dim=0)
+                    return probs.mean(dim=(0, 1))
+
+                if isinstance(cross_attn_scores, (list, tuple)):
+                    per_layer = [_one(x) for x in cross_attn_scores if x is not None]
+                    if len(per_layer) == 0:
+                        return torch.empty(0)
+                    return torch.stack(per_layer, dim=0).mean(dim=0)
+
+                return _one(cross_attn_scores)
+
+            def _finalize_attn_state(state: dict):
+                if state is None or len(state.get("rows", [])) == 0:
+                    return
+                import warnings
+                import matplotlib
+                matplotlib.use("Agg")
+                import matplotlib.pyplot as plt
+
+                # RxR can include multilingual tokens; if the current font lacks glyphs
+                # matplotlib emits very noisy RuntimeWarnings. Suppress them.
+                warnings.filterwarnings(
+                    "ignore",
+                    message=r"Glyph .* missing from current font.*",
+                    category=RuntimeWarning,
+                )
+                try:
+                    matplotlib.rcParams["font.family"] = ["DejaVu Sans"]
+                except Exception:
+                    pass
+
+                rows = np.stack(state["rows"], axis=0)  # (T, M)
+                tokens = state["merged_tokens"]
+
+                fig_w = max(10, min(30, 0.35 * max(1, len(tokens))))
+                fig_h = max(6, min(20, 0.25 * max(1, rows.shape[0])))
+                fig, ax = plt.subplots(1, 1, figsize=(fig_w, fig_h))
+                im = ax.imshow(rows, aspect="auto", cmap="viridis")
+                ax.set_ylabel("Step")
+                ax.set_xlabel("Token")
+                ax.set_title(state.get("title", "instruction attention"))
+                fig.colorbar(im, ax=ax, fraction=0.02, pad=0.01)
+
+                # ticks (cap at ~200 labels)
+                x_stride = max(1, int(math.ceil(len(tokens) / 200)))
+                x_pos = list(range(0, len(tokens), x_stride))
+                ax.set_xticks(x_pos)
+                ax.set_xticklabels(
+                    [tokens[j] for j in x_pos],
+                    rotation=0,
+                    fontsize=7,
+                    ha="center",
+                )
+
+                y_stride = max(1, int(math.ceil(rows.shape[0] / 50)))
+                y_pos = list(range(0, rows.shape[0], y_stride))
+                ax.set_yticks(y_pos)
+                ax.set_yticklabels([str(state["steps"][j]) for j in y_pos], fontsize=8)
+
+                fig.tight_layout()
+                fig.savefig(state["heatmap_path"], dpi=200)
+                plt.close(fig)
+
+            tokenizer_path = str(
+                getattr(
+                    self.config.MODEL,
+                    "TOKENIZER_PATH",
+                    "/data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base",
+                )
+            )
+            if (not hasattr(self, "_attn_tokenizer")) or getattr(self, "_attn_tokenizer_path", None) != tokenizer_path:
+                self._attn_tokenizer = None
+                self._attn_tokenizer_backend = None
+                try:
+                    from transformers import AutoTokenizer
+
+                    self._attn_tokenizer = AutoTokenizer.from_pretrained(
+                        tokenizer_path, use_fast=True, local_files_only=True
+                    )
+                    self._attn_tokenizer_backend = "transformers"
+                except Exception:
+                    try:
+                        import sentencepiece as spm
+
+                        sp = spm.SentencePieceProcessor()
+                        sp.Load(os.path.join(tokenizer_path, "sentencepiece.bpe.model"))
+                        self._attn_tokenizer = sp
+                        self._attn_tokenizer_backend = "sentencepiece"
+                    except Exception as e:
+                        logger.warning(
+                            f"[attn_dump] failed to load tokenizer from {tokenizer_path}: {e}"
+                        )
+                self._attn_tokenizer_path = tokenizer_path
+
+            tokenizer = getattr(self, "_attn_tokenizer", None)
+            tokenizer_backend = getattr(self, "_attn_tokenizer_backend", None)
+            if tokenizer_backend == "transformers" and tokenizer is not None:
+                try:
+                    special_tokens = set(tokenizer.all_special_tokens)
+                except Exception:
+                    special_tokens = set()
+            elif tokenizer_backend == "sentencepiece" and tokenizer is not None:
+                special_tokens = {"<pad>", "<s>", "</s>", "<unk>", "<mask>"}
+            else:
+                special_tokens = set()
+
+            curr_eps = self.envs.current_episodes()
+            attn_states = []
+            for i in range(self.envs.num_envs):
+                ep = curr_eps[i]
+                ep_id = getattr(ep, "episode_id", "unknown_ep")
+                scene_id = getattr(ep, "scene_id", "unknown_scene")
+                scene_id_safe = str(scene_id).replace("/", "_")
+                inst_obj = getattr(ep, "instruction", None)
+                inst_id = getattr(inst_obj, "instruction_id", None) if inst_obj is not None else None
+
+                ids_1d = all_txt_ids[i].detach().long().cpu().tolist()
+                masks_1d = all_txt_masks[i].detach().long().cpu().tolist()
+
+                if tokenizer_backend == "transformers" and tokenizer is not None:
+                    tokens_all = tokenizer.convert_ids_to_tokens(ids_1d)
+                elif tokenizer_backend == "sentencepiece" and tokenizer is not None:
+                    tokens_all = [tokenizer.IdToPiece(int(t)) for t in ids_1d]
+                else:
+                    tokens_all = [f"<id:{int(t)}>" for t in ids_1d]
+
+                mask_idx = [j for j, m in enumerate(masks_1d) if int(m) == 1]
+                tokens_masked = [tokens_all[j] for j in mask_idx]
+
+                if tokenizer_backend == "transformers" and tokenizer is not None:
+                    detok = tokenizer.convert_tokens_to_string(
+                        [t for t in tokens_masked if t not in special_tokens]
+                    )
+                elif tokenizer_backend == "sentencepiece" and tokenizer is not None:
+                    detok = tokenizer.DecodePieces(
+                        [t for t in tokens_masked if t not in special_tokens]
+                    )
+                else:
+                    detok = _detokenize_fallback([t for t in tokens_masked if t not in special_tokens])
+
+                merged_tokens, merge_groups = _build_merge_groups(tokens_masked, special_tokens=special_tokens)
+
+                tokens_path = os.path.join(
+                    attn_dir,
+                    f"attn_{mode}_ep{ep_id}_{scene_id_safe}_rank{self.local_rank}_tokens.txt",
+                )
+                heatmap_path = os.path.join(
+                    attn_dir,
+                    f"attn_{mode}_ep{ep_id}_{scene_id_safe}_rank{self.local_rank}_heatmap.png",
+                )
+
+                try:
+                    with open(tokens_path, "w") as f:
+                        f.write(f"episode_id: {ep_id}\n")
+                        f.write(f"scene_id: {scene_id}\n")
+                        f.write(f"instruction_id: {inst_id}\n")
+                        f.write(f"tokenizer_path: {tokenizer_path}\n")
+                        f.write(f"tokenizer_backend: {tokenizer_backend}\n")
+                        f.write("\n[tokens_masked]\n")
+                        f.write(" ".join(tokens_masked) + "\n")
+                        f.write("\n[detokenized]\n")
+                        f.write(detok + "\n")
+                        f.write("\n[action_cross_attn_per_step]  # step\taction_idx\ttop_tokens (token:weight)\n")
+                except Exception as e:
+                    logger.warning(f"[attn_dump] failed to write tokens txt: {e}")
+
+                attn_states.append(
+                    {
+                        "episode_id": ep_id,
+                        "scene_id": scene_id,
+                        "instruction_id": inst_id,
+                        "mask_idx": mask_idx,
+                        "tokens_masked": tokens_masked,
+                        "merged_tokens": merged_tokens,
+                        "merge_groups": merge_groups,
+                        "tokens_path": tokens_path,
+                        "heatmap_path": heatmap_path,
+                        "rows": [],
+                        "steps": [],
+                        "actions": [],
+                        "title": f"ep{ep_id} {scene_id_safe}",
+                        "finalize": _finalize_attn_state,
+                        "cross_token_weights": _cross_attn_token_weights,
+                    }
+                )
+
         loss = 0.
         total_actions = 0.
         
@@ -922,7 +1872,13 @@ class RLTrainer(BaseVLNCETrainer):
                                self.config.IL.loc_noise, 
                                self.config.MODEL.merge_ghost, 
                                ghost_aug) for _ in range(self.envs.num_envs)]
+        
+        for gmap in self.gmaps:
+            gmap.collisions = []
+
         prev_vp = [None] * self.envs.num_envs
+        step_col_counts = [0] * self.envs.num_envs
+        last_col_counts = [0] * self.envs.num_envs
 
         for stepk in range(self.max_len): 
             total_actions += self.envs.num_envs
@@ -978,19 +1934,88 @@ class RLTrainer(BaseVLNCETrainer):
             nav_inputs.update({
                 'mode': 'navigation',
                 'txt_embeds': txt_embeds, 
-                'txt_masks': txt_masks, 
+                'txt_masks': txt_masks,
+                # Stage-A needs cross_attn_scores even when attention dumping is off.
+                'return_attentions': dump_instr_attn or scoring_eval_on,
             })
             no_vp_left = nav_inputs.pop('no_vp_left') 
             nav_outs = self.policy.net(**nav_inputs)
             nav_logits = nav_outs['global_logits']
+
+            if scoring_eval_on:
+                scoring_out = self.scoring_reranker.rerank(
+                    nav_outs=nav_outs,
+                    txt_masks=all_txt_masks,
+                    trainer=self,
+                    nav_inputs=nav_inputs,
+                    gmaps=self.gmaps,
+                    cur_vp=cur_vp,
+                    cur_pos=cur_pos,
+                    cur_ori=cur_ori,
+                    task_type=task_type,
+                    stepk=stepk,
+                    scoring_head=self.scoring_head,
+                )
+                self._log_scoring_debug(stepk, nav_outs, scoring_out)
+                nav_logits = scoring_out['reranked_logits']
+
+            if mode in ['eval', 'infer']:
+                # instruction 블라인드 처리 → visual bias 추출
+                empty_masks = torch.zeros_like(txt_masks, dtype=torch.bool)
+                empty_masks[:, 0] = True
+
+                nav_inputs_empty = nav_inputs.copy()
+                nav_inputs_empty['txt_masks'] = empty_masks
+                nav_inputs_empty['return_attentions'] = False
+
+                with torch.no_grad():
+                    nav_outs_empty = self.policy.net(**nav_inputs_empty)
+                    logit_empty = nav_outs_empty['global_logits']
+
             nav_probs = F.softmax(nav_logits, 1)
             for i, gmap in enumerate(self.gmaps):
                 gmap.node_stop_scores[cur_vp[i]] = nav_probs[i, 0].data.item() 
 
             if mode == 'train' or self.config.VIDEO_OPTION:
                 teacher_actions = self._teacher_action_new(nav_inputs['gmap_vp_ids'], no_vp_left, mode == 'train')
-            if mode == 'train': 
+            if mode == 'train':
                 loss += F.cross_entropy(nav_logits, teacher_actions, reduction='sum', ignore_index=-100)
+                if self.scoring_head is not None:
+                    aux_out = self._scoring_aux_loss(
+                        nav_logits=nav_logits,
+                        nav_outs=nav_outs,
+                        nav_inputs=nav_inputs,
+                        cur_vp=cur_vp,
+                        cur_pos=cur_pos,
+                        cur_ori=cur_ori,
+                        task_type=task_type,
+                        stepk=stepk,
+                        teacher_actions=teacher_actions,
+                    )
+                    if aux_out is None:
+                        aux_out = {}
+                    for k in (
+                        "sh_mse_loss",
+                        "sh_pred_ndtw_mean",
+                        "sh_pred_ndtw_std",
+                        "sh_real_ndtw_mean",
+                        "sh_real_ndtw_std",
+                        "sh_ndtw_corr_spearman",
+                        "num_scoring_pairs",
+                    ):
+                        self.logs[k].append(aux_out.get(k, 0.0))
+
+                    # ── Joint Score FT (J1): accumulate SH loss ──────────────
+                    if self._joint_ft_mode:
+                        wm_cfg = self._cfg_get(self.config.MODEL, "WM", None)
+                        score_alpha = float(self._cfg_get(wm_cfg, "SCORE_ALPHA", 1.0)) if wm_cfg else 1.0
+
+                        sh_loss_t = aux_out.get("sh_loss_tensor")
+                        if sh_loss_t is not None and isinstance(sh_loss_t, torch.Tensor):
+                            loss = loss + score_alpha * sh_loss_t
+                            self.logs["joint_sh_loss"].append(float(sh_loss_t.detach()))
+
+                        self._joint_train_iter += 1
 
             # determine action
             if feedback == 'sample':
@@ -1004,10 +2029,51 @@ class RLTrainer(BaseVLNCETrainer):
                 raise NotImplementedError
             cpu_a_t = a_t.cpu().numpy()
 
+            if dump_instr_attn and (attn_states is not None):
+                try:
+                    cross_scores = nav_outs.get('cross_attn_scores', None)
+                    if cross_scores is not None:
+                        for i in range(min(self.envs.num_envs, len(attn_states))):
+                            state = attn_states[i]
+                            action_idx = int(a_t[i].item()) if a_t.numel() > 0 else -1
+                            tok_w = state["cross_token_weights"](cross_scores, env_idx=i, query_idx=action_idx)
+                            mask_idx = state.get("mask_idx", [])
+                            if tok_w.numel() == 0 or len(mask_idx) == 0:
+                                continue
+
+                            masked_w = tok_w[mask_idx].detach().float().cpu().numpy()
+                            groups = state.get("merge_groups", [])
+                            if len(groups) == 0:
+                                continue
+                            merged_w = np.array([masked_w[g].sum() for g in groups], dtype=np.float32)
+                            s = float(merged_w.sum())
+                            if s > 0:
+                                merged_w = merged_w / s
+
+                            state["rows"].append(merged_w)
+                            state["steps"].append(int(stepk))
+                            state["actions"].append(int(action_idx))
+
+                            # append top-k tokens for quick inspection
+                            merged_tokens = state.get("merged_tokens", [])
+                            k = min(10, len(merged_w))
+                            if k > 0 and len(merged_tokens) == len(merged_w):
+                                top_idx = np.argsort(-merged_w)[:k]
+                                top_parts = [f"{merged_tokens[j]}:{float(merged_w[j]):.6f}" for j in top_idx]
+                                with open(state["tokens_path"], "a") as f:
+                                    f.write(f"{stepk}\t{action_idx}\t" + " ".join(top_parts) + "\n")
+                except Exception as e:
+                    logger.warning(f"[attn_dump] failed to record per-step attention: {e}")
+
             # make equiv action
             env_actions = []
             use_tryout = (self.config.IL.tryout and not self.config.TASK_CONFIG.SIMULATOR.HABITAT_SIM_V0.ALLOW_SLIDING) 
+            current_episodes = self.envs.current_episodes()
             for i, gmap in enumerate(self.gmaps):
+                ep_id = str(current_episodes[i].episode_id)
+                current_gt_path = []
+                if hasattr(self, 'gt_data') and ep_id in self.gt_data:
+                    current_gt_path = self.gt_data[ep_id]['locations']
                 if cpu_a_t[i] == 0 or stepk == self.max_len - 1 or no_vp_left[i]: 
                     # stop at node with max stop_prob
                     vp_stop_scores = [(vp, stop_score) for vp, stop_score in gmap.node_stop_scores.items()]
@@ -1024,6 +2090,8 @@ class RLTrainer(BaseVLNCETrainer):
                             'nodes': list(gmap.node_pos.values()),
                             'ghosts': list(gmap.ghost_aug_pos.values()),
                             'predict_ghost': stop_pos,
+                            'collisions': gmap.collisions,
+                            'gt_path': current_gt_path,
                     }
                     env_actions.append(
                         {
@@ -1054,6 +2122,8 @@ class RLTrainer(BaseVLNCETrainer):
                             'ghosts': list(gmap.ghost_aug_pos.values()),
                             'predict_ghost': ghost_pos,
                             'teacher_ghost': teacher_ghost,
+                            'collisions': gmap.collisions,
+                            'gt_path': current_gt_path,
                         }
                     else:
                         vis_info = None
@@ -1082,6 +2152,83 @@ class RLTrainer(BaseVLNCETrainer):
 
             outputs = self.envs.step(env_actions)
             observations, _, dones, infos = [list(x) for x in zip(*outputs)]
+            for i in range(self.envs.num_envs):
+                col_info = infos[i].get('collisions', {'is_collision': False, 'count': 0})
+                is_hard_col = col_info['is_collision'] # 쾅! (Hard Collision)
+                current_col_count = col_info['count']  # 시뮬레이터 누적 충돌 수
+                
+                # 2. Hard Collision 카운트 (기존 매트릭용)
+                if is_hard_col:
+                    step_col_counts[i] += 1
+
+                # 3. Sliding/Diff 계산 (VIDEO_OPTION이 꺼져있어도 계산됨)
+                diff = current_col_count - last_col_counts[i]
+                last_col_counts[i] = current_col_count # 상태 업데이트
+            
+            if self.config.VIDEO_OPTION:
+                for i in range(self.envs.num_envs):
+
+                    # 2. 좌표 가져오기 (c_pos)
+                    c_pos = None
+                    if 'position' in infos[i]:
+                        c_pos = infos[i]['position']['position']
+                    elif 'position_infer' in infos[i]:
+                        c_pos = infos[i]['position_infer']['position'][-1]
+                    
+                    if c_pos is None:
+                        action_data = env_actions[i]['action']
+                        if action_data['act'] == 4: 
+                            c_pos = action_data['ghost_pos']
+                        else:
+                            c_pos = action_data['stop_pos']
+
+                    path_len = len(c_pos) if isinstance(c_pos, list) else 1
+                    
+                    # 3. 저장 및 로그 출력
+                    if diff > 0: # 충돌 횟수가 늘어난 경우 (슬라이딩 포함)
+                        
+                        # 로그 메시지 설정
+                        if is_hard_col and diff > 0:
+                            log_tag = "[CRASH & SLIDE]"
+                        elif is_hard_col:
+                            log_tag = "[!!!CRASH!!!]"
+                        else:
+                            log_tag = "[SLIDING]"
+                        
+                        print(f"{log_tag} Step: {stepk}, Env: {i}, ColStep: {current_col_count} (+{diff}), PathLen: {path_len}")
+                        
+                        # [핵심 로직] 전체 경로의 끝부분에서 diff만큼만 잘라서 저장
+                        if 'position' in infos[i] and 'position' in infos[i]['position']:
+                            pos_data = infos[i]['position']['position'] # 전체 경로 리스트
+                            
+                            if isinstance(pos_data, list) and len(pos_data) >= diff:
+                                # 뒤에서부터 diff 개수만큼 가져옴 (슬라이딩이 일어난 구간)
+                                sliding_segment = pos_data[-diff:] 
+                                
+                                for idx, p in enumerate(sliding_segment):
+                                    # 세그먼트의 마지막 점이면서, 하드 충돌 플래그가 있으면 -> Collision
+                                    if is_hard_col and idx == len(sliding_segment) - 1:
+                                        self.gmaps[i].collisions.append((p, "collision"))
+                                    else:
+                                        # 그 외에는 모두 Sliding
+                                        self.gmaps[i].collisions.append((p, "sliding"))
+                            
+                            # (예외 처리) 경로 리스트가 아니라 단일 좌표로 들어오는 경우
+                            elif not isinstance(pos_data, list) and pos_data is not None:
+                                col_type = "collision" if is_hard_col else "sliding"
+                                self.gmaps[i].collisions.append((pos_data, col_type))
+
+                    elif is_hard_col: # 횟수는 안 늘었지만 충돌 플래그가 뜬 경우 (제자리 쿵)
+                        print(f"[!!!CRASH!!!] Step: {stepk}, Env: {i}, ColStep: {current_col_count}, PathLen: {path_len}")
+                        if 'position' in infos[i] and 'position' in infos[i]['position']:
+                            pos_data = infos[i]['position']['position']
+                            last_pos = pos_data[-1] if isinstance(pos_data, list) else pos_data
+                            self.gmaps[i].collisions.append((last_pos, "collision"))
+
+                    else:
+                        print(f"[Normal Move] Step: {stepk}, Env: {i}, ColStep: {current_col_count}, PathLen: {path_len}")
+                    
+                
 
             # calculate metric
             if mode == 'eval':
@@ -1095,12 +2242,16 @@ class RLTrainer(BaseVLNCETrainer):
                     pred_path = np.array(info['position']['position'])
                     distances = np.array(info['position']['distance'])
                     metric = {}
+                    metric['instruction'] = curr_eps[i].instruction.instruction_text
+                    metric['scene_id'] = curr_eps[i].scene_id
                     metric['steps_taken'] = info['steps_taken']
                     metric['distance_to_goal'] = distances[-1]
                     metric['success'] = 1. if distances[-1] <= 3. else 0.
                     metric['oracle_success'] = 1. if (distances <= 3.).any() else 0.
                     metric['path_length'] = float(np.linalg.norm(pred_path[1:] - pred_path[:-1],axis=1).sum())
                     metric['collisions'] = info['collisions']['count'] / len(pred_path)
+                    metric['collisions_step'] = step_col_counts[i]
+                    metric['sliding_step'] = last_col_counts[i] - step_col_counts[i]
                     gt_length = distances[0]
                     metric['spl'] = metric['success'] * gt_length / max(gt_length, metric['path_length'])
                     dtw_distance = fastdtw(pred_path, gt_path, dist=NDTW.euclidean_distance)[0]
@@ -1111,7 +2262,8 @@ class RLTrainer(BaseVLNCETrainer):
                     if ep_id in self.stat_eps:
                         print("ERROR!!!!!!!!!! ", ep_id)
                     self.stat_eps[ep_id] = metric
-                    self.pbar.update()
+                    if self.pbar is not None:
+                        self.pbar.update()
 
             # record path
             if mode == 'infer':
@@ -1143,6 +2295,13 @@ class RLTrainer(BaseVLNCETrainer):
             if sum(dones) > 0:
                 for i in reversed(list(range(self.envs.num_envs))):
                     if dones[i]:
+                        if dump_instr_attn and (attn_states is not None):
+                            try:
+                                attn_states[i]["finalize"](attn_states[i])
+                            except Exception as e:
+                                logger.warning(f"[attn_dump] failed to finalize heatmap: {e}")
+                            attn_states.pop(i)
+
                         not_done_index.pop(i)
                         self.envs.pause_at(i)
                         observations.pop(i)
@@ -1161,6 +2320,14 @@ class RLTrainer(BaseVLNCETrainer):
                                                                         max_length=instr_max_len, pad_id=instr_pad_id, task_type=task_type)
             batch = batch_obs(observations, self.device)
             batch = apply_obs_transforms_batch(batch, self.obs_transforms)
+
+        if dump_instr_attn and (attn_states is not None):
+            # safety net: if an episode didn't reach done within max_len, still save what we collected
+            for state in attn_states:
+                try:
+                    state["finalize"](state)
+                except Exception as e:
+                    logger.warning(f"[attn_dump] failed to finalize heatmap (end of rollout): {e}")
 
         if mode == 'train':
             loss = ml_weight * loss / total_actions 

@@ -1,0 +1,30 @@
+episode_id: 303
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 62025
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁begin ▁looking ▁towards ▁a ▁hang ing ▁ rack ? ▁I ▁guess ▁you ▁would ▁call ▁it ? ▁I - ▁I ▁dun no , ▁one ▁of ▁those ▁pole s ▁in ▁a ▁close t ▁that ▁you ▁hang ▁stuff ▁on . ▁Anyway s , ▁you ' re ▁right ▁next ▁to ▁a ▁she lf ▁with ▁a ▁window ▁over ▁it . ▁Turn ▁to ▁your ▁right , ▁and ▁move ▁towards ▁the ▁mirror , ▁and ▁then ▁turn ▁right ▁again ▁and ▁move ▁out ▁of ▁this ▁big ▁walk - in ▁close t . ▁Go ▁to ▁the ▁right ▁side ▁of ▁the ▁bed , ▁and ▁then ▁continue ▁forward ▁out ▁of ▁the ▁ar ched ▁door ▁into ▁a ▁circular ▁at rium . ▁You ' re ▁going ▁to ▁move ▁straight ▁through ▁the ▁circular ▁at rium ▁and ▁into ▁the ▁next ▁one , ▁and ▁then ▁skirt ▁around ▁that ▁at rium ' s ▁center ▁to ▁the ▁left , ▁moving ▁past ▁a ▁stair case ▁and ▁one ▁big ▁ar ch way . ▁You ' re ▁moving ▁into ▁the ▁ar ch way ▁just ▁to ▁the ▁right ▁of ▁the ▁big ▁wood - bord er ed ▁one , ▁and ▁then ▁you ▁are ▁taking ▁a ▁big ▁wood - bord er ed ▁ar ch way ▁on ▁the ▁left ▁of ▁the ▁hall way ▁that ▁you ' re ▁moving ▁into . ▁Just ▁go ▁straight ▁through ▁that ▁next ▁to ▁the ▁near ▁left ▁corner ▁of ▁a ▁di ning ▁table ▁with ▁lots ▁of ▁chair s , ▁and ▁once ▁you ' re ▁standing ▁there , ▁at ▁the ▁corner ▁of ▁that ▁di ning ▁table , ▁you ▁are ▁done . </s>
+
+[detokenized]
+You begin looking towards a hanging rack? I guess you would call it? I- I dunno, one of those poles in a closet that you hang stuff on. Anyways, you're right next to a shelf with a window over it. Turn to your right, and move towards the mirror, and then turn right again and move out of this big walk-in closet. Go to the right side of the bed, and then continue forward out of the arched door into a circular atrium. You're going to move straight through the circular atrium and into the next one, and then skirt around that atrium's center to the left, moving past a staircase and one big archway. You're moving into the archway just to the right of the big wood-bordered one, and then you are taking a big wood-bordered archway on the left of the hallway that you're moving into. Just go straight through that next to the near left corner of a dining table with lots of chairs, and once you're standing there, at the corner of that dining table, you are done.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	Turn:0.154555 right,:0.105974 closet:0.062263 and:0.055431 move:0.047334 and:0.031644 your:0.031376 and:0.030688 taking:0.030512 on:0.022175
+1	6	right:0.207409 again:0.065823 turn:0.055273 and:0.044667 hanging:0.029355 bed,:0.026046 you:0.025163 walk-in:0.015343 begin:0.014740 right:0.014475
+2	8	side:0.148965 Go:0.115703 to:0.056346 this:0.054552 then:0.031102 left,:0.027254 of:0.021514 of:0.019752 closet.:0.019739 atrium's:0.018615
+3	11	continue:0.237353 side:0.110165 this:0.038240 atrium's:0.031541 walk-in:0.025624 to:0.024025 table,:0.023180 Go:0.017525 left,:0.017031 center:0.014936
+4	14	a:0.085821 into:0.077637 forward:0.066807 big:0.044950 continue:0.039898 walk-in:0.028258 closet.:0.026163 the:0.020768 staircase:0.020025 bed,:0.019408
+5	20	right:0.060597 right:0.054609 into:0.032131 move:0.031780 a:0.030983 the:0.029690 the:0.028544 big:0.028259 towards:0.028050 to:0.028036
+6	20	continue:0.120301 forward:0.113204 going:0.110239 archway.:0.040730 archway:0.029319 into:0.024752 wood-bordered:0.024370 of:0.023495 circular:0.023256 chairs,:0.021502
+7	22	the:0.105222 and:0.070356 next:0.056144 atrium:0.049559 the:0.047216 move:0.042104 straight:0.031993 around:0.026422 skirt:0.026331 big:0.024414
+8	25	the:0.075994 one,:0.073369 atrium:0.067629 You're:0.056186 into:0.049899 straight:0.043298 through:0.040995 next:0.036039 archway.:0.028758 closet.:0.027424
+9	27	skirt:0.144610 that:0.050248 a:0.047672 center:0.043217 atrium:0.035160 out:0.034648 the:0.031835 chairs,:0.029977 around:0.024910 dining:0.021909
+10	35	moving:0.253440 left:0.127668 past:0.114580 right:0.083007 skirt:0.062123 chairs,:0.036909 around:0.019708 walk-in:0.018278 table,:0.015479 corner:0.015065
+11	36	wood-bordered:0.164098 archway:0.077968 one,:0.059330 the:0.042910 archway.:0.041518 chairs,:0.028685 corner:0.024664 through:0.023898 the:0.023662 moving:0.023183
+12	40	archway:0.097063 You're:0.068500 the:0.065082 wood-bordered:0.046726 the:0.042812 big:0.040432 corner:0.038940 moving:0.031603 the:0.031308 through:0.028339
+13	45	moving:0.335485 You're:0.095693 left:0.079386 chairs,:0.026407 the:0.026031 corner:0.025574 at:0.022747 big:0.022153 table,:0.018713 dining:0.017433
+14	49	moving:0.132559 of:0.117726 right:0.086096 left:0.057398 wood-bordered:0.057100 left:0.046187 on:0.040360 the:0.038447 skirt:0.033605 moving:0.031200
+15	50	right:0.168383 left:0.116793 moving:0.072454 the:0.063289 corner:0.052470 big:0.051927 to:0.051591 left:0.043999 straight:0.033482 table:0.027883
+16	0	the:0.274298 through:0.115383 next:0.082994 done.:0.080418 there,:0.080182 corner:0.066010 lots:0.065465 that:0.037316 at:0.020797 arched:0.007971

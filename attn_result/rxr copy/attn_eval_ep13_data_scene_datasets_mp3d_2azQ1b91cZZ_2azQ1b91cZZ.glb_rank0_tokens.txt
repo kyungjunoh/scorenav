@@ -1,0 +1,38 @@
+episode_id: 13
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 13779
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Okay ▁right ▁now ▁you ▁are ▁fac ing ▁the ▁glass ▁window . ▁Turn ▁to ▁your ▁right ▁and ▁walk ▁straight ▁and ▁enter ▁into ▁the ▁second ▁door ▁to ▁your ▁right ▁and ▁walk ▁straight ▁to ▁the ▁open ▁door ▁till ▁you ▁reach ▁a ▁barbecue ▁grill ▁to ▁your ▁right . ▁Then ▁turn ▁to ▁your ▁left ▁and ▁you ▁enter ▁into ▁the ▁se ating ▁area . ▁Walk ▁straight ▁towards ▁the ▁table ▁to ▁the ▁right . ▁Now ▁turn ▁around ▁and ▁you ▁see ▁a ▁open ▁door ▁to ▁your ▁right . ▁Walk ▁straight ▁towards ▁the ▁open ▁door . ▁Now ▁you ▁see ▁a ▁table ▁to ▁your ▁right ▁with ▁a ▁frame ▁to ▁the ▁wall ▁sorry ▁you ▁see ▁a ▁table ▁to ▁your ▁left ▁with ▁a ▁frame ▁to ▁the ▁wall ▁and ▁sofa ▁to ▁your ▁right . ▁Walk ▁towards ▁the ▁sofa ▁and ▁turn ▁to ▁your ▁right ▁slightly ▁and ▁walk ▁towards ▁the ▁sofa ▁which ▁is ▁in ▁front ▁of ▁the ▁glass ▁window . ▁This ▁is ▁the ▁end ▁point . </s>
+
+[detokenized]
+Okay right now you are facing the glass window. Turn to your right and walk straight and enter into the second door to your right and walk straight to the open door till you reach a barbecue grill to your right. Then turn to your left and you enter into the seating area. Walk straight towards the table to the right. Now turn around and you see a open door to your right. Walk straight towards the open door. Now you see a table to your right with a frame to the wall sorry you see a table to your left with a frame to the wall and sofa to your right. Walk towards the sofa and turn to your right slightly and walk towards the sofa which is in front of the glass window. This is the end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	3	right:0.468200 and:0.077835 your:0.057888 to:0.050072 facing:0.042804 point.:0.020872 walk:0.015034 the:0.013607 the:0.013265 you:0.011593
+1	6	and:0.092931 right:0.082859 second:0.082218 straight:0.069522 your:0.063422 to:0.053313 walk:0.037777 sofa:0.035985 to:0.032621 barbecue:0.021861
+2	7	your:0.131202 and:0.118734 to:0.069977 straight:0.066302 right:0.056334 walk:0.039003 enter:0.031271 area.:0.028210 seating:0.019548 into:0.019041
+3	9	right:0.207935 and:0.140047 your:0.119796 seating:0.076019 to:0.055683 and:0.023205 second:0.018537 with:0.018027 right:0.017635 with:0.013529
+4	10	straight:0.271892 walk:0.125832 till:0.066862 table:0.032738 to:0.026406 your:0.022843 left:0.022042 sofa:0.021616 point.:0.021591 turn:0.021494
+5	14	straight:0.325860 till:0.109285 walk:0.048237 you:0.033364 table:0.023001 right.:0.022834 sofa:0.019657 and:0.019598 to:0.016798 the:0.016090
+6	15	till:0.166523 straight:0.132522 walk:0.065190 you:0.032863 left:0.024773 right.:0.024335 reach:0.022715 seating:0.022554 your:0.022263 Then:0.019177
+7	17	till:0.321803 straight:0.104507 Then:0.044000 seating:0.036643 right.:0.019987 you:0.019266 sofa:0.017582 sofa:0.014758 and:0.014736 you:0.014275
+8	18	till:0.216450 straight:0.187841 walk:0.037280 seating:0.027746 sofa:0.020444 and:0.018196 you:0.018196 Walk:0.015627 the:0.014980 to:0.014068
+9	19	till:0.240205 straight:0.132250 walk:0.050537 Then:0.024343 you:0.023908 reach:0.021479 seating:0.021333 sofa:0.020450 Walk:0.020003 and:0.018400
+10	20	straight:0.182691 till:0.166783 walk:0.056138 Then:0.046428 to:0.033342 sofa:0.022190 you:0.020736 reach:0.020193 right.:0.018973 straight:0.018635
+11	21	straight:0.216365 till:0.097123 Then:0.052470 walk:0.046636 to:0.034776 sofa:0.024638 reach:0.021757 and:0.019934 straight:0.017738 you:0.017189
+12	22	straight:0.221662 till:0.068046 Then:0.052385 to:0.031130 walk:0.030716 walk:0.028673 open:0.027290 sofa:0.026308 reach:0.021961 sofa:0.018053
+13	23	straight:0.218065 till:0.052777 Then:0.042241 open:0.032947 walk:0.026983 sofa:0.026034 to:0.026023 reach:0.023544 walk:0.022702 and:0.021159
+14	24	straight:0.198295 till:0.040399 open:0.035395 Then:0.030754 walk:0.026762 and:0.026458 open:0.026052 sofa:0.024109 reach:0.023434 to:0.021064
+15	25	straight:0.152712 open:0.036542 open:0.035988 till:0.030032 and:0.027562 walk:0.023794 Then:0.021912 sofa:0.021448 the:0.021421 reach:0.020305
+16	26	straight:0.108422 open:0.039724 open:0.036306 and:0.026971 walk:0.025741 facing:0.025091 the:0.024414 till:0.024060 to:0.022273 door:0.022032
+17	27	straight:0.083057 open:0.037817 open:0.036392 walk:0.034104 the:0.027240 facing:0.026943 and:0.026161 to:0.025868 door:0.024881 Turn:0.022232
+18	28	to:0.052493 facing:0.046335 door:0.039880 and:0.038675 right:0.036009 window.:0.035107 your:0.032423 into:0.025731 till:0.023307 straight:0.021381
+19	29	to:0.050986 facing:0.047540 and:0.040756 window.:0.040025 door:0.038503 right:0.032579 your:0.030164 into:0.027114 straight:0.024237 till:0.023048
+20	30	walk:0.093440 straight:0.069895 and:0.041381 Turn:0.038565 window.:0.033472 to:0.027109 right:0.025906 your:0.025682 facing:0.022911 seating:0.021340
+21	31	walk:0.096622 straight:0.073360 and:0.041309 Turn:0.039391 window.:0.035411 to:0.027491 right:0.026529 your:0.025331 facing:0.023728 glass:0.020251
+22	32	to:0.056262 facing:0.049930 window.:0.042859 and:0.037875 door:0.037360 right:0.034956 your:0.031598 into:0.029411 straight:0.028388 open:0.023085
+23	33	to:0.054200 facing:0.047324 window.:0.041708 and:0.039449 door:0.039307 right:0.033138 into:0.032159 your:0.030066 straight:0.027093 open:0.023374
+24	34	to:0.052397 facing:0.046527 door:0.041509 and:0.040942 window.:0.040838 into:0.034903 right:0.031619 your:0.028987 straight:0.025241 open:0.023475

@@ -1,0 +1,34 @@
+episode_id: 311
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 24879
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Now ▁you ▁are ▁standing ▁fac ing ▁towards ▁the ▁windows , ▁turn ▁behind ▁and ▁you ▁can ▁see ▁a ▁sofa , ▁a ▁te apo y ▁in ▁front ▁of ▁you . ▁Start ▁walking ▁in ▁between ▁the ▁white ▁cou ch ▁and ▁the ▁sofa . ▁Walk ▁straight ▁and ▁enter ▁into ▁the ▁kitchen . A fter ▁you ▁enter ▁the ▁kitchen ▁door ▁take ▁a ▁right ▁turn ▁and ▁there ▁is ▁a ▁other ▁door ▁start ▁walking ▁into ▁that ▁door ▁and ▁you ▁will ▁come ▁across ▁the ▁another ▁door , ▁walk ▁straight ▁pas sing ▁all ▁the ▁door s ▁till ▁you ▁reach ▁the ▁end . ▁You ▁can ▁see ▁a ▁wall ▁with ▁a ▁small ▁window ▁from ▁there ▁take ▁a ▁left ▁turn ▁and ▁you ▁can ▁see ▁a ▁walk ▁way . ▁After ▁taking ▁left ▁take ▁a ▁another ▁left ▁there ▁is ▁a ▁was h ▁room ▁enter ▁into ▁that ▁and ▁stand ▁in ▁front ▁of ▁the ▁mirror ▁and ▁that ▁is ▁the ▁end ▁point . </s>
+
+[detokenized]
+Now you are standing facing towards the windows, turn behind and you can see a sofa, a teapoy in front of you. Start walking in between the white couch and the sofa. Walk straight and enter into the kitchen.After you enter the kitchen door take a right turn and there is a other door start walking into that door and you will come across the another door, walk straight passing all the doors till you reach the end. You can see a wall with a small window from there take a left turn and you can see a walk way. After taking left take a another left there is a wash room enter into that and stand in front of the mirror and that is the end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	behind:0.274066 turn:0.157978 windows,:0.110100 is:0.063139 you:0.055556 and:0.046533 see:0.032841 Start:0.028924 kitchen.After:0.018209 walking:0.014803
+1	6	straight:0.197847 Walk:0.136797 walking:0.082239 and:0.053345 teapoy:0.028681 there:0.021744 front:0.021095 start:0.020175 sofa.:0.019094 and:0.017274
+2	8	into:0.269022 the:0.113878 straight:0.048743 enter:0.032805 and:0.023037 kitchen.After:0.018999 is:0.018995 wash:0.018780 point.:0.016114 and:0.015682
+3	15	right:0.136435 and:0.107325 a:0.100220 turn:0.076028 take:0.063234 can:0.062716 kitchen.After:0.038050 is:0.022378 that:0.020095 Now:0.014588
+4	16	you:0.168247 across:0.107984 come:0.105697 door,:0.072677 mirror:0.045350 wash:0.042440 walking:0.033423 walk:0.031381 will:0.020748 kitchen.After:0.019395
+5	20	wash:0.071665 walk:0.071028 the:0.051504 till:0.037632 straight:0.036512 kitchen:0.033919 and:0.032127 passing:0.027661 a:0.027059 other:0.023472
+6	23	walk:0.240543 straight:0.143202 passing:0.119677 wash:0.119114 mirror:0.077065 till:0.026204 kitchen.After:0.024041 windows,:0.020102 end.:0.016353 sofa,:0.014516
+7	23	the:0.155836 another:0.146110 door:0.074126 the:0.041293 straight:0.038620 kitchen.After:0.036981 is:0.036598 wash:0.031572 door:0.028829 behind:0.028344
+8	26	see:0.062425 mirror:0.053082 and:0.049029 end.:0.043845 way.:0.038896 kitchen.After:0.027487 front:0.027427 passing:0.026478 enter:0.021739 the:0.021552
+9	28	and:0.072999 start:0.047271 reach:0.029296 end.:0.028605 mirror:0.028050 and:0.027910 there:0.026458 passing:0.025707 you:0.025689 a:0.023979
+10	30	walk:0.147622 you:0.079147 door,:0.063136 and:0.050756 straight:0.048235 left:0.044018 a:0.038403 that:0.021786 reach:0.021515 wash:0.019186
+11	33	walk:0.258076 mirror:0.118092 end:0.078256 across:0.057418 front:0.028498 the:0.023797 another:0.022030 come:0.018262 other:0.017201 straight:0.017172
+12	29	a:0.143156 right:0.088303 turn:0.087051 take:0.085925 and:0.078679 you:0.051109 left:0.032711 passing:0.029388 start:0.026334 reach:0.025717
+13	38	reach:0.172088 till:0.116641 there:0.076695 straight:0.070721 is:0.062565 another:0.049535 you:0.049469 passing:0.046314 walk:0.036145 that:0.029725
+14	42	taking:0.251895 another:0.068214 left:0.052610 mirror:0.050051 point.:0.034608 a:0.032196 the:0.030190 way.:0.029433 see:0.028330 end.:0.027955
+15	43	taking:0.230740 the:0.095120 a:0.094856 way.:0.081239 mirror:0.049664 see:0.049383 of:0.044285 left:0.044081 a:0.043699 another:0.040754
+16	46	another:0.151246 a:0.110434 take:0.087549 left:0.085834 there:0.071098 the:0.071030 is:0.066715 small:0.065491 of:0.059307 way.:0.043391
+17	45	you:0.107473 end.:0.069432 left:0.066130 left:0.058869 till:0.053221 reach:0.052379 the:0.048539 You:0.047663 another:0.041649 can:0.041143
+18	49	left:0.154983 another:0.105146 a:0.091138 is:0.079967 the:0.072155 take:0.053571 mirror:0.048377 left:0.045791 of:0.041507 there:0.037355
+19	51	front:0.180293 in:0.101574 mirror:0.059922 end:0.053431 wash:0.049551 left:0.047104 enter:0.044406 enter:0.029022 that:0.026843 turn:0.025073
+20	0	the:0.195910 front:0.185859 of:0.140950 in:0.126306 mirror:0.031843 take:0.031111 that:0.027942 a:0.025091 point.:0.024348 left:0.024117

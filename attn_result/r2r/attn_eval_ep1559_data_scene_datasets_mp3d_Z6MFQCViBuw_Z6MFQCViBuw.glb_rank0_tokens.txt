@@ -1,0 +1,16 @@
+episode_id: 1559
+scene_id: data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Walk ▁through ▁the ▁door way ▁to ▁your ▁left , ▁and ▁stop ▁as ▁you ▁pass ▁through ▁the ▁door . </s>
+
+[detokenized]
+Walk through the doorway to your left, and stop as you pass through the door.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	6	left,:0.160512 through:0.156227 doorway:0.137640 door.:0.136010 to:0.086464 the:0.076372 pass:0.057920 as:0.050835 through:0.048220 you:0.035359
+2	9	left,:0.413892 through:0.184249 door.:0.146240 doorway:0.056914 the:0.050472 as:0.046184 stop:0.029224 pass:0.024993 through:0.016819 you:0.014664
+3	0	through:0.425281 door.:0.259739 left,:0.097077 pass:0.092669 doorway:0.050693 the:0.022846 through:0.022100 as:0.017618 and:0.010894 you:0.000836

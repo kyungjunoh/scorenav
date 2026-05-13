@@ -1,0 +1,21 @@
+episode_id: 4
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 72545
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁fac ing ▁towards ▁the ▁steps , ▁climb ▁down ▁the ▁steps . ▁And ▁turn ▁right ▁you ▁can ▁find ▁a ▁open ▁door , ▁just ▁be side ▁the ▁closed ▁door . ▁Walk ▁near ▁to ▁the ▁open ▁door ▁and ▁enter ▁the ▁door ▁and ▁walk ▁on to ▁the ▁mat . ▁And ▁walk ▁straight ▁till ▁the ▁glob e ▁and ▁the ▁books ▁and ▁stand ▁in ▁front ▁of ▁it . ▁This ▁is ▁the ▁end ▁point ▁and ▁you ▁have ▁reached ▁the ▁destination . </s>
+
+[detokenized]
+You are facing towards the steps, climb down the steps. And turn right you can find a open door, just beside the closed door. Walk near to the open door and enter the door and walk onto the mat. And walk straight till the globe and the books and stand in front of it. This is the end point and you have reached the destination.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	steps,:0.190897 beside:0.150704 And:0.101391 the:0.076474 it.:0.027447 mat.:0.026950 towards:0.025068 globe:0.024861 can:0.023703 facing:0.021922
+1	7	the:0.233856 And:0.205486 globe:0.031944 near:0.030354 books:0.028965 it.:0.027946 mat.:0.021957 and:0.017960 turn:0.016696 front:0.016345
+2	8	the:0.096619 And:0.090545 can:0.072118 right:0.070663 beside:0.064008 globe:0.042641 climb:0.041987 you:0.041607 are:0.034921 turn:0.033801
+3	11	to:0.297383 near:0.075482 Walk:0.073723 globe:0.056465 till:0.043105 are:0.036391 books:0.034787 the:0.032346 the:0.030459 the:0.030458
+4	15	And:0.203933 walk:0.172761 beside:0.087950 globe:0.081650 it.:0.060201 walk:0.054594 straight:0.047207 till:0.040624 the:0.040037 of:0.037830
+5	18	straight:0.342827 walk:0.157638 globe:0.150602 beside:0.096586 till:0.059546 it.:0.052371 steps,:0.027180 the:0.019481 of:0.018074 the:0.016631
+6	23	straight:0.320086 till:0.192670 walk:0.076627 it.:0.052283 stand:0.046193 globe:0.041517 destination.:0.030936 of:0.030823 beside:0.025772 and:0.019532
+7	0	till:0.158469 it.:0.119047 in:0.118210 straight:0.100176 globe:0.071822 of:0.071556 front:0.062924 walk:0.048016 walk:0.042556 destination.:0.031484

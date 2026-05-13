@@ -1,0 +1,36 @@
+episode_id: 501
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 76533
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁From ▁the ▁place ▁you ▁are ▁standing ▁keep ▁moving ▁forward ▁then ▁turn ▁slightly ▁right ▁you ▁can ▁see ▁a ▁door ▁which ▁is ▁opened , ▁exit ▁through ▁it . ▁Then ▁turn ▁slightly ▁right ▁enter ▁the ▁ar ch ▁keep ▁moving ▁in ▁a ▁forward ▁direction , ▁then ▁at ▁the ▁left ▁you ▁can ▁see ▁a ▁room . ▁That ▁is ▁a ▁rest room , ▁enter ▁the ▁rest room . ▁You ▁have ▁reached ▁your ▁destination ▁point . </s>
+
+[detokenized]
+From the place you are standing keep moving forward then turn slightly right you can see a door which is opened, exit through it. Then turn slightly right enter the arch keep moving in a forward direction, then at the left you can see a room. That is a restroom, enter the restroom. You have reached your destination point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	keep:0.348459 forward:0.082166 moving:0.068541 you:0.049726 right:0.044391 turn:0.036785 can:0.030963 see:0.023521 you:0.022704 are:0.017397
+1	5	forward:0.144887 right:0.102876 moving:0.048023 standing:0.044365 you:0.043798 right:0.037999 turn:0.034135 exit:0.033812 turn:0.027977 enter:0.025919
+2	7	then:0.182331 see:0.163516 slightly:0.079285 a:0.043862 door:0.032435 opened,:0.032012 it.:0.026465 is:0.025090 direction,:0.022963 can:0.022595
+3	8	then:0.127335 slightly:0.082657 right:0.075851 see:0.072736 exit:0.048453 which:0.040697 turn:0.036460 slightly:0.026407 through:0.026367 arch:0.025542
+4	10	then:0.134498 slightly:0.085844 right:0.081244 turn:0.061924 see:0.049819 arch:0.043084 enter:0.041464 slightly:0.040494 you:0.033525 direction,:0.032795
+5	13	see:0.094451 forward:0.079304 turn:0.071103 you:0.070818 right:0.066947 slightly:0.064722 direction,:0.040521 place:0.038857 arch:0.037525 turn:0.033833
+6	14	right:0.180229 turn:0.122459 forward:0.078881 slightly:0.057960 arch:0.047686 you:0.033750 direction,:0.032375 restroom,:0.027047 turn:0.024608 restroom.:0.023375
+7	18	right:0.137339 you:0.116743 right:0.095123 turn:0.092131 Then:0.082408 turn:0.068463 keep:0.051012 are:0.038754 standing:0.037553 moving:0.036034
+8	19	turn:0.150152 enter:0.119476 the:0.085883 right:0.076124 through:0.051786 slightly:0.048863 exit:0.041093 forward:0.037192 left:0.035677 are:0.033892
+9	22	arch:0.163151 Then:0.126212 it.:0.087441 direction,:0.082658 opened,:0.058123 the:0.039090 keep:0.035356 which:0.034849 left:0.029070 turn:0.026821
+10	21	Then:0.139456 standing:0.079359 right:0.072280 slightly:0.065679 direction,:0.063266 forward:0.060574 opened,:0.050686 it.:0.044616 exit:0.041083 turn:0.034190
+11	22	Then:0.386336 slightly:0.142683 From:0.093442 That:0.051474 forward:0.041061 slightly:0.035992 see:0.032128 enter:0.030415 direction,:0.019615 door:0.017607
+12	26	right:0.127135 which:0.068619 slightly:0.058503 through:0.058058 restroom.:0.057221 restroom,:0.053218 it.:0.052042 forward:0.044635 turn:0.043759 moving:0.039285
+13	27	slightly:0.158075 turn:0.093215 opened,:0.066377 exit:0.060875 through:0.059895 restroom,:0.053630 right:0.053311 restroom.:0.051795 direction,:0.029795 enter:0.028055
+14	30	enter:0.133229 slightly:0.103329 turn:0.100614 opened,:0.090688 restroom.:0.055157 restroom,:0.051251 right:0.043060 room.:0.025576 direction,:0.024822 place:0.024331
+15	31	turn:0.241063 right:0.202055 slightly:0.140982 enter:0.077732 forward:0.030434 you:0.026774 left:0.025846 the:0.025337 at:0.025203 keep:0.021309
+16	33	moving:0.146721 forward:0.130678 Then:0.100158 keep:0.067967 restroom.:0.062945 left:0.048829 restroom,:0.048796 at:0.039899 the:0.033651 the:0.025089
+17	34	forward:0.288459 left:0.099056 in:0.079425 moving:0.060618 keep:0.054892 at:0.053468 restroom,:0.049926 restroom.:0.045719 the:0.036783 you:0.022463
+18	36	forward:0.267915 left:0.138515 in:0.092246 a:0.091668 You:0.047344 keep:0.042213 moving:0.041480 at:0.040484 restroom.:0.037783 the:0.034659
+19	38	left:0.213198 a:0.171211 forward:0.119541 in:0.088538 direction,:0.074924 at:0.054815 restroom.:0.041025 keep:0.038699 the:0.034496 the:0.032756
+20	39	forward:0.164722 a:0.140347 left:0.129756 direction,:0.094508 in:0.068014 keep:0.053822 moving:0.042916 restroom.:0.036775 You:0.033572 at:0.022888
+21	41	keep:0.237266 a:0.158480 restroom.:0.089685 left:0.086463 the:0.070386 You:0.031959 direction,:0.031741 at:0.031073 in:0.029562 forward:0.025069
+22	0	a:0.194181 the:0.161733 reached:0.116082 enter:0.084552 left:0.074705 room.:0.068730 keep:0.051978 restroom.:0.050650 forward:0.041241 restroom,:0.019540

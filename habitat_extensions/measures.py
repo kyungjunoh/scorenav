@@ -423,13 +423,15 @@ class TopDownMapVLNCE(Measure):
         self._config = config
         with open(self._config.GRAPHS_FILE, "rb") as f:
             self._conn_graphs = pickle.load(f)
+        
+        # [추가] 경로 저장을 위한 리스트 초기화
+        self._trajectory_points = [] 
         super().__init__()
 
     def _get_uuid(self, *args: Any, **kwargs: Any) -> str:
         return self.cls_uuid
 
     def get_original_map(self):
-        habitat_maps.get_topdown_map_from_sim
         top_down_map = maps.get_top_down_map(
             self._sim,
             self._config.MAP_RESOLUTION,
@@ -452,6 +454,10 @@ class TopDownMapVLNCE(Measure):
         )
         self._top_down_map = self.get_original_map()
         agent_position = self._sim.get_agent_state().position
+        
+        # 1. 현재 층 높이 저장
+        self._current_height = agent_position[1]
+
         scene_id = episode.scene_id.split("/")[-1].split(".")[0]
         a_x, a_y = habitat_maps.to_grid(
             agent_position[2],
@@ -459,6 +465,9 @@ class TopDownMapVLNCE(Measure):
             self._top_down_map.shape[0:2],
             sim=self._sim,
         )
+        
+        # [추가] 경로 기록 리스트 초기화 및 시작점 추가
+        self._trajectory_points = [(a_y, a_x)] 
         self._previous_xy_location = (a_y, a_x)
 
         if self._config.FOG_OF_WAR.DRAW:
@@ -474,56 +483,41 @@ class TopDownMapVLNCE(Measure):
                 ),
             )
 
-        if self._config.DRAW_FIXED_WAYPOINTS:
-            maps.draw_mp3d_nodes(
-                self._top_down_map,
-                self._sim,
-                episode,
-                self._conn_graphs[scene_id],
-                self._meters_per_pixel,
-            )
+        # (노드 및 정답 경로 그리기 부분 - 이전 수정 사항 유지)
+        try:
+            if self._config.DRAW_FIXED_WAYPOINTS:
+                maps.draw_mp3d_nodes(
+                    self._top_down_map, self._sim, episode,
+                    self._conn_graphs[scene_id], self._meters_per_pixel,
+                    current_position=agent_position
+                )
 
-        if self._config.DRAW_SHORTEST_PATH:
-            shortest_path_points = self._sim.get_straight_shortest_path_points(
-                agent_position, episode.goals[0].position
-            )
-            maps.draw_straight_shortest_path_points(
-                self._top_down_map,
-                self._sim,
-                self._config.MAP_RESOLUTION,
-                shortest_path_points,
-            )
+            if self._config.DRAW_SHORTEST_PATH:
+                shortest_path_points = self._sim.get_straight_shortest_path_points(
+                    agent_position, episode.goals[0].position
+                )
+                maps.draw_straight_shortest_path_points(
+                    self._top_down_map, self._sim,
+                    self._config.MAP_RESOLUTION, shortest_path_points,
+                )
 
-        if self._config.DRAW_REFERENCE_PATH:
-            maps.draw_reference_path(
-                self._top_down_map,
-                self._sim,
-                episode,
-                self._config.MAP_RESOLUTION,
-                self._meters_per_pixel,
-            )
+            if self._config.DRAW_REFERENCE_PATH:
+                maps.draw_reference_path(
+                    self._top_down_map, self._sim, episode,
+                    self._config.MAP_RESOLUTION, self._meters_per_pixel,
+                    current_position=agent_position
+                )
 
-        # draw source and target points last to avoid overlap
-        if self._config.DRAW_SOURCE_AND_TARGET:
-            maps.draw_source_and_target(
-                self._top_down_map,
-                self._sim,
-                episode,
-                self._meters_per_pixel,
-            )
+            if self._config.DRAW_SOURCE_AND_TARGET:
+                maps.draw_source_and_target(
+                    self._top_down_map, self._sim, episode, self._meters_per_pixel,
+                )
+        except:
+            pass
 
         # MP3D START NODE
         self._nearest_node = maps.get_nearest_node(
             self._conn_graphs[scene_id], np.take(agent_position, (0, 2))
-        )
-        nn_position = self._conn_graphs[self._scene_id].nodes[
-            self._nearest_node
-        ]["position"]
-        self.s_x, self.s_y = habitat_maps.to_grid(
-            nn_position[2],
-            nn_position[0],
-            self._top_down_map.shape[0:2],
-            self._sim,
         )
         self.update_metric(episode, action=None)
 
@@ -551,13 +545,10 @@ class TopDownMapVLNCE(Measure):
 
     def get_polar_angle(self):
         agent_state = self._sim.get_agent_state()
-        # quaternion is in x, y, z, w format
         ref_rotation = agent_state.rotation
-
         heading_vector = quaternion_rotate_vector(
             ref_rotation.inverse(), np.array([0, 0, -1])
         )
-
         phi = cartesian_to_polar(-heading_vector[2], heading_vector[0])[1]
         z_neg_z_flip = np.pi
         return np.array(phi) + z_neg_z_flip
@@ -569,25 +560,67 @@ class TopDownMapVLNCE(Measure):
             self._top_down_map.shape[0:2],
             self._sim,
         )
-        # Don't draw over the source point
-        # gradient_color = 15 + min(
-        #     self._step_count * 245 // self._config.MAX_EPISODE_STEPS, 245
-        # )
-        gradient_color = maps.MAP_SOURCE_POINT_INDICATOR
-        if self._top_down_map[a_x, a_y] != maps.MAP_SOURCE_POINT_INDICATOR:
-            maps.drawline(
-                self._top_down_map,
-                self._previous_xy_location,
-                (a_y, a_x),
-                gradient_color,
-                thickness=int(
-                    self._config.MAP_RESOLUTION
-                    * 0.6
-                    / maps.MAP_THICKNESS_SCALAR
-                ),
-                style="filled",
-            )
 
+        # [추가] 현재 위치를 기록에 추가
+        self._trajectory_points.append((a_y, a_x))
+
+        # -------------------------------------------------------------
+        # 1. 층 변경 감지 및 지도 리셋
+        # -------------------------------------------------------------
+        if abs(agent_position[1] - self._current_height) > 0.5:
+            self._current_height = agent_position[1]
+            
+            # (1) 새 층의 지도로 교체 (이때 기존 그림 다 지워짐)
+            self._top_down_map = self.get_original_map()
+            
+            # (2) Fog of War 초기화
+            if self._config.FOG_OF_WAR.DRAW:
+                self._fog_of_war_mask = np.zeros_like(self._top_down_map)
+
+            # (3) [핵심] 지워진 과거 경로를 새 지도 위에 다시 그리기 (Re-draw)
+            # trajectory_points에 저장된 모든 점들을 이어줍니다.
+            if len(self._trajectory_points) > 1:
+                traj_thickness = int(self._config.MAP_RESOLUTION * 0.6 / maps.MAP_THICKNESS_SCALAR)
+                for i in range(len(self._trajectory_points) - 1):
+                    pt_from = self._trajectory_points[i]
+                    pt_to = self._trajectory_points[i+1]
+                    
+                    # 같은 좌표면 그리지 않음
+                    if pt_from == pt_to: continue
+
+                    maps.drawline(
+                        self._top_down_map,
+                        pt_from,
+                        pt_to,
+                        maps.MAP_SOURCE_POINT_INDICATOR, # 초록색 등 설정된 색상
+                        thickness=traj_thickness,
+                        style="filled",
+                    )
+
+        # -------------------------------------------------------------
+        # 2. 현재 스텝 그리기 (이전 층이든 새 층이든 항상 수행)
+        # -------------------------------------------------------------
+        
+        # 선 그리기 (마지막 구간)
+        if len(self._trajectory_points) >= 2:
+            prev_pt = self._trajectory_points[-2]
+            curr_pt = self._trajectory_points[-1]
+            
+            if self._top_down_map[a_x, a_y] != maps.MAP_SOURCE_POINT_INDICATOR:
+                maps.drawline(
+                    self._top_down_map,
+                    prev_pt, # self._previous_xy_location 대신 리스트 사용
+                    curr_pt,
+                    maps.MAP_SOURCE_POINT_INDICATOR,
+                    thickness=int(
+                        self._config.MAP_RESOLUTION
+                        * 0.6
+                        / maps.MAP_THICKNESS_SCALAR
+                    ),
+                    style="filled",
+                )
+
+        # Fog of War 업데이트
         if self._config.FOG_OF_WAR.DRAW:
             self._fog_of_war_mask = fog_of_war.reveal_fog_of_war(
                 self._top_down_map,
@@ -601,6 +634,9 @@ class TopDownMapVLNCE(Measure):
                 ),
             )
 
+        # -------------------------------------------------------------
+        # 3. 그래프 노드/경로 업데이트 (기존 로직 유지)
+        # -------------------------------------------------------------
         point_padding = int(0.2 / self._meters_per_pixel)
         prev_nearest_node = self._nearest_node
         self._nearest_node = maps.update_nearest_node(
@@ -612,6 +648,7 @@ class TopDownMapVLNCE(Measure):
             self._nearest_node != prev_nearest_node
             and self._config.DRAW_MP3D_AGENT_PATH
         ):
+            # (여기는 그래프 노드 간 이동 시 점을 찍는 기존 로직입니다. 그대로 둡니다.)
             nn_position = self._conn_graphs[self._scene_id].nodes[
                 self._nearest_node
             ]["position"]
@@ -622,6 +659,9 @@ class TopDownMapVLNCE(Measure):
                 self._top_down_map.shape[0:2],
                 self._sim,
             )
+            
+            # 주황색 점/선 그리기
+            gradient_color = maps.MAP_SOURCE_POINT_INDICATOR
             self._top_down_map[
                 self.s_x
                 - int(2.0 / 3.0 * point_padding) : self.s_x

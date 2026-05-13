@@ -1,0 +1,22 @@
+episode_id: 992
+scene_id: data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Turn ▁right ▁when ▁you ▁pass ▁the ▁stair s . ▁Walk ▁straight ▁and ▁then ▁turn ▁right . ▁Pass ▁the ▁table ▁with ▁the ▁chair s ▁and ▁wait ▁near ▁the ▁kitchen ▁area . </s>
+
+[detokenized]
+Turn right when you pass the stairs. Walk straight and then turn right. Pass the table with the chairs and wait near the kitchen area.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	7	right:0.302134 straight:0.266481 stairs.:0.093188 with:0.064573 Turn:0.051965 chairs:0.046939 Walk:0.030389 area.:0.030215 kitchen:0.026051 right.:0.021830
+2	10	right:0.250758 straight:0.125453 Walk:0.112177 stairs.:0.081329 with:0.077868 kitchen:0.056277 chairs:0.045187 area.:0.044717 near:0.036111 the:0.031429
+3	12	right:0.273765 turn:0.121630 straight:0.111712 with:0.090318 Walk:0.089715 stairs.:0.064920 right.:0.045672 area.:0.025292 and:0.024860 then:0.022542
+4	14	turn:0.333725 stairs.:0.203595 right.:0.066819 and:0.057947 and:0.048443 area.:0.045812 Turn:0.038970 you:0.032842 right:0.032838 Pass:0.032444
+5	17	turn:0.214225 chairs:0.153494 straight:0.130307 stairs.:0.069273 and:0.068831 area.:0.066974 Turn:0.052722 right.:0.037786 and:0.034558 the:0.033521
+6	13	right:0.266415 straight:0.113456 then:0.100367 when:0.100236 stairs.:0.098200 chairs:0.067591 turn:0.066012 Turn:0.034343 and:0.027505 with:0.016218
+7	24	right:0.169941 straight:0.120649 right.:0.111646 wait:0.090442 with:0.085553 Turn:0.080066 area.:0.048030 and:0.040678 stairs.:0.036089 Pass:0.029687
+8	26	right:0.180227 chairs:0.117375 right.:0.104983 turn:0.097768 Pass:0.077014 Turn:0.070873 with:0.068702 the:0.044366 area.:0.037005 straight:0.026212
+9	0	the:0.279554 Pass:0.211996 kitchen:0.137531 right.:0.100488 area.:0.083323 straight:0.057533 near:0.054258 chairs:0.030139 the:0.017859 table:0.009368

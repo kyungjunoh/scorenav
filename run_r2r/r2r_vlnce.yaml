@@ -33,6 +33,7 @@ TASK:
   ]
   INSTRUCTION_SENSOR_UUID: instruction
   MEASUREMENTS: [
+    TOP_DOWN_MAP,
     # DISTANCE_TO_GOAL,
     # SUCCESS,
     # SPL,

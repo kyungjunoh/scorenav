@@ -775,7 +775,8 @@ class GlocalTextPathNavCMT(BertPreTrainedModel):
         self, txt_embeds, txt_masks, 
         gmap_vpids, gmap_step_ids, 
         gmap_img_fts, gmap_pos_fts, 
-        gmap_masks, gmap_visited_masks, gmap_pair_dists, gmap_task_embeddings
+        gmap_masks, gmap_visited_masks, gmap_pair_dists, gmap_task_embeddings,
+        return_attentions: bool = False,
     ):
         # global branch
         batch_size = gmap_task_embeddings.size(0)
@@ -801,7 +802,9 @@ class GlocalTextPathNavCMT(BertPreTrainedModel):
         
         extended_txt_masks = extend_neg_masks(txt_masks)
 
-        graph_attentioned_txt_embeds, _ = self.graph_query_text(gmap_embeds, txt_embeds, attention_mask=extended_txt_masks)
+        graph_attentioned_txt_embeds, graph_att_scores = self.graph_query_text(
+            gmap_embeds, txt_embeds, attention_mask=extended_txt_masks
+        )
         graph_attentioned_txt_embeds = self.graph_attentioned_txt_embeds_transform(graph_attentioned_txt_embeds)
         fusion_input = torch.cat([gmap_embeds, graph_attentioned_txt_embeds], dim=-1)
         global_logits = self.global_sap_head(fusion_input).squeeze(2)
@@ -812,4 +815,7 @@ class GlocalTextPathNavCMT(BertPreTrainedModel):
             'gmap_embeds': gmap_embeds, 
             'global_logits': global_logits
         }
+        if return_attentions:
+            # (B, H, Q=gmap_len, L=txt_len) raw attention logits (mask already applied)
+            outs['cross_attn_scores'] = graph_att_scores
         return outs

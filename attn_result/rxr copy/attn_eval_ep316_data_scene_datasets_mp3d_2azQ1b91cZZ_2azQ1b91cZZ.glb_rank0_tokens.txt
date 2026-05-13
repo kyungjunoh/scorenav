@@ -1,0 +1,38 @@
+episode_id: 316
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 985
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Move ▁forward ▁from ▁the ▁place ▁you ▁are ▁standing ▁and ▁exit ▁the ▁room , ▁slightly ▁turn ▁to ▁your ▁left , ▁you ▁can ▁find ▁an ▁opening ▁which ▁is ▁to ▁the ▁right ▁of ▁the ▁stair case , ▁go ▁near ▁the ▁opening , ▁you ▁are ▁fac ing ▁towards ▁the ▁wall ▁right ▁now , ▁slightly ▁turn ▁to ▁your ▁left ▁and ▁move ▁a ▁bit ▁forward , ▁to ▁your ▁left ▁you ▁can ▁find ▁an ▁opening , ▁go ▁near ▁the ▁opening , ▁slightly ▁turn ▁to ▁your ▁left ▁and ▁move ▁forward , ▁to ▁your ▁left ▁you ▁can ▁find ▁an ▁opened ▁door , ▁move ▁towards ▁the ▁opened ▁door , ▁slightly ▁turn ▁to ▁your ▁left ▁and ▁stand ▁in front ▁of ▁the ▁com mode , ▁that ▁would ▁be ▁your ▁end ▁point . </s>
+
+[detokenized]
+Move forward from the place you are standing and exit the room, slightly turn to your left, you can find an opening which is to the right of the staircase, go near the opening, you are facing towards the wall right now, slightly turn to your left and move a bit forward, to your left you can find an opening, go near the opening, slightly turn to your left and move forward, to your left you can find an opened door, move towards the opened door, slightly turn to your left and stand infront of the commode, that would be your end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	Move:0.262235 forward:0.154966 and:0.101826 standing:0.060057 that:0.058504 the:0.049806 right:0.029732 left,:0.019384 opening,:0.015544 your:0.014276
+1	6	the:0.225401 left,:0.099225 Move:0.084189 your:0.076377 right:0.053578 and:0.052421 forward:0.050833 the:0.041389 exit:0.035247 room,:0.026027
+2	10	slightly:0.165400 turn:0.134954 left,:0.126681 to:0.074629 standing:0.050352 would:0.047703 your:0.047287 infront:0.037505 that:0.026490 of:0.019588
+3	11	and:0.115945 go:0.085660 of:0.077638 can:0.057805 left,:0.035070 opening,:0.034678 the:0.033434 find:0.029298 commode,:0.027141 infront:0.023759
+4	14	of:0.067234 left:0.065829 exit:0.064579 now,:0.059441 a:0.055908 the:0.050333 right:0.042677 turn:0.035182 commode,:0.033795 infront:0.028024
+5	17	left,:0.075044 infront:0.062294 exit:0.048085 can:0.045438 the:0.042395 opening,:0.040975 staircase,:0.040810 slightly:0.039535 bit:0.039529 move:0.034792
+6	20	left:0.125442 turn:0.106698 and:0.091641 to:0.072125 your:0.053039 commode,:0.026511 and:0.024682 left:0.022466 forward,:0.021676 go:0.019886
+7	22	go:0.293910 move:0.057817 forward,:0.046644 infront:0.032554 to:0.031587 room,:0.031106 of:0.025431 door,:0.024109 door,:0.021764 your:0.021232
+8	28	go:0.269482 of:0.066851 infront:0.039419 commode,:0.038739 and:0.035251 bit:0.033257 door,:0.031265 your:0.026828 to:0.025333 opened:0.024345
+9	29	go:0.113044 you:0.078219 left:0.049318 is:0.047262 right:0.039035 forward,:0.034421 door,:0.034044 find:0.029234 room,:0.027611 and:0.026721
+10	31	staircase,:0.082424 infront:0.056911 forward,:0.043599 room,:0.041476 the:0.040604 commode,:0.029948 door,:0.029106 opening,:0.027693 opening,:0.025679 of:0.023412
+11	33	staircase,:0.078177 infront:0.074359 your:0.043940 left,:0.036484 turn:0.030963 of:0.030598 opening,:0.029643 the:0.028768 commode,:0.028268 to:0.025025
+12	37	left:0.055930 and:0.053864 you:0.051475 left:0.050429 left:0.036944 your:0.035747 you:0.035421 turn:0.034146 to:0.033039 opened:0.031947
+13	38	forward,:0.191401 move:0.139560 opened:0.108068 go:0.097723 opening,:0.031726 infront:0.031175 opening,:0.027941 opened:0.027819 towards:0.026863 the:0.017538
+14	32	forward,:0.165821 move:0.121684 go:0.099181 opened:0.047346 your:0.039215 left,:0.036253 left:0.034792 your:0.034708 turn:0.032870 left:0.031775
+15	39	go:0.085472 and:0.065604 left:0.064774 turn:0.059174 commode,:0.057085 to:0.053590 you:0.049039 forward,:0.041522 to:0.035999 can:0.035476
+16	39	move:0.141004 opened:0.074476 go:0.065458 forward,:0.063289 point.:0.055288 near:0.050235 is:0.046426 right:0.041729 standing:0.037045 an:0.031742
+17	37	infront:0.068595 staircase,:0.056955 left,:0.049069 facing:0.039151 the:0.033923 wall:0.033553 door,:0.033013 left:0.030330 exit:0.029524 would:0.028129
+18	40	left,:0.124292 infront:0.075733 door,:0.054731 the:0.044869 standing:0.040044 you:0.039262 are:0.034574 an:0.033390 you:0.032820 point.:0.027550
+19	39	staircase,:0.087827 left,:0.087072 infront:0.083300 turn:0.062038 slightly:0.054799 your:0.052920 to:0.043319 commode,:0.034574 your:0.033214 point.:0.031998
+20	45	left,:0.119750 go:0.071116 left:0.064032 infront:0.062485 you:0.060549 standing:0.040157 left:0.035217 are:0.033032 commode,:0.032368 find:0.023593
+21	43	towards:0.101322 forward,:0.095910 the:0.093458 an:0.074677 facing:0.066566 move:0.060449 opened:0.048837 and:0.046819 go:0.031249 wall:0.024041
+22	47	slightly:0.065336 point.:0.064704 you:0.053139 the:0.053137 infront:0.048273 wall:0.043449 are:0.035058 staircase,:0.034637 towards:0.030063 the:0.023704
+23	43	point.:0.079537 forward,:0.068136 go:0.056111 slightly:0.050572 move:0.049206 left:0.046023 your:0.042180 left,:0.042085 move:0.033009 opened:0.032052
+24	47	infront:0.112974 the:0.053252 staircase,:0.052476 Move:0.050650 exit:0.050344 of:0.039258 an:0.030992 the:0.029417 commode,:0.026766 the:0.026411

@@ -1,0 +1,38 @@
+episode_id: 438
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 54646
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Right ▁now ▁there ▁is ▁a ▁table ▁in ▁front ▁of ▁you . ▁Take ▁a ▁s light ▁left ▁turn ▁and ▁go ▁forward ▁towards ▁the ▁pool ▁table . ▁Take ▁a ▁s light ▁left ▁turn ▁and ▁enter ▁the ▁room ▁on ▁your ▁left , ▁at ▁this ▁point ▁there ▁is ▁a ▁fire place ▁and ▁a ▁cou ch ▁in ▁front ▁of ▁you . ▁Take ▁a ▁left ▁turn ▁and ▁go ▁forward ▁into ▁the ▁wood en ▁corri dor , ▁take ▁a ▁right ▁turn ▁and ▁go ▁forward , ▁choose ▁the ▁third ▁path ▁which ▁is ▁be side ▁the ▁stair case ▁and ▁enter ▁the ▁path ▁go ▁forward , ▁we ▁could ▁find ▁a ▁wood en ▁door , ▁enter ▁the ▁room ▁and ▁go ▁straight , ▁take ▁a ▁s light ▁left ▁turn ▁and ▁enter ▁another ▁room ▁be side ▁the ▁windows , ▁here ▁we ▁reach ▁at ▁the ▁destination . </s>
+
+[detokenized]
+Right now there is a table in front of you. Take a slight left turn and go forward towards the pool table. Take a slight left turn and enter the room on your left, at this point there is a fireplace and a couch in front of you. Take a left turn and go forward into the wooden corridor, take a right turn and go forward, choose the third path which is beside the staircase and enter the path go forward, we could find a wooden door, enter the room and go straight, take a slight left turn and enter another room beside the windows, here we reach at the destination.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	3	left:0.502363 slight:0.121048 a:0.035306 turn:0.028757 we:0.024860 front:0.024056 table.:0.018567 go:0.013391 a:0.010265 left,:0.010055
+1	5	slight:0.125795 forward:0.108450 and:0.083126 staircase:0.070735 go:0.070614 slight:0.060833 left:0.051022 table.:0.027689 fireplace:0.020242 the:0.015683
+2	10	and:0.254619 left,:0.117870 on:0.073394 Take:0.070508 your:0.055260 staircase:0.052331 corridor,:0.035016 turn:0.022341 left:0.016242 wooden:0.015826
+3	14	Take:0.172439 and:0.123191 turn:0.091506 staircase:0.082165 left:0.066513 fireplace:0.065383 a:0.051764 the:0.049345 third:0.023440 corridor,:0.016840
+4	15	forward:0.142074 you.:0.126080 go:0.068647 staircase:0.065995 and:0.044414 the:0.038071 left:0.035200 forward,:0.026417 fireplace:0.024812 third:0.020687
+5	20	go:0.209433 forward:0.116497 into:0.055796 your:0.039342 and:0.034630 Take:0.033850 wooden:0.029712 on:0.025532 path:0.024506 corridor,:0.018481
+6	21	and:0.181941 a:0.149700 turn:0.130385 left:0.080730 forward:0.063576 now:0.036058 right:0.031911 slight:0.019461 wooden:0.018032 take:0.017167
+7	24	left:0.207925 turn:0.113088 a:0.107543 left,:0.090336 Take:0.079682 Right:0.056397 and:0.033594 your:0.033415 slight:0.026158 room:0.025112
+8	28	wooden:0.149605 forward:0.109275 corridor,:0.069098 go:0.060116 windows,:0.052245 beside:0.043100 into:0.043000 your:0.038918 left,:0.031635 go:0.030127
+9	29	wooden:0.186563 go:0.097241 corridor,:0.084418 left,:0.060089 and:0.052349 right:0.031533 left:0.030822 beside:0.029616 beside:0.029500 forward:0.026446
+10	34	right:0.280394 take:0.068152 a:0.064625 your:0.053488 and:0.048831 left:0.040662 go:0.039677 turn:0.036623 left,:0.034038 wooden:0.027316
+11	38	go:0.196351 forward,:0.167037 wooden:0.091115 left,:0.046381 corridor,:0.041126 room:0.036694 turn:0.024767 another:0.024491 and:0.022893 windows,:0.021732
+12	41	forward,:0.218616 beside:0.116545 go:0.085410 third:0.038458 windows,:0.028427 room:0.024620 which:0.023474 the:0.020528 corridor,:0.018391 this:0.016106
+13	43	choose:0.272228 door,:0.106212 room:0.039559 left:0.038642 forward,:0.037942 the:0.032553 wooden:0.027194 another:0.024737 windows,:0.019760 beside:0.019630
+14	48	go:0.297192 door,:0.102227 room:0.080681 another:0.048425 could:0.040120 enter:0.033068 beside:0.026787 windows,:0.026169 turn:0.022260 left:0.020643
+15	51	go:0.230519 door,:0.125563 and:0.110791 left:0.098493 turn:0.065843 this:0.059305 windows,:0.047805 a:0.044469 beside:0.018241 forward,:0.016116
+16	52	and:0.230378 straight,:0.136553 go:0.131621 beside:0.094263 windows,:0.077719 go:0.034096 left:0.031359 the:0.026125 turn:0.019858 a:0.016028
+17	53	straight,:0.220122 beside:0.109045 left:0.074652 go:0.067821 windows,:0.059950 wooden:0.054495 destination.:0.035469 go:0.033441 enter:0.019038 left,:0.018699
+18	54	straight,:0.134151 and:0.092162 beside:0.090888 left:0.088786 beside:0.059938 right:0.047734 left,:0.041205 you.:0.032580 windows,:0.032038 go:0.030721
+19	58	straight,:0.151350 go:0.085835 beside:0.079553 now:0.035494 forward,:0.029930 go:0.029683 right:0.029002 path:0.027074 and:0.026700 the:0.025434
+20	55	beside:0.136848 door,:0.081549 the:0.070120 third:0.057411 path:0.056703 choose:0.056390 path:0.054534 the:0.052400 straight,:0.041365 enter:0.030258
+21	60	which:0.091793 go:0.087711 beside:0.081767 forward,:0.064284 beside:0.062368 Take:0.047366 wooden:0.043117 windows,:0.041894 the:0.040521 staircase:0.039551
+22	62	door,:0.162506 go:0.122032 path:0.067687 windows,:0.058080 could:0.040593 straight,:0.034820 third:0.031894 room:0.028713 take:0.027035 forward,:0.025333
+23	64	left:0.123306 go:0.107200 door,:0.099725 straight,:0.079175 take:0.047107 path:0.043508 windows,:0.041316 forward,:0.035333 the:0.033471 and:0.030234
+24	66	door,:0.163136 forward,:0.132630 go:0.093086 room:0.090136 could:0.048113 we:0.042762 left:0.038398 windows,:0.037436 beside:0.029166 and:0.028131

@@ -1,0 +1,32 @@
+episode_id: 499
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 36829
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁( mic ▁problems ) ... ▁you ▁are ▁in ▁a ▁toilet ▁room . ▁if ▁you ▁see ▁the ▁4 ▁pane ▁window ▁in ▁front ▁of ▁you ▁with ▁some ▁to wel s ▁in ▁front ▁of ▁it , ▁turn ▁to ▁your ▁left ▁and ▁exit ▁the ▁toilet ▁room . ▁now ▁you ▁should ▁be ▁in ▁the ▁bath tub / s ink / mir ror ▁room . ▁continue ▁to ▁exit ▁this ▁bathroom ▁until ▁you ▁enter ▁the ▁bedroom . ▁there ▁is ▁going ▁to ▁be ▁a ▁bed ▁in ▁front ▁of ▁you , ▁a ▁chair ▁to ▁your ▁left ▁and ▁a ▁table ▁to ▁your ▁right . ▁next ▁to ▁the ▁table ▁on ▁your ▁right ▁will ▁be ▁a ▁wall ▁full ▁of ▁windows / door s / cur tain s , ▁follow ▁that ▁wall ▁and ▁exit ▁the ▁room ▁th ru ▁the ▁door . ▁once ▁you ▁are ▁in ▁the ▁door way ▁you ▁will ▁see ▁a ▁red ▁til ed ▁floor ▁with ▁a ▁circ le ▁the ▁hall way . ▁turn ▁right ▁into ▁the ▁next ▁hall way . ▁this ▁hall way ▁has ▁a ▁red ▁and ▁white ▁rug , ▁step ▁on to ▁that ▁rug ▁where ▁you ▁will ▁see ▁a ▁painting ▁of ▁men ▁on ▁horse s . ▁you ▁will ▁see ▁another ▁bathroom ▁to ▁your ▁left . ▁it ▁has ▁white ▁til es ▁with ▁red ▁accent s , ▁a ▁toilet ▁and ▁a ▁sin k . ▁step ▁into ▁this ▁room ▁and ▁stop ▁in ▁front ▁of ▁the ▁mirror . </s>
+
+[detokenized]
+(mic problems)... you are in a toilet room. if you see the 4 pane window in front of you with some towels in front of it, turn to your left and exit the toilet room. now you should be in the bathtub/sink/mirror room. continue to exit this bathroom until you enter the bedroom. there is going to be a bed in front of you, a chair to your left and a table to your right. next to the table on your right will be a wall full of windows/doors/curtains, follow that wall and exit the room thru the door. once you are in the doorway you will see a red tiled floor with a circle the hallway. turn right into the next hallway. this hallway has a red and white rug, step onto that rug where you will see a painting of men on horses. you will see another bathroom to your left. it has white tiles with red accents, a toilet and a sink. step into this room and stop in front of the mirror.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	bathtub/sink/mirror:0.142742 problems)...:0.056376 left:0.046207 exit:0.039079 table:0.035139 and:0.031214 in:0.029222 room.:0.025933 towels:0.023475 exit:0.022545
+1	3	continue:0.121143 bathtub/sink/mirror:0.097376 to:0.084656 right.:0.054428 the:0.023069 room.:0.020724 left.:0.020495 will:0.019492 a:0.018860 exit:0.018463
+2	6	continue:0.107339 to:0.093394 toilet:0.080917 bathtub/sink/mirror:0.060242 table:0.034296 the:0.029444 room.:0.023945 room.:0.022082 table:0.021720 problems)...:0.020401
+3	10	left:0.207516 on:0.180395 right:0.129736 your:0.052373 turn:0.030475 to:0.029677 to:0.025736 once:0.024792 left:0.022199 your:0.020282
+4	14	circle:0.103186 on:0.078905 table:0.077087 to:0.070559 table:0.063158 a:0.062119 a:0.054318 right:0.038066 thru:0.032005 room:0.030932
+5	15	see:0.104002 bathtub/sink/mirror:0.081492 exit:0.053234 room:0.033974 until:0.021889 hallway.:0.021343 follow:0.020832 the:0.020470 onto:0.019573 will:0.019323
+6	18	see:0.069899 exit:0.068505 bathtub/sink/mirror:0.055621 will:0.037805 floor:0.028091 left:0.025198 hallway.:0.023397 your:0.022932 until:0.021792 sink.:0.021396
+7	22	next:0.191276 hallway.:0.124931 bathtub/sink/mirror:0.058091 with:0.056191 until:0.026048 sink.:0.023619 accents,:0.022036 tiles:0.018165 and:0.016778 hallway.:0.016434
+8	24	next:0.108397 the:0.102176 right:0.100112 with:0.072242 turn:0.072151 hallway.:0.048696 hallway:0.045567 into:0.040531 hallway.:0.027778 your:0.024548
+9	26	right:0.151416 the:0.119852 into:0.089454 this:0.077948 turn:0.065996 next:0.045005 to:0.033261 left.:0.031121 room.:0.017790 left:0.017750
+10	28	step:0.119981 this:0.103548 see:0.099485 left.:0.096094 your:0.080667 onto:0.067748 to:0.065030 the:0.041563 white:0.031730 red:0.026071
+11	30	onto:0.098983 left.:0.087564 your:0.079701 see:0.078914 step:0.078579 horses.:0.065407 to:0.062508 on:0.050716 the:0.046381 red:0.036766
+12	33	onto:0.119452 see:0.083295 the:0.082554 red:0.069200 to:0.061398 step:0.058055 of:0.056631 left.:0.056467 rug:0.054482 your:0.049651
+13	34	red:0.157349 step:0.099441 left.:0.074976 hallway:0.063017 onto:0.062306 rug:0.049404 the:0.048113 rug,:0.043731 your:0.042314 to:0.040414
+14	35	step:0.114468 red:0.090355 white:0.073374 left.:0.069452 the:0.062843 onto:0.061860 see:0.058963 rug:0.057917 of:0.051168 rug,:0.043752
+15	38	red:0.138576 onto:0.094969 left.:0.063263 your:0.061474 rug,:0.055914 see:0.047845 horses.:0.047311 to:0.042596 rug:0.041633 white:0.039564
+16	39	left.:0.133473 your:0.091873 to:0.077685 right:0.063878 that:0.059351 onto:0.055563 see:0.039918 red:0.037456 will:0.032789 sink.:0.030874
+17	42	front:0.187808 left.:0.082917 your:0.075122 red:0.073030 right:0.069795 stop:0.063537 to:0.053634 and:0.042854 in:0.026811 accents,:0.021281
+18	0	front:0.199530 sink.:0.138071 mirror.:0.113339 the:0.082654 in:0.054819 step:0.054637 of:0.053496 a:0.025801 to:0.021736 left.:0.021010

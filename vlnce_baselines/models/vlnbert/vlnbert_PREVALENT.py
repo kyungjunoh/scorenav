@@ -375,7 +375,7 @@ class VLNBert(BertPreTrainedModel):
         self.addlayer = nn.ModuleList(
             [LXRTXLayer(config) for _ in range(self.vl_layers)])
         # self.vision_encoder = VisionEncoder(self.config.img_feature_dim, self.config)
-        # self.apply(self.init_weights)
+        # self.apply(self.init_weights)z
         self.init_weights()
         # del self.img_dim
         # del self.vision_encoder

@@ -1,0 +1,38 @@
+episode_id: 521
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 94289
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁fac ing ▁the ▁wall . ▁Turn ▁slightly ▁right ▁and ▁move ▁forward , ▁until ▁you ▁face ▁the ▁wall ▁which ▁has ▁a ▁wall ▁hang ing ▁on ▁it . ▁Turn ▁slightly ▁left ▁and ▁move ▁forward ▁to ▁your ▁right , ▁there ▁are ▁stair s . ▁C lim b ▁up ▁the ▁stair s . ▁At ▁the ▁top ▁of ▁the ▁stair s , ▁turn ▁slightly ▁left ▁and ▁move ▁forward ▁then ▁you ▁are ▁fac ing ▁towards ▁the ▁plant s . ▁Turn ▁slightly ▁right ▁and ▁move ▁forward , ▁then ▁you ▁are ▁fac ing ▁towards ▁the ▁plant . ▁Turn ▁slightly ▁right ▁and ▁move ▁forward ▁until ▁you ▁are ▁fac ing ▁the ▁wall ▁again . ▁Turn ▁slightly ▁right ▁and ▁move ▁forward ▁where in ▁there ▁are ▁some ▁ flower ▁vase ▁to ▁your ▁left ▁and ▁right . ▁Move ▁forward ▁until ▁the ▁sofa , ▁then ▁turn ▁slightly ▁left ▁and ▁walk ▁towards ▁the ▁bed . ▁Now ▁walk ▁be side ▁the ▁bed ▁and ▁move ▁forward , ▁until ▁you ▁are ▁fac ing ▁the ▁wall ▁again . ▁Turn ▁slightly ▁left ▁and ▁move ▁forward , ▁this ▁is ▁a ▁bathroom ▁and ▁stop ▁fac ing ▁the ▁bath tub ▁and ▁the ▁windows , ▁and ▁this ▁is ▁your ▁end ▁point . ` </s>
+
+[detokenized]
+You are facing the wall. Turn slightly right and move forward, until you face the wall which has a wall hanging on it. Turn slightly left and move forward to your right, there are stairs. Climb up the stairs. At the top of the stairs, turn slightly left and move forward then you are facing towards the plants. Turn slightly right and move forward, then you are facing towards the plant. Turn slightly right and move forward until you are facing the wall again. Turn slightly right and move forward wherein there are some flower vase to your left and right. Move forward until the sofa, then turn slightly left and walk towards the bed. Now walk beside the bed and move forward, until you are facing the wall again. Turn slightly left and move forward, this is a bathroom and stop facing the bathtub and the windows, and this is your end point.`
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	Turn:0.203449 and:0.132532 move:0.099952 right:0.061791 slightly:0.047334 your:0.035937 bathtub:0.035090 your:0.023494 stairs,:0.022311 facing:0.013182
+1	10	until:0.390869 bathtub:0.080070 your:0.071433 you:0.057258 forward,:0.036338 stairs.:0.033313 stairs,:0.031982 your:0.023855 right,:0.021765 Climb:0.020408
+2	11	until:0.405843 you:0.090915 bathtub:0.062864 it.:0.046879 your:0.033924 stairs,:0.029852 right,:0.026940 of:0.021100 left:0.020418 the:0.020004
+3	16	until:0.271828 forward:0.083064 bathtub:0.075164 you:0.051862 move:0.048485 left:0.042188 face:0.037907 stairs,:0.027150 Turn:0.025742 your:0.023266
+4	19	forward:0.133979 face:0.124580 until:0.114924 you:0.084963 bathtub:0.066849 Turn:0.040579 left:0.036685 and:0.026571 of:0.023383 stairs,:0.022773
+5	22	your:0.323495 right,:0.117378 left:0.106546 Turn:0.083820 are:0.044749 there:0.031502 wherein:0.020272 and:0.019098 and:0.018978 then:0.016107
+6	27	stairs.:0.236616 bathtub:0.061074 move:0.036268 Climb:0.033433 and:0.029291 Turn:0.025200 slightly:0.023529 right:0.022243 and:0.021366 stairs.:0.020017
+7	30	stairs.:0.325485 stairs.:0.061633 Climb:0.059097 and:0.033042 up:0.032728 Turn:0.029503 bathtub:0.026518 turn:0.024096 it.:0.020728 the:0.019986
+8	34	stairs.:0.206157 Climb:0.096169 up:0.062673 Turn:0.059828 and:0.046758 left:0.045350 the:0.035796 turn:0.034126 left:0.022850 bathtub:0.019258
+9	38	stairs.:0.106750 stairs,:0.092989 turn:0.081066 Climb:0.074126 top:0.058455 left:0.054775 and:0.039665 up:0.031155 left:0.030373 the:0.027101
+10	40	At:0.087432 slightly:0.075377 move:0.074536 of:0.073167 stairs,:0.056993 left:0.052266 top:0.048111 the:0.040331 and:0.035156 and:0.030960
+11	43	and:0.162951 left:0.127122 right:0.115192 and:0.113819 turn:0.089098 move:0.054003 Turn:0.045748 At:0.033215 forward:0.026680 Turn:0.024967
+12	47	forward:0.166654 move:0.102325 facing:0.045534 bathtub:0.043120 move:0.038077 and:0.037904 it.:0.036214 are:0.032919 Turn:0.029749 left:0.028478
+13	49	and:0.120763 right:0.112452 Turn:0.074470 left:0.059973 and:0.050946 Turn:0.047416 slightly:0.046994 until:0.031632 forward:0.030366 are:0.027180
+14	50	and:0.135748 Turn:0.072803 slightly:0.070828 left:0.069620 until:0.066698 right:0.065104 facing:0.039065 move:0.035450 are:0.032519 bathtub:0.028198
+15	52	until:0.241540 and:0.064436 right:0.059904 left:0.054687 Turn:0.043158 beside:0.036842 bathtub:0.033690 and:0.032884 right:0.028617 flower:0.026899
+16	55	right.:0.171017 Turn:0.111801 right:0.103236 until:0.089732 until:0.068662 forward:0.037627 forward:0.035481 Move:0.026257 beside:0.025149 sofa,:0.024956
+17	56	until:0.322484 left:0.067034 beside:0.044092 left:0.034291 and:0.032918 turn:0.029293 walk:0.023166 turn:0.019681 and:0.018079 Turn:0.016148
+18	58	the:0.359202 sofa,:0.088713 beside:0.065692 until:0.051832 left:0.045446 left:0.034717 bathtub:0.021027 turn:0.018747 the:0.016960 Now:0.015357
+19	63	left:0.212878 turn:0.111779 and:0.092771 walk:0.089139 then:0.059191 left:0.042439 slightly:0.042126 bathtub:0.038093 left:0.032704 turn:0.028256
+20	67	move:0.230199 bathtub:0.130921 forward,:0.123742 left:0.059511 walk:0.058186 beside:0.048232 the:0.041076 facing:0.031721 turn:0.027362 and:0.022495
+21	69	beside:0.214017 walk:0.092363 Turn:0.063559 left:0.061983 and:0.048154 left:0.040217 wall.:0.027432 and:0.022502 towards:0.022308 plants.:0.019393
+22	73	bathtub:0.149869 towards:0.139227 move:0.133963 walk:0.077851 forward,:0.072161 the:0.055537 and:0.045817 Turn:0.041331 left:0.038649 walk:0.034361
+23	71	move:0.097822 facing:0.084024 bed.:0.077410 towards:0.070380 forward,:0.067437 the:0.055143 and:0.049578 left:0.029086 bed:0.021075 move:0.020906
+24	74	move:0.089346 bed.:0.082402 forward,:0.075732 until:0.060873 bathtub:0.055795 and:0.053330 towards:0.051238 bed:0.036345 the:0.031786 left:0.025489

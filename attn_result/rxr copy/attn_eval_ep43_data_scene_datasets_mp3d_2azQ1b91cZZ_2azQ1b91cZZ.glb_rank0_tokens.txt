@@ -1,0 +1,38 @@
+episode_id: 43
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 108688
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Start ing ▁in ▁the ▁bil li ards ▁room ▁walk ▁through ▁the ▁open ▁glass ▁door ▁on ▁the ▁right ▁hand ▁side ▁and ▁behind ▁the ▁pink ▁chair ▁towards ▁the ▁di ning ▁area . ▁Take ▁one ▁step ▁on to ▁the ▁right ▁far ▁end ▁of ▁the ▁rug ▁of ▁the ▁di ning ▁area ▁and ▁turn ▁right ▁and ▁go ▁through ▁the ▁third ▁ar ch way ▁from ▁the ▁left . ▁Walk ▁towards ▁the ▁round ▁foyer ▁and ▁towards ▁the ▁brown ▁stair case . ▁Turn ▁through ▁the ▁first ▁open ▁ar ch way ▁right ▁next ▁to ▁the ▁stair ▁case ▁and ▁then ▁through ▁the ▁left ▁most ▁ar ch way ▁inside ▁of ▁there ▁continue ▁down ▁the ▁hall ▁with ▁the ▁ runner ▁rug s ▁pas sing ▁all ▁the ▁curta ins ▁when ▁you ▁get ▁to ▁the ▁curta in ▁that ▁is ▁at ▁the ▁foot ▁of ▁the ▁master ▁bed . ▁take ▁one ▁step ▁in ▁front ▁of ▁the ▁television ▁stop . </s>
+
+[detokenized]
+Starting in the billiards room walk through the open glass door on the right hand side and behind the pink chair towards the dining area. Take one step onto the right far end of the rug of the dining area and turn right and go through the third archway from the left. Walk towards the round foyer and towards the brown staircase. Turn through the first open archway right next to the stair case and then through the left most archway inside of there continue down the hall with the runner rugs passing all the curtains when you get to the curtain that is at the foot of the master bed. take one step in front of the television stop.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	5	walk:0.292049 right:0.249835 billiards:0.246350 through:0.066967 dining:0.009755 rug:0.008694 the:0.007929 area:0.007896 dining:0.007085 area.:0.006587
+1	6	pink:0.075312 the:0.073540 through:0.071188 in:0.056707 archway:0.054781 door:0.050320 open:0.045413 end:0.037703 the:0.033860 behind:0.031069
+2	11	right:0.325465 right:0.055469 Take:0.053459 billiards:0.043824 the:0.043401 of:0.031360 hand:0.025577 one:0.024563 dining:0.020991 area:0.020039
+3	14	the:0.107527 the:0.074430 staircase.:0.074142 the:0.066423 hall:0.045726 walk:0.042705 left.:0.034102 archway:0.032524 area.:0.030802 stair:0.027259
+4	16	third:0.100642 right:0.078455 and:0.077415 glass:0.077315 turn:0.074726 the:0.051881 right:0.035685 the:0.035184 hall:0.035076 from:0.032065
+5	18	from:0.191423 third:0.093743 go:0.049341 through:0.042880 staircase.:0.041630 television:0.040674 brown:0.029307 front:0.027504 curtain:0.027367 foot:0.024095
+6	23	Walk:0.181627 from:0.129820 television:0.055173 the:0.050311 third:0.045757 one:0.040733 through:0.039289 front:0.037619 staircase.:0.032843 brown:0.031622
+7	27	to:0.165819 left:0.088477 towards:0.085977 right:0.073079 turn:0.061874 then:0.046846 and:0.039915 and:0.035272 walk:0.032307 stop.:0.025627
+8	32	Turn:0.156946 first:0.130194 archway:0.084172 next:0.065338 towards:0.057032 staircase.:0.027963 bed.:0.026804 through:0.026190 stop.:0.025586 inside:0.024447
+9	33	down:0.075095 left:0.070447 stair:0.069452 inside:0.069119 first:0.044868 television:0.042584 turn:0.034037 Turn:0.029536 archway:0.029228 the:0.025387
+10	36	left.:0.122719 the:0.104470 through:0.103219 master:0.087971 left:0.083807 most:0.074617 inside:0.038049 television:0.036706 all:0.023638 front:0.021731
+11	39	down:0.178988 through:0.166075 left.:0.132041 the:0.051743 then:0.036577 television:0.036208 the:0.033054 inside:0.032947 the:0.032773 of:0.028308
+12	40	down:0.382038 the:0.104351 left:0.064721 at:0.043944 television:0.039988 the:0.039970 of:0.034380 front:0.032715 in:0.028540 step:0.027179
+13	41	down:0.405621 the:0.069897 at:0.053110 left:0.050037 the:0.038280 television:0.038097 of:0.035511 front:0.031366 step:0.030006 in:0.027553
+14	42	down:0.271970 inside:0.082864 through:0.062091 the:0.053059 television:0.043583 at:0.037499 the:0.035906 front:0.033594 of:0.033203 bed.:0.031402
+15	43	inside:0.203255 down:0.107303 through:0.063146 television:0.041146 bed.:0.034511 the:0.034121 foot:0.031433 most:0.030795 runner:0.030558 master:0.029494
+16	44	inside:0.233101 through:0.063951 down:0.061444 most:0.044418 television:0.040849 runner:0.031883 curtains:0.031589 foot:0.026808 the:0.026081 the:0.025349
+17	45	inside:0.236098 through:0.060868 most:0.045634 television:0.040300 down:0.040064 curtains:0.039650 runner:0.036224 Turn:0.026312 foot:0.025872 the:0.025465
+18	46	inside:0.235780 through:0.054978 most:0.045416 curtains:0.041718 television:0.039619 runner:0.038225 down:0.029546 Turn:0.026921 archway:0.026437 foot:0.025879
+19	47	down:0.326760 inside:0.118102 the:0.065128 television:0.040197 at:0.034521 the:0.033392 of:0.028908 front:0.028068 foot:0.027837 bed.:0.024295
+20	50	down:0.327742 runner:0.081810 the:0.074297 at:0.062611 television:0.030381 of:0.028036 the:0.026642 the:0.024577 staircase.:0.024497 bed.:0.024095
+21	51	passing:0.225337 continue:0.113218 runner:0.107142 left:0.072374 take:0.043381 of:0.039193 front:0.038048 step:0.035862 down:0.034487 the:0.033337
+22	53	passing:0.319137 left:0.075380 rugs:0.067221 of:0.063275 take:0.052720 the:0.052478 the:0.046078 front:0.045276 step:0.041017 in:0.037205
+23	56	foot:0.160937 the:0.105132 left:0.070848 in:0.059036 of:0.056759 to:0.053455 the:0.048835 front:0.042261 you:0.040854 curtain:0.039377
+24	59	to:0.136427 curtain:0.105225 left:0.074515 you:0.058360 of:0.044049 staircase.:0.041643 the:0.040253 front:0.039605 the:0.036539 take:0.031434

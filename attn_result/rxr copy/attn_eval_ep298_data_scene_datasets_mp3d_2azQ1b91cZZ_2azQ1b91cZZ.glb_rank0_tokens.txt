@@ -1,0 +1,27 @@
+episode_id: 298
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 914
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Right ▁now ▁you ' re ▁fac ing ▁towards ▁a ▁wall ▁and ▁a ▁curta in . ▁Now ▁turn ▁right ▁and ▁move ▁towards ▁the ▁mirror ▁which ▁is ▁in ▁front ▁of ▁you . ▁Now ▁again ▁turn ▁right ▁and ▁exit ▁the ▁room . ▁There ▁is ▁an ▁open ▁door ▁in ▁front ▁of ▁you , ▁move ▁towards ▁the ▁door ▁and ▁exit ▁the ▁bedroom . ▁You ▁can ▁see ▁an ▁ar ch ▁in ▁front ▁of ▁you , ▁move ▁towards ▁the ▁ar ch ▁and ▁slightly ▁turn ▁left ▁and ▁move ▁forward ▁in ▁to ▁the ▁room ▁which ▁is ▁in ▁round ▁shape . ▁There ▁is ▁a ▁stair case ▁to ▁your ▁left ▁and ▁two ▁open ▁ar ches ▁in ▁front ▁of ▁you , ▁move ▁towards ▁the ▁ar ch ▁which ▁is ▁to ▁your ▁right ▁and ▁pass ▁through ▁it . ▁There ▁is ▁an ▁ar ch ▁in ▁front ▁of ▁you , ▁pass ▁through ▁the ▁ar ch ▁and ▁stand ▁in ▁front ▁of ▁the ▁ar ch ▁which ▁is ▁to ▁your ▁left . ▁Now ▁turn ▁left ▁and ▁enter ▁in ▁to ▁the ▁room ▁and ▁stand ▁in ▁front ▁of ▁the ▁di ning ▁table ▁and ▁it ▁is ▁your ▁end ▁point . </s>
+
+[detokenized]
+Right now you're facing towards a wall and a curtain. Now turn right and move towards the mirror which is in front of you. Now again turn right and exit the room. There is an open door in front of you, move towards the door and exit the bedroom. You can see an arch in front of you, move towards the arch and slightly turn left and move forward in to the room which is in round shape. There is a staircase to your left and two open arches in front of you, move towards the arch which is to your right and pass through it. There is an arch in front of you, pass through the arch and stand in front of the arch which is to your left. Now turn left and enter in to the room and stand in front of the dining table and it is your end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	Now:0.169899 right:0.081649 turn:0.042061 mirror:0.041287 left.:0.034555 Now:0.031056 and:0.028926 and:0.028046 you're:0.027178 you.:0.024789
+1	5	move:0.127065 right:0.105622 turn:0.094350 and:0.065546 you,:0.054215 it:0.050768 your:0.027533 you,:0.020637 you're:0.017023 arch:0.014744
+2	7	move:0.217646 towards:0.124065 you,:0.071789 your:0.053423 in:0.036878 arches:0.023656 bedroom.:0.023625 round:0.023505 front:0.019605 staircase:0.018405
+3	10	towards:0.107032 move:0.075528 you,:0.064926 the:0.052563 bedroom.:0.049331 in:0.040971 and:0.039590 room.:0.032627 an:0.022279 staircase:0.018100
+4	12	and:0.154504 exit:0.074883 move:0.067865 you,:0.052773 the:0.052612 can:0.046056 mirror:0.031989 door:0.022142 you,:0.021355 staircase:0.016630
+5	19	move:0.213461 you,:0.143931 towards:0.088601 again:0.028069 round:0.024366 is:0.020801 staircase:0.018429 dining:0.016536 the:0.016151 room.:0.015107
+6	20	you,:0.093750 towards:0.072059 left:0.055684 an:0.053964 move:0.050922 arches:0.045115 slightly:0.045049 You:0.042124 front:0.041041 arch:0.027638
+7	24	two:0.090657 towards:0.076138 your:0.073456 right:0.070709 move:0.060532 and:0.046782 room.:0.036857 staircase:0.034874 to:0.031409 left:0.031109
+8	30	move:0.067337 of:0.067185 shape.:0.058996 round:0.051057 right:0.048379 two:0.043999 left:0.041724 forward:0.038732 which:0.038683 staircase:0.033756
+9	34	two:0.120283 dining:0.062890 of:0.056846 the:0.055075 you,:0.046360 move:0.041401 front:0.039362 open:0.037693 left:0.037525 the:0.034311
+10	37	of:0.112765 dining:0.068448 the:0.064414 pass:0.057661 arch:0.055670 the:0.054208 table:0.042912 it.:0.040773 left:0.036063 of:0.035943
+11	38	pass:0.218459 you,:0.069158 dining:0.048877 front:0.043165 pass:0.040387 left:0.036684 of:0.033974 arch:0.031858 the:0.029429 turn:0.025231
+12	42	left:0.123726 dining:0.110196 your:0.106970 right:0.092714 and:0.075292 table:0.063559 of:0.046226 left.:0.044250 turn:0.044024 front:0.033620
+13	0	table:0.218485 front:0.106479 dining:0.105997 of:0.090265 the:0.081024 front:0.051955 left:0.039291 through:0.039277 turn:0.036870 through:0.032019

@@ -1,0 +1,16 @@
+episode_id: 285
+scene_id: data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Walk ▁past ▁the ▁pool ▁until ▁you ▁get ▁to ▁the ▁bar . ▁Walk ▁up ▁the ▁three ▁stair s ▁and ▁stop ▁in ▁the ▁door way . </s>
+
+[detokenized]
+Walk past the pool until you get to the bar. Walk up the three stairs and stop in the doorway.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	6	past:0.229744 doorway.:0.143174 until:0.117104 Walk:0.069750 to:0.066418 get:0.064022 you:0.059226 and:0.038630 bar.:0.032317 three:0.031790
+2	12	past:0.266519 doorway.:0.140149 until:0.117885 Walk:0.077385 and:0.069906 stairs:0.067590 bar.:0.060695 pool:0.044163 Walk:0.035736 stop:0.032464
+3	13	the:0.172456 stairs:0.105080 until:0.101678 up:0.086931 three:0.085720 doorway.:0.081785 past:0.057423 in:0.047252 and:0.042400 bar.:0.040734

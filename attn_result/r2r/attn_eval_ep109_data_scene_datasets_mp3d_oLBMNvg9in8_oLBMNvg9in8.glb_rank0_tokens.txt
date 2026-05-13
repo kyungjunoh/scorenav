@@ -1,0 +1,16 @@
+episode_id: 109
+scene_id: data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Keep ▁walking ▁down ▁the ▁stair s ▁past ▁several ▁door ways ▁and ▁wait ▁at ▁the ▁entra nce ▁to ▁a ▁room ▁with ▁a ▁glass ▁painting . </s>
+
+[detokenized]
+Keep walking down the stairs past several doorways and wait at the entrance to a room with a glass painting.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	4	Keep:0.231709 stairs:0.189787 walking:0.157927 and:0.111679 painting.:0.077512 with:0.074774 glass:0.066444 the:0.029245 wait:0.017560 a:0.011042
+2	9	Keep:0.180302 entrance:0.127173 doorways:0.106969 walking:0.095026 past:0.052105 painting.:0.051907 room:0.047138 stairs:0.045977 a:0.043422 to:0.040367
+3	11	Keep:0.216811 walking:0.124346 the:0.093937 stairs:0.093419 painting.:0.063728 entrance:0.061376 doorways:0.054211 several:0.053761 a:0.047772 past:0.046720

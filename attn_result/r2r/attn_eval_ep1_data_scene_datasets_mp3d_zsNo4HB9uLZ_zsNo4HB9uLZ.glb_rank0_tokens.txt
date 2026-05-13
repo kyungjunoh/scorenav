@@ -1,0 +1,20 @@
+episode_id: 1
+scene_id: data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Ex it ▁the ▁bedroom ▁and ▁turn ▁left . ▁Walk ▁straight ▁toward ▁the ▁black ▁cou ch ▁and ▁go ▁straight ▁to ▁chair . </s>
+
+[detokenized]
+Exit the bedroom and turn left. Walk straight toward the black couch and go straight to chair.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	turn:0.233642 left.:0.223755 the:0.087420 and:0.084370 bedroom:0.065835 chair.:0.065751 Exit:0.064394 and:0.056191 couch:0.032784 to:0.027634
+1	5	left.:0.269436 turn:0.262491 Walk:0.096061 chair.:0.062900 straight:0.061159 couch:0.056764 and:0.041540 and:0.038195 black:0.018586 to:0.018022
+2	9	left.:0.321099 turn:0.236622 and:0.148067 and:0.086342 toward:0.048922 Walk:0.043238 chair.:0.034563 straight:0.019785 the:0.013305 bedroom:0.012614
+3	10	straight:0.340514 chair.:0.160345 couch:0.153813 to:0.086408 Walk:0.071036 the:0.048686 and:0.036066 left.:0.032546 and:0.026995 straight:0.014876
+4	13	couch:0.401240 go:0.201068 straight:0.155347 and:0.102733 and:0.089401 left.:0.023151 chair.:0.012190 toward:0.011189 Walk:0.001927 the:0.001380
+5	17	straight:0.306406 to:0.142950 chair.:0.123761 left.:0.106535 straight:0.098775 Exit:0.067907 and:0.040036 and:0.038426 go:0.038301 toward:0.017484
+6	0	straight:0.386476 to:0.203488 chair.:0.162305 couch:0.075530 Exit:0.046596 and:0.038241 go:0.020632 bedroom:0.015080 black:0.010655 the:0.010540

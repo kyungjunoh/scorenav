@@ -1,0 +1,23 @@
+episode_id: 53
+scene_id: data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Ex it ▁the ▁living ▁room ▁and ▁turn ▁right ▁into ▁the ▁kitchen . ▁Turn ▁left ▁at ▁the ▁end ▁of ▁the ▁counter ▁and ▁wait ▁in ▁the ▁room ▁across ▁the ▁hall way ▁slightly ▁to ▁the ▁left . </s>
+
+[detokenized]
+Exit the living room and turn right into the kitchen. Turn left at the end of the counter and wait in the room across the hallway slightly to the left.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	6	Exit:0.297019 the:0.188213 right:0.059443 turn:0.045805 kitchen.:0.037799 left.:0.033998 and:0.029713 across:0.028345 left:0.027497 the:0.027366
+2	7	right:0.382466 turn:0.119712 the:0.109801 and:0.103167 left.:0.083698 the:0.046046 and:0.045411 left:0.031508 kitchen.:0.023409 to:0.012648
+3	10	end:0.110056 of:0.091097 and:0.070234 room:0.064084 and:0.062412 Exit:0.060829 the:0.058649 the:0.058571 the:0.058293 kitchen.:0.050696
+4	15	of:0.112898 the:0.081464 and:0.074121 turn:0.064828 counter:0.064688 and:0.062205 the:0.061546 kitchen.:0.053663 Exit:0.051577 left.:0.051538
+5	17	Turn:0.199336 left:0.137521 of:0.111973 end:0.074848 hallway:0.065321 turn:0.063545 room:0.045803 in:0.042629 left.:0.038081 right:0.031128
+6	18	Turn:0.198590 end:0.108436 left.:0.102602 left:0.088073 counter:0.055369 hallway:0.052865 in:0.045629 room:0.043601 kitchen.:0.037176 at:0.026950
+7	23	Turn:0.171521 left.:0.156242 left:0.139215 right:0.052488 turn:0.045062 counter:0.042388 living:0.041116 and:0.036262 room:0.035110 end:0.031931
+8	25	left.:0.238647 hallway:0.179665 at:0.140216 room:0.103970 right:0.057477 living:0.056619 kitchen.:0.040156 turn:0.034580 and:0.032131 and:0.027299
+9	30	left.:0.493602 across:0.157480 kitchen.:0.060059 right:0.051886 turn:0.029764 and:0.026977 room:0.026734 and:0.026164 at:0.022424 left:0.015618
+10	0	room:0.266021 the:0.216409 in:0.140824 left.:0.124559 Turn:0.106805 slightly:0.083302 left:0.034667 hallway:0.026715 wait:0.000155 at:0.000128

@@ -1,0 +1,17 @@
+episode_id: 1024
+scene_id: data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Turn ▁around ▁and ▁walk ▁across ▁the ▁room ▁and ▁exit . ▁Once ▁out , ▁walk ▁forward ▁and ▁turn ▁right ▁when ▁you ▁reach ▁the ▁book case ▁to ▁your ▁left . ▁Turn ▁left ▁and ▁walk ▁through ▁the ▁kitchen ▁storage ▁area ▁and ▁through ▁the ▁kitchen ▁and ▁stop ▁when ▁you ▁reach ▁the ▁end ▁of ▁the ▁counter . </s>
+
+[detokenized]
+Turn around and walk across the room and exit. Once out, walk forward and turn right when you reach the bookcase to your left. Turn left and walk through the kitchen storage area and through the kitchen and stop when you reach the end of the counter.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	around:0.222156 right:0.139428 turn:0.066956 Turn:0.064626 left:0.052796 Turn:0.034404 the:0.032809 counter.:0.031240 walk:0.030329 and:0.030092
+1	5	across:0.178165 the:0.123496 turn:0.109072 walk:0.073845 forward:0.072805 right:0.051704 walk:0.044828 room:0.027366 bookcase:0.021493 Turn:0.019151
+2	9	across:0.225119 turn:0.089462 walk:0.073462 room:0.043158 left.:0.033593 bookcase:0.032849 Turn:0.029947 around:0.029128 exit.:0.026754 the:0.025506
+3	10	turn:0.128928 across:0.123585 around:0.123425 walk:0.114214 right:0.082939 room:0.082674 when:0.081573 forward:0.055137 reach:0.035953 Turn:0.025614

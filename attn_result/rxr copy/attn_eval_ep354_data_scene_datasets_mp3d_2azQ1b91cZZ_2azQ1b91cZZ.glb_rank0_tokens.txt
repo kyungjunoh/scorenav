@@ -1,0 +1,30 @@
+episode_id: 354
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 52995
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Turn ▁left ▁from ▁the ▁place ▁you ▁are ▁standing ▁and ▁exit ▁the ▁room , ▁slightly ▁turn ▁to ▁your ▁left , ▁you ▁can ▁find ▁an ▁opening ▁which ▁is ▁to ▁the ▁right ▁of ▁the ▁stair case , ▁go ▁near ▁the ▁opening , ▁you ▁are ▁fac ing ▁towards ▁the ▁wall ▁right ▁now , ▁slightly ▁turn ▁to ▁your ▁left , ▁you ▁can ▁find ▁an ▁opened ▁door ▁in front ▁of ▁you , ▁enter ▁into ▁the ▁room ▁through ▁that ▁opened ▁door , ▁you ▁can ▁find ▁two ▁opened ▁door s ▁in front ▁of ▁you , ▁enter ▁into ▁the ▁room ▁which ▁is ▁to ▁your ▁left , ▁turn ▁left , ▁you ▁can ▁find ▁a ▁cabinet , ▁stand ▁in front ▁of ▁the ▁cabinet , ▁that ▁would ▁be ▁your ▁end ▁point . </s>
+
+[detokenized]
+Turn left from the place you are standing and exit the room, slightly turn to your left, you can find an opening which is to the right of the staircase, go near the opening, you are facing towards the wall right now, slightly turn to your left, you can find an opened door infront of you, enter into the room through that opened door, you can find two opened doors infront of you, enter into the room which is to your left, turn left, you can find a cabinet, stand infront of the cabinet, that would be your end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	from:0.257701 Turn:0.194806 left,:0.047682 left:0.042579 you,:0.037663 opening,:0.035739 now,:0.034554 door,:0.031129 your:0.029021 room,:0.027320
+1	7	the:0.313105 exit:0.112364 your:0.064866 room,:0.047474 the:0.045619 left,:0.044387 right:0.041750 opening,:0.029154 turn:0.025940 now,:0.021703
+2	11	left,:0.193808 staircase,:0.122903 turn:0.093665 to:0.084625 your:0.074272 slightly:0.044766 two:0.029963 right:0.023206 doors:0.022770 to:0.022081
+3	15	left,:0.164296 slightly:0.126486 right:0.077386 left,:0.075050 you:0.072388 your:0.064520 to:0.049325 turn:0.037721 is:0.033996 your:0.016718
+4	18	left,:0.114712 left,:0.100208 your:0.063764 Turn:0.061807 of:0.057306 turn:0.052635 to:0.035752 turn:0.033147 can:0.025619 to:0.024774
+5	20	right:0.170940 is:0.104315 left,:0.062391 right:0.054916 staircase,:0.035992 that:0.028003 into:0.025682 you,:0.024861 you:0.023520 door,:0.023086
+6	22	you,:0.171084 you:0.155420 infront:0.082178 of:0.080967 left,:0.038919 infront:0.038589 room:0.038156 cabinet,:0.029637 a:0.025543 cabinet,:0.025325
+7	26	infront:0.115793 of:0.115392 you:0.076829 room:0.059545 can:0.057747 left,:0.044860 staircase,:0.037174 the:0.034183 you,:0.031049 into:0.029713
+8	29	infront:0.308061 left,:0.061404 your:0.060893 you:0.059229 can:0.057445 left,:0.054216 left,:0.051014 of:0.040817 turn:0.033273 can:0.030116
+9	32	infront:0.137416 you:0.133025 to:0.088720 cabinet,:0.067528 enter:0.063085 can:0.055142 a:0.051790 can:0.041164 your:0.031185 infront:0.029630
+10	33	infront:0.315989 to:0.147753 left,:0.053996 left,:0.051693 cabinet,:0.049966 cabinet,:0.033022 turn:0.030810 a:0.027392 can:0.025688 the:0.024641
+11	36	infront:0.210268 to:0.198304 two:0.084890 left,:0.060137 can:0.040125 left,:0.039887 your:0.039775 opened:0.031562 you,:0.031195 cabinet,:0.020426
+12	39	which:0.155588 left,:0.130968 to:0.089453 is:0.087002 left,:0.042773 enter:0.040997 turn:0.039807 left,:0.037442 infront:0.032803 your:0.032499
+13	40	into:0.156393 the:0.139014 which:0.129216 left,:0.111208 turn:0.038734 the:0.032374 cabinet,:0.029214 of:0.028528 left,:0.025852 infront:0.024761
+14	42	which:0.281710 left,:0.136227 your:0.051099 turn:0.049180 enter:0.035509 infront:0.028270 of:0.027682 is:0.027233 the:0.026026 left,:0.022953
+15	44	which:0.157695 left,:0.097686 your:0.076494 the:0.067326 is:0.064799 left,:0.059599 turn:0.047604 can:0.038737 of:0.036917 cabinet,:0.036775
+16	0	the:0.153740 can:0.107872 infront:0.091110 you:0.069355 left,:0.051475 of:0.051008 cabinet,:0.050973 stand:0.049117 turn:0.039539 would:0.035347

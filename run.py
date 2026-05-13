@@ -24,9 +24,9 @@ def main():
     )
     parser.add_argument(
         "--run-type",
-        choices=["dagger", "grpo", "eval", "inference"],
+        choices=["dagger", "grpo", "eval", "inference", "exp"],
         required=True,
-        help="run type of the experiment (dagger, grpo, eval, inference)",
+        help="run type of the experiment (dagger, grpo, eval, inference, exp)",
     )
     parser.add_argument(
         "--exp-config",

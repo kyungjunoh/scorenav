@@ -1,0 +1,37 @@
+episode_id: 120
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 11151
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ' re ▁currently ▁in ▁a ▁close t . ▁Turn ▁a ▁hundred - and - e ight y ▁degree s , ▁and ▁take ▁a ▁step ▁forward ▁towards ▁the ▁brown - fram ed ▁mirror . ▁Turn ▁around , ▁and ▁face ▁right . ▁Take ▁three ▁steps ▁forward , ▁pas sing ▁the ▁orang e ▁bed ▁to ▁the ▁left ▁side ▁of ▁you . ▁Now , ▁you ' re ▁at ▁the ▁entra nce ▁to ▁the ▁hall way . ▁Take ▁three ▁steps ▁forward ▁in ▁front ▁of ▁you . ▁Now , ▁you ' re ▁in ▁a ▁new ▁circular ▁room . ▁Turn ▁around , ▁and ▁face ▁left . ▁You ' ll ▁see ▁a ▁brown ▁stair case ▁with ▁a ▁black ▁ra iling . ▁Walk ▁up ▁the ▁brown ▁stair case . ▁Once ▁you ' ve ▁taken ▁four ▁steps ▁up ▁the ▁brown ▁stair case , ▁you ' re ▁a ▁little ▁over ▁half way ▁up ▁the ▁brown ▁stair case , ▁you ' re ▁done . </s>
+
+[detokenized]
+You're currently in a closet. Turn a hundred-and-eighty degrees, and take a step forward towards the brown-framed mirror. Turn around, and face right. Take three steps forward, passing the orange bed to the left side of you. Now, you're at the entrance to the hallway. Take three steps forward in front of you. Now, you're in a new circular room. Turn around, and face left. You'll see a brown staircase with a black railing. Walk up the brown staircase. Once you've taken four steps up the brown staircase, you're a little over halfway up the brown staircase, you're done.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	degrees,:0.377483 Turn:0.142140 hundred-and-eighty:0.099204 railing.:0.033013 around,:0.023732 right.:0.022474 a:0.021537 with:0.021526 staircase,:0.020478 closet.:0.020278
+1	5	face:0.134563 around,:0.075707 brown-framed:0.075346 right.:0.066368 and:0.060367 Turn:0.048109 You'll:0.036372 currently:0.022975 orange:0.020117 steps:0.020105
+2	8	steps:0.211233 Take:0.109950 three:0.052066 forward,:0.036233 bed:0.027307 left.:0.025670 You'll:0.025247 done.:0.024962 staircase.:0.023598 steps:0.022225
+3	7	steps:0.180257 Take:0.149902 forward,:0.095266 three:0.067345 you're:0.032697 You'll:0.031089 left.:0.027236 around,:0.024495 done.:0.022006 staircase,:0.019043
+4	9	forward,:0.229477 passing:0.188319 you're:0.053138 You'll:0.050549 steps:0.044344 Take:0.042161 around,:0.032124 left.:0.028852 degrees,:0.022564 Now,:0.021349
+5	11	passing:0.275498 forward,:0.118976 to:0.071970 You'll:0.037092 left:0.031058 left.:0.025292 staircase.:0.025253 around,:0.024456 staircase:0.022025 staircase,:0.020331
+6	13	three:0.126060 forward:0.087641 Take:0.070634 steps:0.055492 You'll:0.045357 left:0.044900 left.:0.043069 around,:0.040007 front:0.028880 in:0.021709
+7	17	three:0.119226 Take:0.074900 forward:0.069143 left.:0.049528 steps:0.042817 You'll:0.040833 in:0.040563 around,:0.039977 Now,:0.039505 face:0.026973
+8	20	three:0.176713 Take:0.097244 forward:0.096643 steps:0.077666 left.:0.031403 You'll:0.026493 staircase,:0.024839 staircase.:0.024487 staircase,:0.023967 mirror.:0.022455
+9	24	three:0.424369 railing.:0.042451 around,:0.031659 Take:0.030926 staircase:0.027393 You'll:0.027336 left.:0.026927 halfway:0.022740 staircase.:0.021591 staircase,:0.020017
+10	25	three:0.392379 room.:0.082961 railing.:0.035020 staircase.:0.032787 steps:0.032696 staircase,:0.027792 staircase,:0.026377 left.:0.024077 around,:0.021639 halfway:0.018752
+11	27	three:0.322832 room.:0.115106 staircase,:0.036485 staircase.:0.034000 left.:0.031325 around,:0.030909 halfway:0.028057 circular:0.026809 staircase,:0.021202 face:0.019614
+12	30	three:0.238323 room.:0.113963 left.:0.057255 around,:0.045016 You'll:0.041546 face:0.031948 halfway:0.029005 and:0.025372 staircase,:0.024962 staircase.:0.023089
+13	31	brown:0.121935 three:0.100888 currently:0.083183 halfway:0.060782 You're:0.043098 a:0.041258 forward,:0.037172 staircase,:0.036580 staircase.:0.027540 you.:0.026224
+14	36	You'll:0.059244 You're:0.057103 hundred-and-eighty:0.056367 around,:0.053824 closet.:0.052212 railing.:0.050348 left.:0.041611 you.:0.032284 brown-framed:0.031370 staircase.:0.030371
+15	38	around,:0.097379 three:0.065183 brown:0.058616 of:0.055873 taken:0.054412 a:0.053200 You're:0.052813 closet.:0.042136 you've:0.038684 railing.:0.029679
+16	37	hundred-and-eighty:0.132731 around,:0.087474 black:0.073860 Turn:0.056981 halfway:0.056204 brown:0.049430 over:0.045320 brown-framed:0.040747 three:0.039307 and:0.034694
+17	41	around,:0.252762 Turn:0.090973 and:0.073162 left.:0.059009 You'll:0.048312 you've:0.047230 brown:0.035047 a:0.028226 face:0.025202 closet.:0.022138
+18	43	a:0.061146 You'll:0.051233 staircase.:0.048290 left.:0.048091 around,:0.046158 done.:0.043096 staircase:0.043074 halfway:0.041808 face:0.035493 railing.:0.032625
+19	45	over:0.172656 staircase:0.134461 Walk:0.112256 brown:0.068348 staircase.:0.047752 brown:0.047051 little:0.035672 halfway:0.028864 up:0.027034 a:0.023673
+20	47	Walk:0.126076 halfway:0.072094 staircase.:0.071115 little:0.070167 up:0.046193 staircase:0.041957 the:0.040944 staircase,:0.038843 staircase,:0.038079 brown:0.031112
+21	50	halfway:0.103225 little:0.096201 four:0.094950 the:0.090794 taken:0.078093 staircase,:0.071118 steps:0.044302 staircase.:0.032293 over:0.029734 done.:0.028049
+22	53	little:0.298779 taken:0.121701 four:0.095534 over:0.075976 you've:0.041486 hallway.:0.025728 you.:0.024263 steps:0.022687 closet.:0.022626 you're:0.022245
+23	0	over:0.288345 little:0.239431 halfway:0.110389 four:0.104826 staircase.:0.029617 done.:0.026489 up:0.015718 taken:0.015078 steps:0.011402 up:0.008592

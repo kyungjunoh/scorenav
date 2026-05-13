@@ -1,0 +1,29 @@
+episode_id: 568
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 1871
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ' re ▁standing ▁in ▁front ▁of ▁a ▁white ▁chair ▁and ▁a ▁fire place . ▁On ▁your ▁left ▁there ' s ▁an ▁arm chair ▁on ▁top ▁of ▁a ▁co w hi de ▁carpet . ▁In ▁the ▁back , ▁there ' s ▁a ▁wood en ▁door way , ▁walk ▁towards ▁the ▁right ▁corner ▁of ▁that ▁wood en ▁door way , ▁and ▁once ▁you ' re ▁standing ▁in ▁the ▁door way , ▁if ▁you ▁look ▁to ▁your ▁right ▁you ' ll ▁see ▁there ' s ▁an ▁open ▁double ▁door ▁that ▁lead s ▁to ▁a ▁living ▁room . ▁Walk ▁towards ▁the ▁corner ▁of ▁the ▁carpet ▁in ▁front ▁of ▁you ▁on ▁the ▁living ▁room , ▁and ▁keep ▁walking ▁straight ▁past ▁the ▁wood en ▁table ▁on ▁your ▁left ▁and ▁the ▁gre y ▁sofa ▁on ▁your ▁right , ▁you ' ll ▁keep ▁walking ▁towards ▁the ▁kitchen ▁island ▁in ▁the ▁center ▁of ▁the ▁kitchen , ▁and ▁once ▁you ' re ▁standing ▁in ▁the ▁left ▁corner ▁of ▁that ▁kitchen ▁island ▁you ▁will ▁look ▁left . ▁Now ▁you ' ll ▁have ▁the ▁oven ▁and ▁an ▁ar ched ▁door way ▁in ▁front ▁of ▁you . ▁Walk ▁towards ▁that ▁ar ched ▁door way ▁and ▁turn ▁left , ▁you ' ll ▁walk ▁past ▁the ▁door ▁on ▁your ▁left ▁and ▁into ▁the ▁next ▁door ▁ahead ▁of ▁you , ▁which ▁is ▁a ▁bathroom . ▁Walk ▁into ▁the ▁bathroom ▁and ▁stand ▁in ▁front ▁of ▁the ▁mirror . ▁That ' s ▁your ▁spot . </s>
+
+[detokenized]
+You're standing in front of a white chair and a fireplace. On your left there's an armchair on top of a cowhide carpet. In the back, there's a wooden doorway, walk towards the right corner of that wooden doorway, and once you're standing in the doorway, if you look to your right you'll see there's an open double door that leads to a living room. Walk towards the corner of the carpet in front of you on the living room, and keep walking straight past the wooden table on your left and the grey sofa on your right, you'll keep walking towards the kitchen island in the center of the kitchen, and once you're standing in the left corner of that kitchen island you will look left. Now you'll have the oven and an arched doorway in front of you. Walk towards that arched doorway and turn left, you'll walk past the door on your left and into the next door ahead of you, which is a bathroom. Walk into the bathroom and stand in front of the mirror. That's your spot.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	walk:0.238619 fireplace.:0.108193 towards:0.095508 back,:0.062032 standing:0.032682 standing:0.032421 carpet.:0.025702 doorway,:0.021211 doorway,:0.020522 cowhide:0.016298
+1	7	doorway,:0.125757 fireplace.:0.095276 in:0.095179 left:0.063577 corner:0.040469 there's:0.033009 you're:0.021427 carpet.:0.020227 leads:0.019657 look:0.018197
+2	9	in:0.182662 you're:0.097707 to:0.089547 your:0.072525 once:0.068388 right:0.057989 you'll:0.041674 look:0.036443 doorway,:0.032159 the:0.028852
+3	12	look:0.136597 that:0.061659 you:0.053056 cowhide:0.042441 right:0.035788 table:0.034919 you'll:0.029365 there's:0.027541 an:0.026550 a:0.022006
+4	15	right:0.078313 to:0.060710 keep:0.059821 left:0.052788 the:0.042565 fireplace.:0.036493 walking:0.032366 on:0.030632 corner:0.026374 towards:0.025720
+5	19	walking:0.260200 keep:0.210689 left:0.067563 that:0.031447 center:0.020312 there's:0.018032 you'll:0.015515 leads:0.013533 in:0.012208 island:0.011894
+6	20	straight:0.153928 left:0.099230 past:0.098889 walking:0.086465 keep:0.077259 that:0.064228 the:0.021884 the:0.021059 in:0.017546 corner:0.016956
+7	23	keep:0.143353 straight:0.110179 past:0.047766 keep:0.045194 walking:0.036547 that:0.033547 you:0.029619 in:0.029071 left:0.025811 oven:0.022061
+8	25	center:0.220755 left.:0.050718 mirror.:0.039184 on:0.035677 of:0.034906 the:0.034697 kitchen,:0.032762 towards:0.030750 you'll:0.027756 on:0.022977
+9	30	center:0.172689 towards:0.132987 left:0.081376 of:0.079737 arched:0.038397 mirror.:0.031806 left,:0.023747 the:0.023550 front:0.021205 door:0.020522
+10	34	left,:0.379771 turn:0.105965 you'll:0.101603 mirror.:0.037834 bathroom:0.025485 front:0.023434 cowhide:0.015416 the:0.013596 the:0.011867 into:0.010761
+11	35	you'll:0.190349 past:0.107543 walk:0.104468 front:0.066028 mirror.:0.064782 Walk:0.052496 the:0.045973 left.:0.036544 of:0.024232 left,:0.023349
+12	38	walk:0.252169 ahead:0.086533 mirror.:0.080423 front:0.071405 past:0.069246 left.:0.063269 you,:0.039181 the:0.037406 you'll:0.024821 in:0.023185
+13	39	walk:0.230172 mirror.:0.088207 front:0.087958 ahead:0.086042 past:0.076032 the:0.057944 of:0.056507 left,:0.049672 stand:0.031465 in:0.027620
+14	43	ahead:0.198649 you'll:0.105457 left,:0.082766 front:0.072658 next:0.063025 left:0.046372 Walk:0.042426 into:0.039917 the:0.029487 of:0.023627
+15	0	front:0.186352 the:0.185829 stand:0.097315 in:0.071182 of:0.071135 mirror.:0.070516 That's:0.063495 armchair:0.026224 front:0.019829 and:0.015392

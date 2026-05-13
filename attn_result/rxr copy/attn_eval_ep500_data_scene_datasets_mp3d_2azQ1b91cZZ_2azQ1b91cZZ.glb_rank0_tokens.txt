@@ -1,0 +1,34 @@
+episode_id: 500
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 76532
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Right ▁now ▁you ▁are ▁fac ing ▁to ▁the ▁corner ▁of ▁the ▁ar ch . ▁Now ▁slightly ▁turn ▁right ▁and ▁keep ▁moving ▁forward . ▁You ▁will ▁find ▁an ▁open ▁door . ▁Now ▁exit ▁from ▁the ▁bathroom . ▁Now ▁slightly ▁turn ▁right . ▁You ▁will ▁find ▁an ▁open ▁door . ▁Now ▁exit ▁from ▁the ▁bedroom . ▁Now ▁slightly ▁turn ▁right . ▁You ▁will ▁find ▁ar ch . ▁Now ▁enter ▁into ▁the ▁ar ch . ▁You ▁will ▁find ▁an ▁open ▁door . ▁Now ▁enter ▁into ▁the ▁open ▁door . ▁On ▁the ▁left ▁side ▁you ▁will ▁find ▁another ▁open ▁door . ▁Now ▁enter ▁into ▁the ▁bathroom . ▁On ▁the ▁right ▁side ▁you ▁will ▁find ▁was h bas in . ▁That ▁will ▁be ▁your ▁final ▁destination . </s>
+
+[detokenized]
+Right now you are facing to the corner of the arch. Now slightly turn right and keep moving forward. You will find an open door. Now exit from the bathroom. Now slightly turn right. You will find an open door. Now exit from the bedroom. Now slightly turn right. You will find arch. Now enter into the arch. You will find an open door. Now enter into the open door. On the left side you will find another open door. Now enter into the bathroom. On the right side you will find washbasin. That will be your final destination.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	keep:0.099371 Now:0.093011 slightly:0.082319 forward.:0.077144 moving:0.053084 That:0.042828 find:0.032806 right.:0.032193 and:0.029884 will:0.024776
+1	5	keep:0.229788 moving:0.074621 washbasin.:0.026932 forward.:0.025479 Now:0.024597 right.:0.023313 arch.:0.022106 facing:0.021775 find:0.019883 right.:0.018939
+2	7	Now:0.178351 keep:0.136098 moving:0.109298 arch.:0.042341 door.:0.033726 arch.:0.023783 forward.:0.023400 bedroom.:0.022911 slightly:0.019493 Now:0.019429
+3	8	Now:0.288595 door.:0.091405 arch.:0.050551 exit:0.041442 will:0.033760 right.:0.030851 arch.:0.028316 Now:0.025311 That:0.022996 exit:0.019850
+4	10	Now:0.212151 door.:0.152832 arch.:0.076270 right.:0.048220 will:0.043321 exit:0.030642 arch.:0.028371 will:0.026820 Now:0.026752 find:0.026166
+5	11	door.:0.192355 bedroom.:0.098140 Now:0.095367 arch.:0.074132 Now:0.046692 right.:0.046641 exit:0.042039 arch.:0.029056 You:0.022942 turn:0.021509
+6	13	right.:0.108203 turn:0.095606 Now:0.067133 arch.:0.045210 arch.:0.039784 right.:0.039393 slightly:0.033189 right:0.032879 Now:0.027880 turn:0.027756
+7	14	Now:0.162504 to:0.120993 arch.:0.084058 facing:0.050399 right.:0.044445 arch.:0.041412 slightly:0.027316 turn:0.026786 washbasin.:0.024722 from:0.023613
+8	17	Now:0.167516 the:0.094367 bedroom.:0.083879 arch.:0.081061 washbasin.:0.052806 facing:0.052259 arch.:0.033014 right.:0.031400 turn:0.025209 will:0.017697
+9	21	Now:0.180432 from:0.111766 exit:0.108764 washbasin.:0.062889 the:0.046900 bedroom.:0.036475 right.:0.031104 bathroom.:0.024604 door.:0.023939 arch.:0.023577
+10	22	Now:0.130042 bedroom.:0.127140 exit:0.120465 Now:0.083882 washbasin.:0.061685 arch.:0.027258 find:0.026025 arch.:0.023718 bathroom.:0.020332 from:0.019900
+11	24	right.:0.183711 turn:0.124726 the:0.085712 You:0.062788 slightly:0.050478 Now:0.043067 arch.:0.036254 Now:0.035547 arch.:0.025921 washbasin.:0.021914
+12	26	right.:0.193430 turn:0.109242 You:0.063247 Now:0.044062 find:0.040987 Now:0.032636 will:0.030802 right:0.027833 slightly:0.019614 moving:0.018839
+13	29	Now:0.242059 You:0.117756 left:0.084843 washbasin.:0.064590 find:0.055577 the:0.047952 side:0.046268 On:0.044833 into:0.039358 door.:0.032286
+14	33	Now:0.276422 left:0.108057 washbasin.:0.088013 You:0.071481 find:0.060154 the:0.057013 side:0.054386 On:0.043157 enter:0.034286 will:0.027465
+15	34	Now:0.226052 washbasin.:0.157845 find:0.103738 You:0.078122 left:0.070305 another:0.044197 you:0.031656 find:0.031355 find:0.030211 the:0.029162
+16	35	Now:0.129617 find:0.103801 washbasin.:0.095108 left:0.079968 enter:0.065924 will:0.042329 door.:0.035229 the:0.032296 open:0.030974 door.:0.027784
+17	38	washbasin.:0.133354 Now:0.127518 find:0.099432 left:0.068007 enter:0.049541 another:0.039226 will:0.035424 door.:0.033293 door.:0.032462 open:0.027479
+18	37	Now:0.108842 left:0.088760 washbasin.:0.087263 Now:0.044196 the:0.042320 enter:0.041026 door.:0.037979 will:0.032861 open:0.028297 the:0.028171
+19	43	left:0.211891 the:0.143707 Now:0.085124 washbasin.:0.059258 On:0.038360 arch.:0.025611 side:0.024119 door.:0.021872 right:0.021431 arch.:0.018888
+20	0	washbasin.:0.306758 will:0.125785 find:0.119637 enter:0.049517 the:0.045037 left:0.043934 into:0.043728 bathroom.:0.034579 the:0.033785 Now:0.025764

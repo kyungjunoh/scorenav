@@ -1,0 +1,38 @@
+episode_id: 18
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 86876
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁looking ▁out ▁a ▁window . ▁Turn ▁to ▁the ▁right ▁and ▁head ▁down ▁this ▁til ed ▁hall way , ▁going ▁one ▁step ▁and ▁two , ▁steps , ▁until ▁we ▁get ▁to ▁the ▁last ▁opening ▁on ▁your ▁right . ▁Turn ▁and ▁you ▁will ▁see ▁an ▁open ▁brown ▁door ▁ahead ▁of ▁you ▁and ▁on ▁the ▁right ▁is ▁a ▁white ▁counter ▁top . ▁Go ▁through ▁the ▁open ▁door ▁ahead ▁of ▁you ▁and ▁continue ▁straight ▁going ▁through ▁the ▁next ▁hall . ▁You ▁just ▁passed ▁an ▁open ▁door ▁on ▁our ▁left ▁and ▁a ▁sin k ▁on ▁our ▁right . ▁Turn ▁left ▁when ▁you ▁get ▁to ▁the ▁grill ▁on ▁your ▁right . ▁You ▁will ▁see ▁a ▁cou ch . ▁Walk ▁in ▁front ▁of ▁the ▁white ▁chair . ▁Then ▁turn ▁around ▁to ▁your ▁left ▁and ▁you ▁will ▁see ▁two ▁brown ▁door s ▁with ▁glass ▁in ▁them . ▁Go ▁through ▁the ▁door s ▁and ▁you ▁are ▁fac ing ▁a ▁hall way ▁and ▁a ▁kitchen ▁area . ▁Walk ▁on ▁the ▁red ▁ flower y ▁ square ▁area ▁rug ▁in ▁front ▁of ▁the ▁two ▁gre y ▁cou ches . ▁Walk ▁to ▁the ▁middle ▁of ▁the ▁cou ch , ▁stay ing ▁on ▁the ▁area ▁rug . ▁Stand ▁in ▁front ▁of ▁the ▁cou ch ▁close t ▁to ▁the ▁window . ▁it ▁is ▁the ▁smaller ▁of ▁the ▁two . ▁You ▁are ▁at ▁your ▁destination . </s>
+
+[detokenized]
+You are looking out a window. Turn to the right and head down this tiled hallway, going one step and two, steps, until we get to the last opening on your right. Turn and you will see an open brown door ahead of you and on the right is a white counter top. Go through the open door ahead of you and continue straight going through the next hall. You just passed an open door on our left and a sink on our right. Turn left when you get to the grill on your right. You will see a couch. Walk in front of the white chair. Then turn around to your left and you will see two brown doors with glass in them. Go through the doors and you are facing a hallway and a kitchen area. Walk on the red flowery square area rug in front of the two grey couches. Walk to the middle of the couch, staying on the area rug. Stand in front of the couch closet to the window. it is the smaller of the two. You are at your destination.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	3	right:0.363991 to:0.128689 and:0.102001 one:0.064125 your:0.031659 You:0.030594 with:0.017417 looking:0.016740 hallway,:0.013716 you:0.011455
+1	6	two,:0.324700 steps,:0.090665 until:0.080316 on:0.041102 Turn:0.038677 and:0.023829 will:0.022469 last:0.022237 get:0.017401 we:0.013357
+2	7	see:0.120880 Turn:0.084042 and:0.065198 top.:0.052286 tiled:0.046173 until:0.037588 you:0.034599 right.:0.030154 two,:0.029073 down:0.022764
+3	9	and:0.227112 Turn:0.107967 right.:0.099615 steps,:0.075317 the:0.040387 through:0.038652 the:0.030278 see:0.025898 you:0.021369 you:0.020366
+4	10	ahead:0.104249 continue:0.092569 and:0.059397 straight:0.058605 chair.:0.050873 you:0.047363 and:0.033212 couch:0.031739 of:0.030539 left:0.028705
+5	14	continue:0.212686 straight:0.151239 left:0.047612 right.:0.041817 the:0.041404 going:0.037823 Turn:0.034219 and:0.032263 couch:0.024125 couches.:0.023387
+6	15	through:0.141657 going:0.119412 on:0.045387 steps,:0.042682 and:0.038985 hall.:0.036457 left:0.029348 next:0.028079 You:0.027577 rug:0.022504
+7	17	through:0.150012 going:0.135386 straight:0.054552 and:0.038787 couches.:0.032613 right.:0.028076 the:0.024129 couch,:0.021118 couch:0.020076 steps,:0.018990
+8	18	through:0.144803 going:0.123352 straight:0.091494 on:0.044254 passed:0.041534 couches.:0.032692 right.:0.028414 couch,:0.025094 the:0.023719 couch:0.023527
+9	19	through:0.155163 going:0.149477 straight:0.080170 passed:0.055408 on:0.046056 couches.:0.030119 right.:0.027174 hall.:0.025668 sink:0.025332 couch,:0.024240
+10	20	going:0.162324 through:0.158117 straight:0.073209 passed:0.054741 on:0.044176 couches.:0.030772 sink:0.030258 hall.:0.025121 couch,:0.024929 couch:0.020229
+11	21	going:0.166123 through:0.148141 straight:0.087033 on:0.038774 passed:0.035588 hall.:0.031116 sink:0.028072 couches.:0.027772 couch.:0.024508 couch,:0.021260
+12	22	through:0.139065 going:0.127819 straight:0.092830 passed:0.035401 hall.:0.031194 couch.:0.030591 on:0.027437 sink:0.027370 couches.:0.025792 couch,:0.020102
+13	23	through:0.137305 going:0.116564 straight:0.092248 couch.:0.034599 hall.:0.029342 passed:0.029142 and:0.027275 sink:0.026462 couches.:0.024153 and:0.020777
+14	24	through:0.141170 going:0.109035 straight:0.079705 couch.:0.038702 hall.:0.031724 passed:0.027456 sink:0.026668 and:0.024308 couches.:0.022098 and:0.019810
+15	25	through:0.137954 going:0.096097 straight:0.063347 couch.:0.042017 hall.:0.037214 sink:0.027528 passed:0.026902 one:0.024080 couches.:0.020212 and:0.020086
+16	26	through:0.122516 going:0.077100 straight:0.047369 couch.:0.045194 hall.:0.044162 one:0.032903 sink:0.028851 passed:0.025822 couches.:0.018684 continue:0.017023
+17	27	through:0.105829 going:0.062133 hall.:0.047487 couch.:0.047276 one:0.041783 straight:0.037779 sink:0.037201 passed:0.028102 head:0.020362 open:0.018993
+18	28	through:0.084869 hall.:0.054869 couch.:0.050615 going:0.048067 one:0.046663 head:0.037405 sink:0.031846 straight:0.026831 until:0.022845 passed:0.019926
+19	29	through:0.070991 hall.:0.057249 couch.:0.052036 one:0.050754 head:0.047502 going:0.039388 sink:0.032044 until:0.026146 straight:0.020995 of:0.017959
+20	30	hall.:0.059006 head:0.058248 through:0.057710 couch.:0.054165 one:0.051866 going:0.032409 sink:0.031217 until:0.030618 open:0.017988 of:0.017532
+21	31	going:0.057064 and:0.043292 through:0.042889 head:0.034398 are:0.029087 You:0.028293 door:0.025729 open:0.021903 right.:0.019661 tiled:0.016166
+22	32	going:0.053872 through:0.041607 and:0.040947 head:0.036213 are:0.028166 You:0.027827 door:0.026152 open:0.023319 right.:0.018743 tiled:0.017359
+23	33	going:0.050793 through:0.039954 and:0.038567 head:0.036765 You:0.027777 are:0.027215 door:0.026853 open:0.024608 tiled:0.018040 right.:0.017585
+24	34	head:0.064061 one:0.053318 couch.:0.038427 hallway,:0.036255 until:0.030288 hall.:0.029286 tiled:0.026109 and:0.026016 through:0.019568 open:0.018337

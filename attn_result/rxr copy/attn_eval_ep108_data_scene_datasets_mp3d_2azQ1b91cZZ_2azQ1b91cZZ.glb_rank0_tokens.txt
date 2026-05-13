@@ -1,0 +1,20 @@
+episode_id: 108
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 124418
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁standing ▁be side ▁a ▁mirror , ▁enter ▁the ▁room ▁which ▁is ▁straight ▁ahead ▁through ▁the ▁entra nce , ▁slightly ▁turn ▁left ▁and ▁go ▁forward ▁towards ▁the ▁corner ▁near ▁the ▁brown ▁cup board s , ▁you ▁have ▁reached ▁the ▁destination . </s>
+
+[detokenized]
+You are standing beside a mirror, enter the room which is straight ahead through the entrance, slightly turn left and go forward towards the corner near the brown cupboards, you have reached the destination.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	5	ahead:0.332467 enter:0.155019 left:0.095086 turn:0.082322 and:0.052195 you:0.039862 go:0.033367 cupboards,:0.025710 slightly:0.019320 towards:0.016888
+1	7	straight:0.202643 left:0.131852 turn:0.128430 and:0.072019 enter:0.063394 ahead:0.063024 through:0.062082 you:0.053912 which:0.052689 destination.:0.022359
+2	9	straight:0.397854 left:0.107277 turn:0.088565 and:0.061458 through:0.053220 cupboards,:0.051085 you:0.037671 enter:0.028877 beside:0.019387 which:0.015439
+3	10	straight:0.311900 the:0.174593 towards:0.095842 and:0.057348 through:0.054849 left:0.049008 turn:0.044925 cupboards,:0.039942 corner:0.036228 slightly:0.024220
+4	12	left:0.264434 turn:0.242029 and:0.097603 slightly:0.071086 the:0.070650 go:0.054882 beside:0.028803 towards:0.025412 which:0.023442 cupboards,:0.020153
+5	14	go:0.146814 the:0.119339 and:0.108893 cupboards,:0.095469 left:0.089738 turn:0.063694 corner:0.055657 towards:0.051788 near:0.044600 reached:0.043780
+6	0	the:0.410367 towards:0.121646 corner:0.077291 destination.:0.065179 go:0.052871 cupboards,:0.052785 the:0.043597 forward:0.041428 enter:0.025581 slightly:0.019565

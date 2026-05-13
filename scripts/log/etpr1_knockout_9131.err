@@ -1,0 +1,6 @@
+  loaded: full  (best pair_s=0.942  fail_auc=0.911)
+  loaded: geo_base_only  (best pair_s=0.770  fail_auc=0.813)
+  loaded: no_base  (best pair_s=0.947  fail_auc=0.898)
+  loaded: no_step2  (best pair_s=0.810  fail_auc=0.850)
+  loaded: no_visual  (best pair_s=0.770  fail_auc=0.813)
+  loaded: visual_only  (best pair_s=0.935  fail_auc=0.865)

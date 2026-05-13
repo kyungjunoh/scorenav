@@ -1,0 +1,16 @@
+episode_id: 1544
+scene_id: data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Walk ▁past ▁the ▁bath tub , ▁through ▁the ▁door way , ▁and ▁turn ▁at ▁your ▁first ▁door way ▁on ▁your ▁right . ▁Walk ▁into ▁the ▁close t ▁and ▁stop ▁im media t ly . </s>
+
+[detokenized]
+Walk past the bathtub, through the doorway, and turn at your first doorway on your right. Walk into the closet and stop immediatly.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	5	bathtub,:0.286391 past:0.185244 Walk:0.087316 on:0.086538 stop:0.056188 immediatly.:0.051850 right.:0.050065 and:0.045639 doorway,:0.031114 Walk:0.029536
+2	7	through:0.205834 past:0.141914 right.:0.091080 doorway,:0.080482 immediatly.:0.077788 on:0.068691 your:0.053591 Walk:0.043734 turn:0.039025 the:0.034903
+3	9	on:0.149024 immediatly.:0.127918 bathtub,:0.117840 right.:0.102416 at:0.092726 turn:0.077232 Walk:0.075950 through:0.058343 your:0.041372 doorway,:0.030126

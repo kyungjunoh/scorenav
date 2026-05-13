@@ -193,6 +193,31 @@ _C.MODEL.PROGRESS_MONITOR = CN()
 _C.MODEL.PROGRESS_MONITOR.use = False
 _C.MODEL.PROGRESS_MONITOR.alpha = 1.0  # loss multiplier
 
+_C.MODEL.WM = CN()
+_C.MODEL.WM.ENABLE = False
+_C.MODEL.WM.EVAL_ENABLE_RERANK = False
+_C.MODEL.WM.SCORE_MODE = "sh_score"       # "sh_score" | "oracle_ndtw"
+_C.MODEL.WM.LAMBDA_FUSION = 0.25          # bonus = lambda * zscore(pred) * etp_std
+_C.MODEL.WM.RERANK_TOPK = 4              # top-k ghosts to rerank at eval
+_C.MODEL.WM.ROOT_TOPK = 8               # oracle only
+_C.MODEL.WM.HORIZON = 1                 # oracle only: 1=coord-only, 2=preview
+# -----------------------------------------------------------------------------
+# ScoringHead — [ghost_etp, txt_mean, extra_feats] → delta-nDTW (MLP + MSE)
+# -----------------------------------------------------------------------------
+_C.MODEL.WM.TRAIN_SCORE_HEAD = False
+_C.MODEL.WM.TRAIN_SCORE_TOPK = 4
+_C.MODEL.WM.SH_HIDDEN_DIM = 256
+_C.MODEL.WM.SH_DROPOUT = 0.1
+_C.MODEL.WM.SH_LR = 3e-5
+_C.MODEL.WM.SH_ETP_DIM = 768
+_C.MODEL.WM.SH_EXTRA_FEAT_DIM = 8
+# -----------------------------------------------------------------------------
+# Joint Score FT (J1)
+# -----------------------------------------------------------------------------
+_C.MODEL.WM.JOINT_SCORE_FT = False
+_C.MODEL.WM.SCORE_ALPHA = 1.0
+_C.MODEL.WM.JOINT_LR = 1e-5
+
 
 def purge_keys(config: CN, keys: List[str]) -> None:
     for k in keys:

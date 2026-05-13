@@ -1,0 +1,18 @@
+episode_id: 1352
+scene_id: data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Go ▁to ▁the ▁far ▁end ▁of ▁the ▁hall . ▁Wait ▁outside ▁the ▁di ning ▁room ▁ar ch way . </s>
+
+[detokenized]
+Go to the far end of the hall. Wait outside the dining room archway.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	5	archway.:0.236074 far:0.161362 to:0.108722 hall.:0.107899 Wait:0.070560 dining:0.070009 outside:0.055335 of:0.048871 Go:0.043087 end:0.039175
+2	9	far:0.176311 the:0.175339 hall.:0.139838 to:0.124537 end:0.123153 archway.:0.096986 of:0.070222 dining:0.057945 outside:0.015565 the:0.009506
+3	12	hall.:0.211049 archway.:0.159393 Go:0.115863 Wait:0.114989 dining:0.091842 the:0.055147 outside:0.046447 the:0.041989 far:0.035263 end:0.034552
+4	13	archway.:0.235169 end:0.227757 dining:0.220067 to:0.092869 hall.:0.065220 of:0.050138 room:0.034505 far:0.033576 the:0.017781 the:0.010438
+5	0	archway.:0.380720 outside:0.162346 dining:0.153090 room:0.146064 the:0.066790 hall.:0.065297 end:0.019300 far:0.003111 of:0.002618 to:0.000439

@@ -1,0 +1,38 @@
+episode_id: 572
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 59605
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Right ▁now ▁you ▁are ▁fac ing ▁the ▁white ▁chair . ▁Turn ▁slightly ▁to ▁your ▁left ▁and ▁you ▁will ▁see ▁a ▁barbecue ▁grill . ▁Walk ▁towards ▁the ▁barbecue ▁grill . ▁Now ▁turn ▁around ▁and ▁you ▁will ▁see ▁a ▁door ▁to ▁your ▁left . ▁Walk ▁through ▁the ▁door ▁straight , ▁you ▁see ▁a ▁sofa ▁to ▁your ▁right . ▁Walk ▁straight ▁till ▁you ▁reach ▁the ▁kitchen ▁to ▁your ▁right ▁and ▁move ▁on ▁to ▁your ▁left . ▁Be side ▁the ▁wall ▁there ▁is ▁an ▁ar ch way . ▁Go ▁towards ▁that ▁ar ch way ▁to ▁your ▁left . ▁Walk ▁straight ▁and ▁enter ▁into ▁the ▁second ▁room ▁to ▁the ▁left . ▁Enter ▁into ▁the ▁room ▁and ▁stand ▁in ▁front ▁of ▁the ▁mirror . ▁That ▁is ▁end ▁point . </s>
+
+[detokenized]
+Right now you are facing the white chair. Turn slightly to your left and you will see a barbecue grill. Walk towards the barbecue grill. Now turn around and you will see a door to your left. Walk through the door straight, you see a sofa to your right. Walk straight till you reach the kitchen to your right and move on to your left. Beside the wall there is an archway. Go towards that archway to your left. Walk straight and enter into the second room to the left. Enter into the room and stand in front of the mirror. That is end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	to:0.148095 slightly:0.133358 Turn:0.121005 white:0.105116 left.:0.057736 grill.:0.032762 barbecue:0.025344 towards:0.017800 to:0.016394 facing:0.014872
+1	8	the:0.141143 a:0.118417 to:0.098706 left.:0.079226 white:0.043059 towards:0.038598 Walk:0.029861 the:0.029028 archway.:0.028396 door:0.027262
+2	11	door:0.326090 to:0.048741 a:0.042153 door:0.041440 towards:0.040102 left.:0.031352 Walk:0.028965 mirror.:0.021529 archway.:0.020169 left.:0.018039
+3	12	straight,:0.149083 are:0.122797 now:0.094380 Right:0.059359 Walk:0.039314 turn:0.037102 facing:0.033277 left.:0.031971 you:0.027358 you:0.022186
+4	15	straight,:0.319476 sofa:0.050686 your:0.036491 right:0.034333 you:0.034294 archway.:0.029268 left.:0.028120 see:0.022206 right.:0.019697 archway:0.017804
+5	17	right.:0.223852 your:0.083475 to:0.056955 right:0.055110 sofa:0.048331 you:0.039720 left.:0.038372 see:0.031754 left.:0.029638 archway:0.027420
+6	20	straight:0.214038 your:0.115967 Walk:0.078926 right.:0.072703 Beside:0.049444 left.:0.042906 sofa:0.023115 to:0.022143 your:0.021336 archway.:0.019850
+7	21	you:0.233191 till:0.207704 your:0.059239 archway.:0.052555 archway:0.041927 the:0.041507 Beside:0.034981 reach:0.030594 second:0.022579 mirror.:0.022000
+8	25	till:0.278184 you:0.089148 kitchen:0.073941 archway.:0.064696 archway:0.056289 left.:0.054540 reach:0.045590 left.:0.036253 Beside:0.019695 your:0.018930
+9	28	till:0.239566 move:0.156605 archway.:0.065379 left.:0.049884 archway:0.042875 wall:0.034888 left.:0.034093 your:0.032161 on:0.030238 to:0.030220
+10	31	move:0.291571 on:0.226221 your:0.055230 archway:0.051841 left.:0.048313 mirror.:0.032251 to:0.031124 left.:0.026757 left.:0.025339 the:0.021551
+11	36	second:0.139713 Walk:0.123046 mirror.:0.105685 and:0.086062 straight:0.070225 front:0.062889 the:0.061630 left.:0.060407 the:0.048341 of:0.045594
+12	37	second:0.149372 facing:0.071802 Walk:0.070960 left.:0.065656 straight:0.064337 mirror.:0.056831 that:0.048422 left.:0.035380 left.:0.034948 is:0.033610
+13	44	left.:0.089751 mirror.:0.086247 that:0.066079 facing:0.056272 to:0.047369 the:0.040250 move:0.036852 straight:0.035333 your:0.034473 the:0.028666
+14	45	second:0.182678 straight:0.116585 to:0.111257 the:0.100587 left.:0.078965 mirror.:0.073999 facing:0.030107 the:0.026043 towards:0.023111 the:0.021952
+15	48	straight:0.125018 second:0.096320 front:0.092238 the:0.080407 Walk:0.048125 to:0.038460 the:0.036626 left.:0.031727 the:0.030155 archway:0.028039
+16	51	second:0.072340 the:0.072288 of:0.058023 to:0.056243 mirror.:0.052882 front:0.051703 the:0.044873 facing:0.043379 the:0.039945 left.:0.036798
+17	55	second:0.122763 left.:0.088979 towards:0.074219 to:0.068170 your:0.059336 left.:0.045041 is:0.034851 turn:0.030642 to:0.023307 Right:0.021974
+18	57	front:0.111564 straight:0.101581 your:0.098053 room:0.084356 the:0.065574 room:0.061910 of:0.049096 to:0.037130 mirror.:0.035601 left.:0.033505
+19	58	second:0.182341 front:0.085189 your:0.084746 your:0.052512 the:0.048748 to:0.047011 enter:0.044972 in:0.041661 is:0.033902 to:0.025415
+20	51	second:0.159370 the:0.076568 front:0.056886 left.:0.052676 is:0.050477 to:0.048005 the:0.046219 your:0.045772 towards:0.044181 straight:0.025075
+21	48	second:0.123730 left.:0.085512 Go:0.074823 towards:0.059078 turn:0.040349 Enter:0.040140 front:0.028495 is:0.023977 door:0.020101 right.:0.019292
+22	61	front:0.056558 second:0.053426 archway:0.046190 wall:0.045202 straight:0.039785 point.:0.037992 left.:0.035404 to:0.034312 left.:0.033313 move:0.030440
+23	59	second:0.089741 front:0.073061 left.:0.055062 straight:0.049339 the:0.045089 Walk:0.043003 end:0.040223 room:0.034468 wall:0.031144 archway:0.030375
+24	59	towards:0.116259 left.:0.072966 to:0.054968 your:0.054007 Enter:0.052584 second:0.049414 is:0.038607 turn:0.032614 Go:0.025928 archway.:0.017718

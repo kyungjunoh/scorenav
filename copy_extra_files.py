@@ -2,8 +2,8 @@ import os
 import shutil
 
 # --- Modify these two paths (it is recommended to use absolute paths) ---
-source_root = "/home/user/ETP-R1/extra_files"  # resource (extra_files)
-target_root = "/home/user/ETP-R1"     # working directory
+source_root = "/data/kyungjun/VLN/ETP-R1/extra_files"  # resource (extra_files)
+target_root = "/data/kyungjun/VLN/ETP-R1"     # working directory
 # habitat_source = "/home/user/habitat-lab-0.1.7/data/scene_datasets" # path to habitat scene_datasets, including mp3d subfolder
 # ---------------------------------------
 

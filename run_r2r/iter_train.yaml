@@ -12,7 +12,8 @@ TENSORBOARD_DIR: data/logs/tensorboard_dirs/
 CHECKPOINT_FOLDER: data/logs/checkpoints/
 RESULTS_DIR: data/logs/checkpoints/
 ONLY_LAST_SAVEALL: True
-# VIDEO_DIR: data/logs/video/
+VIDEO_DIR: data/logs/video/
+# VIDEO_OPTION: ["manual"]
 # VIDEO_OPTION: ["disk"]
 
 INFERENCE:
@@ -38,6 +39,7 @@ EVAL:
   # EPISODE_ID: ['53', '1685', '821', '1024', '1477', '1636', '675', '164', '1375', '1679', '250', '2', '475', '1356', '252', '1439', '1016', '1285', '1478', '25', '1109', '961', '516', '14', '385', '744', '447', '156', '1196', '1692', '302', '1263', '86']
   # 0.20(split model split set)
   # EPISODE_ID: ['88', '345', '463', '1324', '321', '849', '312', '723', '1058', '1764']
+  # EPISODE_ID: ["53", "351", "444", "478", "521", "651", "992", "1352", "1454", "1559", "1570"]
 
   # EPISODE_ID: ['14', '35', '98', '157', '221', '289', '367', '411', '488', '554', '601', '676', '732', '803', '864', '923', '987', '1045', '1121', '1199', '1267', '1331', '1405', '1478', '1533', '1598', '1655', '1712', '1777', '1823', '25', '111', '189', '243', '312', '398', '444', '521', '599', '665', '723', '798', '855', '910', '978', '1064', '1143', '1222', '1288', '1354', '1421', '1499', '1555', '1611', '1678', '1734', '1799', '1815', '49', '133', '210', '276', '345', '421', '476', '543', '621', '698', '755', '812', '3', '75', '121', '198', '254', '301', '333', '458', '512', '589', '642', '711', '789', '834', '902', '965', '1023', '1101', '1178', '1245', '1300', '1387', '1452', '1509', '1576', '1634', '1699', '1753', '1801', '1838']
   EPISODE_ID: None
@@ -55,7 +57,7 @@ IL:
 
   sample_ratio: 0.75
   decay_interval: 3000
-  warmup_iters: 1000
+  warmup_iters: 0
   min_lr_ratio: 0.1
   
   max_traj_len: 15
@@ -102,6 +104,9 @@ GRPO:
   T_end: 1.0
 
 MODEL:
+  DUMP_INSTR_ATTN: False
+  TOKENIZER_PATH: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+  INSTR_ATTN_DIR: /data/kyungjun/VLN/ETP-R1/attn_result
   task_type: r2r
   policy_name: R1Policy
 
@@ -124,4 +129,30 @@ MODEL:
     directional: 128
   INSTRUCTION_ENCODER:
     bidirectional: True
+
+  WM:
+    ENABLE: False
+    EVAL_ENABLE_RERANK: True
+    ROOT_TOPK: 8
+    NUM_ROLLOUTS_TOTAL: 8
+    HORIZON: 3
+    LAMBDA_FUSION: 1.0
+    TAU_S: 2.0
+    SCORE_NORM: zscore_tanh
+    USE_EXPECTATION_PEAK: False
+    CONSUME_GHOST: True
+    ROLLOUT_ACTION_MODE: argmax
+    ROLLOUT_TEMPERATURE: 1.0
+    ROLLOUT_TOPK: 0
+    ROLLOUT_EPSILON: 0.0
+    ROLLOUT_MC_DROPOUT: none
+    ROLLOUT_LOGIT_NOISE_STD: 0.0
+    ROLLOUT_LOGIT_TOPK: 0
+    ROOT_SAMPLE_REPLACEMENT: False
+    FIRST_ACTION_AGG: max
+    DEBUG: False
+    DEBUG_TRACES: False
+    DEBUG_FORCE_BONUS: False
+    DEBUG_FORCE_ACTION: 1
+    DEBUG_FORCE_VALUE: 1.0
 

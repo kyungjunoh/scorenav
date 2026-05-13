@@ -1,0 +1,38 @@
+episode_id: 310
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 24878
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Okay , ▁now ▁you ▁are ▁fac ing ▁towards ▁the ▁window . ▁Turn ▁behind ▁and ▁walk ▁straight ▁pas sing ▁the ▁fire ▁place ▁on ▁the ▁right ▁side , ▁until ▁you ▁reach ▁the ▁white ▁chair , ▁which ▁is ▁on ▁the ▁right . ▁Now ▁slightly ▁turn ▁to ▁your ▁left ▁and ▁move ▁straight ▁towards ▁the ▁ar ch ▁shape ▁entra nce ▁in ▁front ▁of ▁you . ▁Now ▁slightly ▁turn ▁your ▁right ▁and ▁move ▁towards ▁the ▁n arrow ▁entra nce ▁in ▁front ▁of ▁you . ▁Now ▁walk ▁all ▁the ▁way ▁straight ▁pas sing ▁through ▁the ▁n arrow ▁entra nce s ▁in ▁front ▁of ▁you , ▁until ▁you ▁reach ▁in ▁front ▁of ▁a ▁small ▁window , ▁which ▁is ▁on ▁the ▁wall . ▁Now ▁slightly ▁turn ▁to ▁your ▁left ▁and ▁move ▁forward . ▁Now ▁slightly ▁turn ▁to ▁your ▁left , ▁in ▁front ▁of ▁you ▁there ▁is ▁a ▁was h room , ▁move ▁forward ▁and ▁stand ▁at ▁the ▁entra nce ▁of ▁the ▁was h room . ▁Now ▁slightly ▁move ▁forward ▁and ▁enter ▁the ▁was h room . ▁Now ▁you ▁are ▁standing ▁in ▁front ▁of ▁the ▁sin k ▁and ▁this ▁is ▁the ▁end ▁point . </s>
+
+[detokenized]
+Okay, now you are facing towards the window. Turn behind and walk straight passing the fire place on the right side, until you reach the white chair, which is on the right. Now slightly turn to your left and move straight towards the arch shape entrance in front of you. Now slightly turn your right and move towards the narrow entrance in front of you. Now walk all the way straight passing through the narrow entrances in front of you, until you reach in front of a small window, which is on the wall. Now slightly turn to your left and move forward. Now slightly turn to your left, in front of you there is a washroom, move forward and stand at the entrance of the washroom. Now slightly move forward and enter the washroom. Now you are standing in front of the sink and this is the end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	and:0.201473 behind:0.125748 window.:0.123797 Turn:0.109912 right:0.077041 walk:0.059225 side,:0.024230 Now:0.021968 straight:0.018532 passing:0.011867
+1	6	passing:0.246242 until:0.073236 your:0.057745 the:0.050419 you:0.044037 left:0.041086 to:0.032596 and:0.030305 arch:0.027390 place:0.023876
+2	8	slightly:0.128471 and:0.081455 the:0.062079 front:0.053645 side,:0.043804 you.:0.043337 in:0.033172 Now:0.029125 until:0.028833 washroom.:0.027109
+3	15	now:0.067935 your:0.063649 walk:0.058955 the:0.057976 Now:0.055276 Now:0.051096 turn:0.036996 and:0.034413 Okay,:0.031550 facing:0.026734
+4	16	fire:0.110913 sink:0.083694 narrow:0.053741 entrances:0.043806 place:0.043608 the:0.033863 passing:0.032496 straight:0.026409 the:0.025620 Now:0.024061
+5	20	the:0.098274 fire:0.096507 sink:0.063164 entrances:0.045979 narrow:0.045600 way:0.039779 until:0.030531 place:0.030267 passing:0.030022 washroom.:0.028637
+6	23	Now:0.198038 sink:0.113370 way:0.103015 passing:0.056715 walk:0.055561 the:0.048060 washroom.:0.039919 washroom.:0.037096 front:0.030355 washroom,:0.028285
+7	23	Now:0.152255 front:0.073111 left:0.070873 and:0.070229 you,:0.068967 turn:0.067212 narrow:0.061928 side,:0.048874 your:0.037666 the:0.032639
+8	25	slightly:0.247818 Okay,:0.057747 towards:0.051004 move:0.046687 Now:0.045563 now:0.045050 you:0.044721 turn:0.044190 and:0.034871 right:0.034495
+9	30	the:0.161104 walk:0.110746 all:0.077589 way:0.055073 Now:0.037330 enter:0.034610 washroom,:0.031619 there:0.023789 washroom.:0.022771 a:0.020180
+10	31	until:0.163478 sink:0.139424 all:0.087032 the:0.054031 straight:0.035365 left:0.033292 passing:0.025522 the:0.022916 entrances:0.020362 you.:0.019490
+11	36	until:0.473995 sink:0.094507 washroom.:0.042522 washroom.:0.032989 left:0.026735 the:0.021879 to:0.019876 and:0.017593 your:0.017590 Now:0.016545
+12	39	until:0.475937 washroom,:0.052081 washroom.:0.037804 washroom.:0.029022 left:0.027283 sink:0.025699 left,:0.022144 and:0.022113 left:0.020129 your:0.015663
+13	41	until:0.163700 Now:0.162111 and:0.056697 turn:0.046356 to:0.037785 washroom,:0.034293 sink:0.030952 washroom.:0.030472 reach:0.030331 left:0.027833
+14	42	you:0.234852 move:0.175644 forward.:0.050176 left,:0.037237 reach:0.033674 your:0.029188 left:0.023429 until:0.023344 turn:0.018701 washroom.:0.018024
+15	48	until:0.129440 Now:0.094911 and:0.041982 reach:0.040985 turn:0.037095 sink:0.036602 and:0.032052 left:0.030140 washroom,:0.029038 left,:0.028528
+16	51	until:0.097953 sink:0.047221 turn:0.040045 reach:0.039389 left:0.037270 and:0.034437 to:0.030441 washroom.:0.030016 the:0.027238 of:0.027226
+17	55	move:0.386157 sink:0.055774 left,:0.046332 your:0.039149 washroom.:0.032796 you:0.029058 slightly:0.028119 the:0.027454 to:0.027185 washroom.:0.020906
+18	56	move:0.331533 sink:0.066912 forward.:0.059858 of:0.059597 slightly:0.050828 front:0.047325 in:0.046263 the:0.044736 your:0.021377 left,:0.020175
+19	59	forward.:0.112943 you:0.103743 front:0.065606 move:0.048489 forward:0.046163 reach:0.045139 left,:0.044834 is:0.039366 of:0.039040 your:0.036958
+20	63	left,:0.128751 slightly:0.070296 is:0.064585 slightly:0.060563 front:0.052579 front:0.047832 turn:0.044160 your:0.041029 in:0.036278 you:0.028691
+21	65	Now:0.161476 slightly:0.096178 left,:0.089537 enter:0.066934 slightly:0.064015 is:0.060705 washroom.:0.060594 Now:0.046504 and:0.024497 left:0.023080
+22	60	slightly:0.094543 you:0.057391 slightly:0.052047 forward:0.048637 is:0.046801 left,:0.045436 front:0.042539 and:0.037543 in:0.032311 left:0.030686
+23	62	you:0.186525 forward.:0.078795 front:0.051427 wall.:0.050625 move:0.050496 your:0.049641 reach:0.046192 Now:0.041153 slightly:0.039268 left,:0.028152
+24	68	until:0.172038 of:0.083214 front:0.077254 washroom,:0.054529 fire:0.038514 in:0.035249 Now:0.033553 washroom.:0.032759 forward.:0.032073 washroom.:0.031613

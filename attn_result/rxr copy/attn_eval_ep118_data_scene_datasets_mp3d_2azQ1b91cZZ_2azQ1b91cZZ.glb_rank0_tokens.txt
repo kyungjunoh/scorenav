@@ -1,0 +1,36 @@
+episode_id: 118
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 383
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Now ▁you ▁are ▁fac ing ▁towards ▁the ▁white ▁colour ed ▁curta in , ▁turn ▁towards ▁your ▁right ▁and ▁move ▁forward ▁and ▁take ▁immediate ▁right ▁turn ▁and ▁move ▁out ▁of ▁the ▁door , ▁now ▁move ▁straight ▁by ▁pas sing ▁through ▁the ▁curta ins ▁on ▁your ▁right ▁side ▁and ▁the ▁bed ▁on ▁your ▁left ▁side ▁and ▁move ▁out ▁of ▁the ▁open ▁door , ▁now ▁move ▁forward ▁here ▁you ▁can ▁see ▁the ▁white ▁colour ed ▁c lock ▁on ▁your ▁left ▁side . ▁Now ▁move ▁forward ▁through ▁the ▁open ▁ar ch ▁and ▁take ▁immediate ▁left ▁and ▁go ▁up ▁the ▁stair s ▁not ▁completely ▁and ▁walk ▁till ▁you ▁find ▁the ▁second ▁rose ▁frame ▁on ▁the ▁right ▁side ▁of ▁the ▁wall ▁and ▁stop ▁on ▁the ▁stair ▁that ▁would ▁be ▁your ▁end ▁point ▁be side ▁the ▁second ▁light ▁on ▁the ▁stair . </s>
+
+[detokenized]
+Now you are facing towards the white coloured curtain, turn towards your right and move forward and take immediate right turn and move out of the door, now move straight by passing through the curtains on your right side and the bed on your left side and move out of the open door, now move forward here you can see the white coloured clock on your left side. Now move forward through the open arch and take immediate left and go up the stairs not completely and walk till you find the second rose frame on the right side of the wall and stop on the stair that would be your end point beside the second light on the stair.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	towards:0.261418 right:0.202965 turn:0.081781 curtain,:0.067011 here:0.033592 right:0.026873 forward:0.022519 door,:0.019420 that:0.019054 turn:0.018914
+1	5	turn:0.080618 take:0.061022 immediate:0.060426 your:0.059447 and:0.046207 right:0.042497 and:0.032777 on:0.022569 your:0.022550 immediate:0.020130
+2	8	move:0.159402 passing:0.061502 curtains:0.049339 now:0.049022 through:0.045457 that:0.026327 immediate:0.023637 take:0.022818 left:0.022669 and:0.021128
+3	9	move:0.135249 passing:0.077687 by:0.075184 through:0.070342 the:0.054160 bed:0.036700 towards:0.031944 side.:0.024128 side:0.021291 straight:0.019889
+4	8	now:0.200335 move:0.116584 through:0.052330 by:0.048383 passing:0.044692 arch:0.027818 clock:0.025674 curtains:0.019588 the:0.016702 straight:0.016445
+5	10	now:0.138344 by:0.109978 straight:0.075445 passing:0.059723 through:0.059482 move:0.036456 Now:0.027247 arch:0.023104 clock:0.021050 white:0.018615
+6	12	straight:0.210099 side:0.068270 your:0.056356 and:0.047351 arch:0.038435 door,:0.034575 passing:0.024415 clock:0.023981 by:0.023085 now:0.020153
+7	14	and:0.102538 out:0.063092 of:0.048351 move:0.044864 side:0.037309 white:0.037129 through:0.037109 arch:0.034497 stairs:0.030163 out:0.026446
+8	18	move:0.118753 forward:0.054336 forward:0.052853 curtains:0.035461 stairs:0.033019 clock:0.031609 door,:0.027709 of:0.020579 and:0.020578 your:0.019617
+9	21	forward:0.151988 forward:0.127890 and:0.056104 clock:0.052389 move:0.051237 wall:0.023622 right:0.022630 stairs:0.022591 move:0.022538 left:0.019482
+10	25	forward:0.155857 Now:0.124926 on:0.051341 forward:0.047721 left:0.040898 see:0.039455 immediate:0.035056 take:0.030542 move:0.028592 rose:0.021807
+11	26	the:0.143164 move:0.076550 through:0.073317 you:0.054106 forward:0.043788 can:0.040387 left:0.038567 move:0.032311 stair.:0.031470 stair:0.024694
+12	28	through:0.174959 the:0.087826 the:0.060080 can:0.060017 move:0.040714 left:0.040232 left:0.029495 wall:0.021235 right:0.020964 the:0.020692
+13	31	the:0.084629 take:0.058499 clock:0.053512 right:0.048456 immediate:0.047234 move:0.043376 forward:0.038341 left:0.037384 and:0.030704 the:0.029771
+14	32	forward:0.068596 go:0.047740 on:0.046317 walk:0.044833 completely:0.044823 that:0.028039 up:0.027121 coloured:0.024667 side.:0.024401 beside:0.023658
+15	37	Now:0.107977 curtain,:0.069576 side.:0.039455 stairs:0.038706 are:0.038043 left:0.037426 you:0.036417 door,:0.035444 and:0.034114 door,:0.030912
+16	39	Now:0.134599 go:0.086303 left:0.050598 immediate:0.036935 curtain,:0.036110 completely:0.034739 and:0.027040 right:0.026732 that:0.026645 up:0.025771
+17	38	stairs:0.068486 and:0.049840 on:0.048005 arch:0.043409 you:0.041630 the:0.033582 curtain,:0.033143 immediate:0.030972 coloured:0.030769 beside:0.029113
+18	42	Now:0.116852 and:0.100332 immediate:0.070362 stairs:0.051410 take:0.050134 left:0.047175 go:0.042224 the:0.038493 you:0.031067 arch:0.024630
+19	44	stairs:0.090946 Now:0.043957 left:0.042930 immediate:0.042477 the:0.037280 stair.:0.037035 take:0.032393 and:0.030557 go:0.027920 the:0.027521
+20	46	till:0.128369 beside:0.115716 go:0.091816 up:0.075410 stairs:0.065398 left:0.057689 the:0.044378 the:0.039719 rose:0.038920 walk:0.033489
+21	48	second:0.094509 stairs:0.093233 till:0.084581 left:0.071667 the:0.051602 up:0.047225 go:0.041140 beside:0.041066 right:0.027999 you:0.027148
+22	0	light:0.181014 beside:0.145736 on:0.115900 find:0.074093 the:0.062086 the:0.049302 the:0.047111 on:0.034991 stair.:0.030298 the:0.029291

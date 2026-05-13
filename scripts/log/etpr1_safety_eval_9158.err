@@ -1,0 +1,557 @@
+/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/functional.py:445: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+2026-05-12 18:57:33,432 Initializing dataset VLN-CE-v2
+2026-05-12 18:57:33,478 SPLTI: val_unseen, NUMBER OF SCENES: 11
+/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/functional.py:445: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+2026-05-12 18:57:36,262 Initializing dataset VLN-CE-v2
+2026-05-12 18:57:36,457 initializing sim Sim-v1
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I0512 18:57:36.466099 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : default changed to proposed JSON configuration filename : default.scene_dataset_config.json
+I0512 18:57:36.466152 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Dataset) : Proposing JSON name : default.scene_dataset_config.json from original name : default | This file  does not exist.
+I0512 18:57:36.466243 1084530 AssetAttributesManager.cpp:117] Asset attributes (capsule3DSolid : capsule3DSolid_hemiRings_4_cylRings_1_segments_12_halfLen_0.75_useTexCoords_false_useTangents_false) created and registered.
+I0512 18:57:36.466271 1084530 AssetAttributesManager.cpp:117] Asset attributes (capsule3DWireframe : capsule3DWireframe_hemiRings_8_cylRings_1_segments_16_halfLen_1) created and registered.
+I0512 18:57:36.466296 1084530 AssetAttributesManager.cpp:117] Asset attributes (coneSolid : coneSolid_segments_12_halfLen_1.25_rings_1_useTexCoords_false_useTangents_false_capEnd_true) created and registered.
+I0512 18:57:36.466328 1084530 AssetAttributesManager.cpp:117] Asset attributes (coneWireframe : coneWireframe_segments_32_halfLen_1.25) created and registered.
+I0512 18:57:36.466342 1084530 AssetAttributesManager.cpp:117] Asset attributes (cubeSolid : cubeSolid) created and registered.
+I0512 18:57:36.466351 1084530 AssetAttributesManager.cpp:117] Asset attributes (cubeWireframe : cubeWireframe) created and registered.
+I0512 18:57:36.466372 1084530 AssetAttributesManager.cpp:117] Asset attributes (cylinderSolid : cylinderSolid_rings_1_segments_12_halfLen_1_useTexCoords_false_useTangents_false_capEnds_true) created and registered.
+I0512 18:57:36.466389 1084530 AssetAttributesManager.cpp:117] Asset attributes (cylinderWireframe : cylinderWireframe_rings_1_segments_32_halfLen_1) created and registered.
+I0512 18:57:36.466403 1084530 AssetAttributesManager.cpp:117] Asset attributes (icosphereSolid : icosphereSolid_subdivs_1) created and registered.
+I0512 18:57:36.466415 1084530 AssetAttributesManager.cpp:117] Asset attributes (icosphereWireframe : icosphereWireframe_subdivs_1) created and registered.
+I0512 18:57:36.466431 1084530 AssetAttributesManager.cpp:117] Asset attributes (uvSphereSolid : uvSphereSolid_rings_8_segments_16_useTexCoords_false_useTangents_false) created and registered.
+I0512 18:57:36.466446 1084530 AssetAttributesManager.cpp:117] Asset attributes (uvSphereWireframe : uvSphereWireframe_rings_16_segments_32) created and registered.
+I0512 18:57:36.466456 1084530 AssetAttributesManager.cpp:105] AssetAttributesManager::buildCtorFuncPtrMaps : Built default primitive asset templates : 12
+I0512 18:57:36.466765 1084530 SceneDatasetAttributesManager.cpp:23] File (default) not found, so new default dataset attributes created and registered.
+I0512 18:57:36.466775 1084530 MetadataMediator.cpp:47] MetadataMediator::createDataset : Dataset default successfully created.
+I0512 18:57:36.469277 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Physics Manager) : Proposing JSON name : ./data/default.physics_config.json from original name : ./data/default.physics_config.json | This file  does not exist.
+I0512 18:57:36.469309 1084530 PhysicsAttributesManager.cpp:27] File (./data/default.physics_config.json) not found, so new default physics manager attributes created and registered.
+I0512 18:57:36.469316 1084530 AbstractObjectAttributesManagerBase.h:175] AbstractObjectAttributesManager<T>::createObject  (Stage) : Making attributes with handle : data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb
+I0512 18:57:36.469322 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb changed to proposed JSON configuration filename : data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.stage_config.json
+I0512 18:57:36.469332 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Stage) : Proposing JSON name : data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.stage_config.json from original name : data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb | This file  does not exist.
+I0512 18:57:36.469383 1084530 AbstractObjectAttributesManagerBase.h:181] AbstractObjectAttributesManager<T>::createObject  (Stage) : Done making attributes with handle : data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb
+I0512 18:57:36.469391 1084530 AbstractObjectAttributesManagerBase.h:188] File (data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb) exists but is not a recognized config filename extension, so new default Stage attributes created and registered.
+I0512 18:57:36.469401 1084530 Simulator.cpp:156] Loading navmesh from data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.navmesh
+I0512 18:57:36.469496 1084530 Simulator.cpp:158] Loaded.
+I0512 18:57:36.469522 1084530 SceneGraph.h:93] Created DrawableGroup: 
+I0512 18:57:36.581264 1084530 ResourceManager.cpp:234] ResourceManager::loadStage : Not loading semantic mesh
+I0512 18:57:36.581287 1084530 ResourceManager.cpp:262] ResourceManager::loadStage : start load render asset data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb.
+I0512 18:57:36.581293 1084530 ResourceManager.cpp:569] ResourceManager::loadStageInternal : Attempting to load stage data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb 
+I0512 18:57:36.581315 1084530 ResourceManager.cpp:1119] Importing Basis files as BC7 for zsNo4HB9uLZ.glb
+W0512 18:57:37.667062 1084530 Simulator.cpp:248] :
+---
+ The active scene does not contain semantic annotations. 
+---
+I0512 18:57:37.695462 1084530 simulator.py:213] Loaded navmesh data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.navmesh
+2026-05-12 18:57:37,704 Initializing task VLN-v0
+2026-05-12 18:57:37,819 LOCAL RANK: 0, ENV NUM: 1, DATASET LEN: 1839
+You are using a model of type xlm-roberta to instantiate a model of type . This is not supported for all configurations of models and can yield errors.
+Some weights of the model checkpoint at bert_config/xlm-roberta-base were not used when initializing GlocalTextPathNavCMT: ['roberta.encoder.layer.1.attention.output.dense.bias', 'roberta.encoder.layer.6.attention.output.dense.bias', 'roberta.encoder.layer.11.attention.self.value.bias', 'roberta.encoder.layer.11.output.LayerNorm.bias', 'roberta.encoder.layer.5.intermediate.dense.bias', 'roberta.encoder.layer.6.output.dense.bias', 'roberta.encoder.layer.3.attention.output.dense.weight', 'roberta.encoder.layer.2.attention.output.dense.bias', 'roberta.encoder.layer.6.attention.self.key.weight', 'roberta.encoder.layer.8.output.LayerNorm.weight', 'roberta.encoder.layer.2.output.dense.weight', 'roberta.encoder.layer.1.attention.self.query.bias', 'roberta.encoder.layer.3.output.LayerNorm.bias', 'roberta.encoder.layer.2.intermediate.dense.bias', 'roberta.encoder.layer.9.attention.self.key.weight', 'roberta.encoder.layer.10.attention.output.LayerNorm.bias', 'roberta.encoder.layer.4.attention.self.key.weight', 'roberta.encoder.layer.5.intermediate.dense.weight', 'roberta.encoder.layer.7.attention.self.key.bias', 'roberta.encoder.layer.10.output.LayerNorm.weight', 'roberta.embeddings.token_type_embeddings.weight', 'roberta.encoder.layer.8.attention.self.query.weight', 'roberta.encoder.layer.7.attention.self.value.bias', 'roberta.encoder.layer.9.intermediate.dense.bias', 'roberta.encoder.layer.4.intermediate.dense.bias', 'roberta.encoder.layer.6.intermediate.dense.weight', 'roberta.encoder.layer.4.intermediate.dense.weight', 'roberta.encoder.layer.4.output.LayerNorm.bias', 'roberta.encoder.layer.1.intermediate.dense.bias', 'roberta.encoder.layer.11.attention.output.LayerNorm.bias', 'roberta.encoder.layer.7.output.dense.weight', 'roberta.encoder.layer.2.attention.self.key.bias', 'roberta.encoder.layer.0.intermediate.dense.weight', 'roberta.encoder.layer.6.attention.self.query.weight', 'roberta.pooler.dense.weight', 'roberta.encoder.layer.5.attention.output.LayerNorm.weight', 'roberta.encoder.layer.4.attention.output.dense.weight', 'roberta.encoder.layer.4.output.dense.weight', 'roberta.encoder.layer.3.attention.self.value.bias', 'roberta.encoder.layer.3.intermediate.dense.weight', 'roberta.encoder.layer.5.attention.self.value.weight', 'roberta.encoder.layer.7.output.dense.bias', 'roberta.encoder.layer.9.attention.self.key.bias', 'roberta.encoder.layer.1.attention.self.key.weight', 'roberta.encoder.layer.10.output.dense.weight', 'roberta.encoder.layer.10.attention.self.key.weight', 'roberta.encoder.layer.8.output.dense.bias', 'roberta.encoder.layer.10.attention.output.dense.bias', 'roberta.encoder.layer.9.intermediate.dense.weight', 'roberta.encoder.layer.2.attention.output.LayerNorm.weight', 'roberta.encoder.layer.10.attention.self.query.weight', 'roberta.encoder.layer.4.attention.self.value.weight', 'roberta.encoder.layer.7.attention.self.query.bias', 'roberta.encoder.layer.9.attention.self.query.weight', 'roberta.encoder.layer.6.attention.output.dense.weight', 'roberta.encoder.layer.9.output.LayerNorm.bias', 'roberta.encoder.layer.2.output.dense.bias', 'roberta.encoder.layer.3.attention.self.query.weight', 'roberta.encoder.layer.3.attention.self.key.bias', 'roberta.encoder.layer.1.attention.self.key.bias', 'roberta.encoder.layer.5.output.LayerNorm.bias', 'roberta.encoder.layer.8.intermediate.dense.weight', 'roberta.encoder.layer.5.output.dense.weight', 'roberta.encoder.layer.7.attention.self.value.weight', 'roberta.encoder.layer.0.attention.self.value.bias', 'roberta.encoder.layer.9.attention.output.LayerNorm.bias', 'roberta.encoder.layer.11.attention.output.dense.bias', 'roberta.encoder.layer.3.output.LayerNorm.weight', 'roberta.encoder.layer.11.attention.output.LayerNorm.weight', 'roberta.encoder.layer.8.attention.self.key.bias', 'roberta.encoder.layer.10.output.dense.bias', 'roberta.encoder.layer.1.output.LayerNorm.bias', 'roberta.encoder.layer.0.output.LayerNorm.bias', 'roberta.encoder.layer.9.attention.output.LayerNorm.weight', 'roberta.encoder.layer.3.attention.self.key.weight', 'roberta.encoder.layer.5.attention.output.dense.bias', 'roberta.encoder.layer.8.attention.output.LayerNorm.weight', 'roberta.encoder.layer.10.attention.self.query.bias', 'roberta.embeddings.position_embeddings.weight', 'roberta.encoder.layer.2.attention.self.value.weight', 'roberta.encoder.layer.2.attention.output.dense.weight', 'roberta.encoder.layer.2.output.LayerNorm.weight', 'lm_head.layer_norm.weight', 'roberta.encoder.layer.2.attention.output.LayerNorm.bias', 'roberta.encoder.layer.8.output.LayerNorm.bias', 'roberta.encoder.layer.9.output.LayerNorm.weight', 'roberta.encoder.layer.8.attention.self.value.bias', 'roberta.embeddings.LayerNorm.weight', 'roberta.encoder.layer.11.intermediate.dense.bias', 'roberta.encoder.layer.11.output.dense.weight', 'roberta.encoder.layer.0.output.LayerNorm.weight', 'roberta.encoder.layer.8.attention.output.LayerNorm.bias', 'roberta.encoder.layer.0.output.dense.weight', 'roberta.encoder.layer.6.intermediate.dense.bias', 'roberta.encoder.layer.10.attention.self.key.bias', 'roberta.encoder.layer.7.attention.output.LayerNorm.weight', 'roberta.encoder.layer.6.attention.self.value.bias', 'roberta.encoder.layer.0.attention.self.value.weight', 'roberta.encoder.layer.4.output.LayerNorm.weight', 'roberta.encoder.layer.1.attention.self.value.weight', 'roberta.encoder.layer.1.intermediate.dense.weight', 'roberta.encoder.layer.0.attention.self.key.bias', 'roberta.encoder.layer.1.attention.output.dense.weight', 'roberta.encoder.layer.9.attention.output.dense.bias', 'lm_head.bias', 'roberta.encoder.layer.1.output.LayerNorm.weight', 'roberta.embeddings.word_embeddings.weight', 'roberta.encoder.layer.7.intermediate.dense.bias', 'roberta.encoder.layer.6.attention.output.LayerNorm.bias', 'roberta.encoder.layer.1.attention.output.LayerNorm.bias', 'roberta.encoder.layer.3.output.dense.bias', 'roberta.encoder.layer.11.attention.output.dense.weight', 'roberta.pooler.dense.bias', 'roberta.encoder.layer.3.attention.output.LayerNorm.bias', 'roberta.encoder.layer.6.attention.self.query.bias', 'roberta.encoder.layer.8.intermediate.dense.bias', 'roberta.encoder.layer.3.output.dense.weight', 'roberta.encoder.layer.8.attention.self.value.weight', 'roberta.encoder.layer.3.attention.self.query.bias', 'roberta.encoder.layer.0.attention.output.LayerNorm.bias', 'roberta.encoder.layer.0.output.dense.bias', 'roberta.encoder.layer.1.attention.self.value.bias', 'roberta.encoder.layer.2.attention.self.value.bias', 'roberta.encoder.layer.6.output.LayerNorm.weight', 'roberta.encoder.layer.4.output.dense.bias', 'roberta.encoder.layer.2.intermediate.dense.weight', 'roberta.encoder.layer.7.attention.output.dense.bias', 'roberta.encoder.layer.2.output.LayerNorm.bias', 'roberta.encoder.layer.7.output.LayerNorm.weight', 'lm_head.layer_norm.bias', 'roberta.encoder.layer.0.attention.self.query.weight', 'roberta.encoder.layer.10.attention.output.LayerNorm.weight', 'roberta.encoder.layer.4.attention.self.key.bias', 'roberta.encoder.layer.8.attention.self.key.weight', 'roberta.encoder.layer.6.output.LayerNorm.bias', 'roberta.encoder.layer.7.attention.output.LayerNorm.bias', 'roberta.encoder.layer.0.attention.self.query.bias', 'roberta.encoder.layer.3.intermediate.dense.bias', 'roberta.encoder.layer.4.attention.output.LayerNorm.weight', 'roberta.encoder.layer.1.output.dense.weight', 'lm_head.dense.weight', 'roberta.embeddings.LayerNorm.bias', 'roberta.encoder.layer.4.attention.output.dense.bias', 'roberta.encoder.layer.7.attention.self.key.weight', 'roberta.encoder.layer.2.attention.self.query.bias', 'roberta.encoder.layer.11.attention.self.key.bias', 'roberta.encoder.layer.1.attention.self.query.weight', 'roberta.encoder.layer.4.attention.self.query.bias', 'roberta.encoder.layer.9.output.dense.weight', 'roberta.encoder.layer.11.attention.self.query.weight', 'roberta.encoder.layer.11.intermediate.dense.weight', 'roberta.encoder.layer.11.output.dense.bias', 'roberta.encoder.layer.8.attention.output.dense.weight', 'roberta.encoder.layer.11.attention.self.value.weight', 'roberta.encoder.layer.7.attention.self.query.weight', 'roberta.encoder.layer.5.attention.self.key.bias', 'roberta.encoder.layer.6.attention.output.LayerNorm.weight', 'roberta.encoder.layer.4.attention.self.value.bias', 'roberta.encoder.layer.9.attention.output.dense.weight', 'lm_head.dense.bias', 'roberta.encoder.layer.6.attention.self.key.bias', 'roberta.encoder.layer.8.attention.self.query.bias', 'roberta.encoder.layer.5.attention.self.value.bias', 'roberta.encoder.layer.5.output.dense.bias', 'roberta.encoder.layer.3.attention.self.value.weight', 'roberta.encoder.layer.3.attention.output.LayerNorm.weight', 'roberta.encoder.layer.9.output.dense.bias', 'roberta.encoder.layer.10.intermediate.dense.bias', 'roberta.encoder.layer.0.attention.self.key.weight', 'roberta.encoder.layer.10.intermediate.dense.weight', 'roberta.encoder.layer.5.attention.self.query.bias', 'roberta.encoder.layer.2.attention.self.key.weight', 'roberta.encoder.layer.1.attention.output.LayerNorm.weight', 'roberta.encoder.layer.5.attention.self.query.weight', 'roberta.encoder.layer.0.attention.output.LayerNorm.weight', 'roberta.encoder.layer.5.attention.output.dense.weight', 'roberta.encoder.layer.2.attention.self.query.weight', 'lm_head.decoder.weight', 'roberta.encoder.layer.8.attention.output.dense.bias', 'roberta.encoder.layer.9.attention.self.query.bias', 'roberta.encoder.layer.10.attention.output.dense.weight', 'roberta.encoder.layer.7.attention.output.dense.weight', 'roberta.encoder.layer.4.attention.output.LayerNorm.bias', 'roberta.encoder.layer.1.output.dense.bias', 'roberta.encoder.layer.10.attention.self.value.bias', 'roberta.encoder.layer.11.attention.self.key.weight', 'roberta.encoder.layer.7.output.LayerNorm.bias', 'roberta.encoder.layer.5.attention.self.key.weight', 'roberta.encoder.layer.5.output.LayerNorm.weight', 'roberta.encoder.layer.5.attention.output.LayerNorm.bias', 'roberta.encoder.layer.9.attention.self.value.bias', 'roberta.encoder.layer.6.attention.self.value.weight', 'roberta.encoder.layer.0.attention.output.dense.weight', 'roberta.encoder.layer.11.output.LayerNorm.weight', 'roberta.encoder.layer.7.intermediate.dense.weight', 'roberta.encoder.layer.3.attention.output.dense.bias', 'roberta.encoder.layer.9.attention.self.value.weight', 'roberta.encoder.layer.8.output.dense.weight', 'roberta.encoder.layer.11.attention.self.query.bias', 'roberta.encoder.layer.10.output.LayerNorm.bias', 'roberta.encoder.layer.0.attention.output.dense.bias', 'roberta.encoder.layer.4.attention.self.query.weight', 'roberta.encoder.layer.6.output.dense.weight', 'roberta.encoder.layer.10.attention.self.value.weight', 'roberta.encoder.layer.0.intermediate.dense.bias']
+- This IS expected if you are initializing GlocalTextPathNavCMT from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing GlocalTextPathNavCMT from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Some weights of GlocalTextPathNavCMT were not initialized from the model checkpoint at bert_config/xlm-roberta-base and are newly initialized: ['lang_encoder.layer.1.attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.1.lang_self_att.output.dense.bias', 'global_encoder.encoder.x_layers.1.lang_output.dense.weight', 'lang_encoder.layer.2.attention.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.3.lang_output.dense.weight', 'lang_encoder.layer.7.attention.self.key.weight', 'lang_encoder.layer.10.attention.self.key.bias', 'lang_encoder.layer.10.attention.self.value.weight', 'img_embeddings.pano_encoder.layers.1.linear1.weight', 'lang_encoder.layer.2.attention.self.value.weight', 'lang_encoder.layer.1.output.dense.bias', 'global_encoder.encoder.x_layers.3.text_attention.att.query.weight', 'global_encoder.encoder.x_layers.3.lang_self_att.output.dense.bias', 'lang_encoder.layer.11.attention.self.query.weight', 'lang_encoder.layer.10.output.dense.weight', 'global_encoder.encoder.x_layers.3.visual_attention.att.value.weight', 'embeddings.task_type_encoding.weight', 'lang_encoder.layer.0.output.LayerNorm.weight', 'graph_query_text.value.weight', 'lang_encoder.layer.9.attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.3.lang_self_att.self.query.weight', 'global_encoder.encoder.x_layers.3.text_attention.output.dense.bias', 'global_encoder.encoder.x_layers.3.visn_output.dense.bias', 'global_encoder.encoder.x_layers.3.visual_attention.att.value.bias', 'global_encoder.encoder.x_layers.2.visual_attention.output.dense.bias', 'graph_query_text.query.weight', 'img_embeddings.dep_layer_norm.bias', 'global_encoder.encoder.x_layers.3.visn_inter.dense.bias', 'lang_encoder.layer.0.attention.self.query.bias', 'lang_encoder.layer.10.intermediate.dense.bias', 'global_encoder.encoder.x_layers.1.visn_self_att.self.value.weight', 'global_encoder.encoder.x_layers.1.lang_self_att.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.3.lang_self_att.self.key.bias', 'global_encoder.encoder.x_layers.3.lang_output.LayerNorm.weight', 'global_encoder.encoder.x_layers.0.visual_attention.att.query.bias', 'global_encoder.encoder.x_layers.3.visn_self_att.self.key.weight', 'global_encoder.encoder.x_layers.0.visn_self_att.output.LayerNorm.bias', 'lang_encoder.layer.0.attention.self.value.bias', 'lang_encoder.layer.0.output.dense.weight', 'global_encoder.encoder.x_layers.2.lang_self_att.output.LayerNorm.bias', 'lang_encoder.layer.5.output.dense.bias', 'global_encoder.encoder.x_layers.2.visn_inter.dense.weight', 'lang_encoder.layer.3.attention.output.dense.bias', 'lang_encoder.layer.9.output.dense.weight', 'lang_encoder.layer.7.output.dense.weight', 'global_encoder.encoder.x_layers.1.text_attention.att.key.bias', 'img_embeddings.pano_encoder.layers.0.self_attn.out_proj.bias', 'global_encoder.encoder.x_layers.2.text_attention.att.value.weight', 'lang_encoder.layer.1.output.dense.weight', 'lang_encoder.layer.8.attention.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.0.text_attention.att.key.weight', 'lang_encoder.layer.5.attention.self.key.weight', 'global_encoder.encoder.x_layers.1.lang_self_att.output.LayerNorm.weight', 'lang_encoder.layer.5.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.1.text_attention.att.query.weight', 'global_encoder.encoder.x_layers.2.visual_attention.output.LayerNorm.weight', 'lang_encoder.layer.11.output.dense.weight', 'global_encoder.encoder.x_layers.1.visn_self_att.self.query.bias', 'lang_encoder.layer.4.intermediate.dense.bias', 'lang_encoder.layer.9.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.0.lang_self_att.self.key.weight', 'global_encoder.encoder.x_layers.1.visn_output.LayerNorm.weight', 'lang_encoder.layer.4.attention.self.query.weight', 'lang_encoder.layer.2.attention.self.key.bias', 'global_encoder.encoder.x_layers.1.lang_self_att.self.value.bias', 'lang_encoder.layer.8.output.dense.weight', 'global_encoder.encoder.x_layers.3.text_attention.att.value.weight', 'lang_encoder.layer.0.intermediate.dense.bias', 'img_embeddings.pano_encoder.layers.0.linear2.weight', 'global_encoder.encoder.x_layers.2.visn_self_att.output.LayerNorm.bias', 'lang_encoder.layer.0.attention.output.LayerNorm.weight', 'lang_encoder.layer.4.attention.output.dense.bias', 'lang_encoder.layer.9.intermediate.dense.bias', 'global_encoder.encoder.x_layers.2.visn_self_att.self.query.bias', 'global_encoder.encoder.x_layers.0.text_attention.output.dense.weight', 'embeddings.token_type_embeddings.weight', 'graph_query_text.key.weight', 'img_embeddings.pano_encoder.layers.0.norm2.weight', 'global_encoder.encoder.x_layers.3.visn_self_att.output.dense.weight', 'global_encoder.encoder.x_layers.2.visn_output.LayerNorm.weight', 'embeddings.LayerNorm.weight', 'global_encoder.encoder.x_layers.2.text_attention.output.dense.weight', 'lang_encoder.layer.1.intermediate.dense.weight', 'img_embeddings.dep_linear.bias', 'img_embeddings.pano_encoder.layers.0.self_attn.in_proj_bias', 'lang_encoder.layer.6.output.LayerNorm.bias', 'lang_encoder.layer.5.attention.self.value.weight', 'lang_encoder.layer.1.attention.output.dense.weight', 'global_encoder.encoder.x_layers.1.text_attention.output.dense.weight', 'global_encoder.encoder.x_layers.3.lang_self_att.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.3.lang_self_att.output.LayerNorm.weight', 'img_embeddings.pano_encoder.layers.1.linear1.bias', 'img_embeddings.layer_norm.weight', 'lang_encoder.layer.5.attention.self.key.bias', 'lang_encoder.layer.5.attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.1.lang_self_att.self.query.bias', 'lang_encoder.layer.4.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.0.visn_output.dense.bias', 'lang_encoder.layer.7.attention.self.key.bias', 'global_encoder.encoder.x_layers.3.visual_attention.att.key.weight', 'lang_encoder.layer.9.attention.self.key.bias', 'global_encoder.encoder.x_layers.0.lang_self_att.self.value.bias', 'img_embeddings.pano_encoder.norm.bias', 'global_encoder.encoder.x_layers.3.visn_self_att.self.query.weight', 'lang_encoder.layer.2.attention.output.dense.bias', 'lang_encoder.layer.8.attention.self.value.bias', 'img_embeddings.pano_encoder.layers.0.self_attn.out_proj.weight', 'global_encoder.encoder.x_layers.0.visn_output.dense.weight', 'lang_encoder.layer.3.output.dense.bias', 'lang_encoder.layer.3.intermediate.dense.bias', 'global_encoder.encoder.x_layers.1.text_attention.output.dense.bias', 'global_encoder.encoder.x_layers.0.visn_self_att.self.value.weight', 'embeddings.word_embeddings.weight', 'global_encoder.encoder.x_layers.2.lang_self_att.self.key.weight', 'lang_encoder.layer.2.output.dense.bias', 'img_embeddings.pano_encoder.layers.1.norm2.weight', 'lang_encoder.layer.1.attention.self.key.weight', 'lang_encoder.layer.6.output.dense.weight', 'lang_encoder.layer.4.output.dense.weight', 'global_encoder.encoder.x_layers.2.lang_self_att.self.value.weight', 'global_encoder.encoder.x_layers.3.text_attention.att.key.bias', 'img_embeddings.img_layer_norm.bias', 'global_encoder.encoder.x_layers.2.text_attention.output.LayerNorm.bias', 'lang_encoder.layer.9.attention.output.dense.bias', 'lang_encoder.layer.2.attention.self.query.weight', 'lang_encoder.layer.3.attention.self.query.weight', 'global_encoder.encoder.x_layers.0.visual_attention.att.key.bias', 'global_encoder.encoder.x_layers.3.visual_attention.att.key.bias', 'lang_encoder.layer.7.output.LayerNorm.bias', 'graph_query_text.key.bias', 'global_encoder.encoder.x_layers.3.visual_attention.output.dense.bias', 'graph_query_text.value.bias', 'global_encoder.encoder.x_layers.2.lang_self_att.self.key.bias', 'global_encoder.encoder.x_layers.1.visn_self_att.self.value.bias', 'global_encoder.encoder.x_layers.3.lang_self_att.self.value.weight', 'global_encoder.encoder.x_layers.2.lang_output.LayerNorm.weight', 'img_embeddings.pano_encoder.layers.0.norm2.bias', 'global_encoder.encoder.x_layers.2.visual_attention.att.key.bias', 'lang_encoder.layer.9.attention.self.value.bias', 'global_encoder.encoder.x_layers.1.visn_self_att.self.key.bias', 'global_encoder.encoder.x_layers.3.visual_attention.att.query.weight', 'global_sap_head.net.2.weight', 'lang_encoder.layer.4.attention.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.3.lang_self_att.self.key.weight', 'lang_encoder.layer.10.output.LayerNorm.weight', 'lang_encoder.layer.8.attention.self.query.bias', 'img_embeddings.loc_layer_norm.bias', 'global_encoder.encoder.x_layers.3.lang_inter.dense.weight', 'global_encoder.encoder.x_layers.2.lang_self_att.self.query.weight', 'lang_encoder.layer.6.output.LayerNorm.weight', 'lang_encoder.layer.11.intermediate.dense.bias', 'global_encoder.encoder.x_layers.2.visn_self_att.self.value.weight', 'lang_encoder.layer.10.attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.3.text_attention.output.LayerNorm.weight', 'lang_encoder.layer.10.attention.output.LayerNorm.weight', 'lang_encoder.layer.3.attention.self.key.bias', 'graph_attentioned_txt_embeds_transform.LayerNorm.bias', 'lang_encoder.layer.6.attention.self.value.weight', 'lang_encoder.layer.7.output.LayerNorm.weight', 'img_embeddings.pano_encoder.layers.1.linear2.weight', 'lang_encoder.layer.1.attention.self.query.weight', 'global_encoder.encoder.x_layers.3.visual_attention.output.LayerNorm.bias', 'lang_encoder.layer.10.attention.self.query.bias', 'global_encoder.encoder.x_layers.0.lang_output.LayerNorm.bias', 'lang_encoder.layer.3.output.LayerNorm.bias', 'lang_encoder.layer.1.output.LayerNorm.bias', 'global_encoder.sprel_linear.weight', 'embeddings.position_embeddings.weight', 'global_encoder.encoder.x_layers.0.visual_attention.att.value.weight', 'lang_encoder.layer.9.attention.self.value.weight', 'lang_encoder.layer.1.output.LayerNorm.weight', 'lang_encoder.layer.11.attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.2.visn_self_att.output.LayerNorm.weight', 'lang_encoder.layer.0.attention.output.dense.weight', 'lang_encoder.layer.3.attention.output.LayerNorm.bias', 'graph_attentioned_txt_embeds_transform.fc2.weight', 'img_embeddings.pano_encoder.layers.1.linear2.bias', 'lang_encoder.layer.0.attention.self.value.weight', 'global_encoder.encoder.x_layers.2.visn_inter.dense.bias', 'lang_encoder.layer.0.intermediate.dense.weight', 'lang_encoder.layer.6.attention.self.query.weight', 'lang_encoder.layer.5.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.2.visual_attention.att.value.bias', 'global_encoder.encoder.x_layers.1.lang_self_att.self.key.bias', 'global_encoder.encoder.x_layers.0.visual_attention.output.dense.weight', 'global_encoder.encoder.x_layers.1.lang_self_att.output.dense.weight', 'lang_encoder.layer.7.output.dense.bias', 'global_sap_head.net.0.weight', 'img_embeddings.img_linear.bias', 'global_encoder.encoder.x_layers.0.text_attention.att.value.bias', 'lang_encoder.layer.8.intermediate.dense.weight', 'lang_encoder.layer.0.attention.output.dense.bias', 'lang_encoder.layer.9.output.dense.bias', 'global_encoder.encoder.x_layers.2.text_attention.output.dense.bias', 'lang_encoder.layer.6.intermediate.dense.weight', 'lang_encoder.layer.8.output.LayerNorm.weight', 'img_embeddings.dep_layer_norm.weight', 'lang_encoder.layer.5.intermediate.dense.weight', 'global_encoder.encoder.x_layers.0.visn_inter.dense.weight', 'lang_encoder.layer.3.attention.self.value.weight', 'global_encoder.encoder.x_layers.2.visual_attention.output.dense.weight', 'lang_encoder.layer.4.attention.self.value.weight', 'img_embeddings.img_linear.weight', 'img_embeddings.pano_encoder.layers.0.linear1.bias', 'global_encoder.encoder.x_layers.1.lang_inter.dense.bias', 'lang_encoder.layer.3.intermediate.dense.weight', 'img_embeddings.pano_encoder.layers.0.norm1.bias', 'global_encoder.gmap_pos_embeddings.0.bias', 'global_encoder.encoder.x_layers.1.visn_output.dense.weight', 'img_embeddings.pano_encoder.layers.0.linear1.weight', 'global_encoder.encoder.x_layers.0.visn_self_att.output.dense.bias', 'img_embeddings.img_layer_norm.weight', 'global_encoder.encoder.x_layers.3.visn_output.LayerNorm.bias', 'global_encoder.encoder.x_layers.3.visual_attention.att.query.bias', 'global_encoder.encoder.x_layers.1.lang_self_att.self.key.weight', 'global_sap_head.net.2.bias', 'global_encoder.encoder.x_layers.2.visn_self_att.self.query.weight', 'global_encoder.encoder.x_layers.2.visn_output.dense.bias', 'embeddings.LayerNorm.bias', 'global_encoder.encoder.x_layers.2.lang_self_att.self.value.bias', 'global_encoder.encoder.x_layers.3.lang_output.LayerNorm.bias', 'lang_encoder.layer.11.attention.self.key.bias', 'global_encoder.encoder.x_layers.3.lang_output.dense.bias', 'lang_encoder.layer.2.attention.output.dense.weight', 'global_encoder.encoder.x_layers.2.visn_self_att.self.key.bias', 'global_encoder.encoder.x_layers.3.lang_self_att.self.query.bias', 'lang_encoder.layer.10.output.LayerNorm.bias', 'lang_encoder.layer.1.intermediate.dense.bias', 'lang_encoder.layer.11.attention.self.value.bias', 'lang_encoder.layer.0.attention.self.key.bias', 'global_encoder.encoder.x_layers.1.visual_attention.att.query.weight', 'global_encoder.encoder.x_layers.3.visn_inter.dense.weight', 'global_encoder.encoder.x_layers.1.visual_attention.att.key.weight', 'global_encoder.encoder.x_layers.0.text_attention.att.query.bias', 'global_encoder.encoder.x_layers.0.visual_attention.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.1.text_attention.att.query.bias', 'global_encoder.encoder.x_layers.2.text_attention.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.1.text_attention.att.value.weight', 'global_encoder.encoder.x_layers.2.visn_output.dense.weight', 'global_encoder.encoder.x_layers.2.visual_attention.att.query.weight', 'lang_encoder.layer.3.attention.self.query.bias', 'global_encoder.encoder.x_layers.1.visn_inter.dense.weight', 'lang_encoder.layer.7.attention.self.value.bias', 'graph_attentioned_txt_embeds_transform.LayerNorm.weight', 'lang_encoder.layer.6.attention.self.query.bias', 'lang_encoder.layer.0.attention.self.key.weight', 'global_encoder.encoder.x_layers.3.visn_self_att.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.2.text_attention.att.query.bias', 'lang_encoder.layer.5.output.dense.weight', 'global_encoder.encoder.x_layers.2.lang_self_att.output.dense.weight', 'global_encoder.encoder.x_layers.2.lang_self_att.output.LayerNorm.weight', 'global_encoder.gmap_task_embeddings.weight', 'lang_encoder.layer.8.attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.1.visual_attention.output.dense.weight', 'lang_encoder.layer.10.attention.output.dense.weight', 'global_encoder.encoder.x_layers.1.visual_attention.att.value.bias', 'global_encoder.encoder.x_layers.0.lang_inter.dense.weight', 'lang_encoder.layer.9.attention.self.query.bias', 'img_embeddings.pano_encoder.layers.1.self_attn.in_proj_weight', 'lang_encoder.layer.7.attention.self.value.weight', 'global_encoder.encoder.x_layers.0.lang_self_att.self.key.bias', 'lang_encoder.layer.4.attention.self.query.bias', 'lang_encoder.layer.4.attention.output.dense.weight', 'lang_encoder.layer.3.attention.output.LayerNorm.weight', 'lang_encoder.layer.11.intermediate.dense.weight', 'lang_encoder.layer.7.attention.output.LayerNorm.bias', 'lang_encoder.layer.6.attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.3.text_attention.att.value.bias', 'lang_encoder.layer.3.attention.output.dense.weight', 'global_encoder.encoder.x_layers.0.visn_inter.dense.bias', 'lang_encoder.layer.8.output.dense.bias', 'lang_encoder.layer.4.attention.output.LayerNorm.bias', 'global_encoder.gmap_pos_embeddings.0.weight', 'global_encoder.encoder.x_layers.0.lang_output.LayerNorm.weight', 'graph_attentioned_txt_embeds_transform.fc1.bias', 'lang_encoder.layer.0.attention.self.query.weight', 'global_encoder.encoder.x_layers.2.visn_self_att.self.value.bias', 'img_embeddings.pano_encoder.layers.1.norm2.bias', 'lang_encoder.layer.11.attention.self.value.weight', 'img_embeddings.loc_linear.weight', 'lang_encoder.layer.6.attention.output.dense.bias', 'lang_encoder.layer.7.attention.self.query.bias', 'lang_encoder.layer.1.attention.self.query.bias', 'lang_encoder.layer.8.intermediate.dense.bias', 'global_encoder.encoder.x_layers.2.visn_self_att.output.dense.bias', 'global_sap_head.net.4.bias', 'global_encoder.encoder.x_layers.3.visn_output.LayerNorm.weight', 'lang_encoder.layer.1.attention.self.value.bias', 'global_encoder.encoder.x_layers.0.lang_output.dense.weight', 'img_embeddings.pano_encoder.layers.1.self_attn.in_proj_bias', 'lang_encoder.layer.4.output.dense.bias', 'lang_encoder.layer.2.intermediate.dense.bias', 'global_encoder.encoder.x_layers.0.visn_self_att.self.key.weight', 'global_encoder.encoder.x_layers.2.lang_self_att.self.query.bias', 'global_encoder.encoder.x_layers.0.lang_self_att.self.value.weight', 'img_embeddings.loc_linear.bias', 'global_encoder.encoder.x_layers.2.visn_self_att.output.dense.weight', 'global_encoder.encoder.x_layers.2.visual_attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.0.visn_self_att.self.query.weight', 'global_encoder.encoder.x_layers.3.lang_inter.dense.bias', 'lang_encoder.layer.11.output.dense.bias', 'global_encoder.encoder.x_layers.0.lang_self_att.output.LayerNorm.weight', 'lang_encoder.layer.3.output.dense.weight', 'lang_encoder.layer.5.attention.self.query.weight', 'global_encoder.encoder.x_layers.0.text_attention.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.1.visn_self_att.self.key.weight', 'lang_encoder.layer.2.output.dense.weight', 'global_encoder.encoder.x_layers.2.lang_output.LayerNorm.bias', 'lang_encoder.layer.9.attention.self.key.weight', 'lang_encoder.layer.11.attention.output.dense.bias', 'global_encoder.encoder.x_layers.1.visn_output.dense.bias', 'global_encoder.encoder.x_layers.0.visn_self_att.output.dense.weight', 'global_encoder.encoder.x_layers.3.text_attention.output.dense.weight', 'img_embeddings.pano_encoder.layers.1.norm1.bias', 'lang_encoder.layer.5.attention.output.dense.weight', 'global_encoder.encoder.x_layers.0.text_attention.output.dense.bias', 'lang_encoder.layer.10.attention.output.dense.bias', 'lang_encoder.layer.1.attention.self.value.weight', 'global_encoder.encoder.x_layers.0.visual_attention.att.key.weight', 'global_encoder.encoder.x_layers.0.visn_self_att.self.value.bias', 'global_encoder.encoder.x_layers.0.visual_attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.3.visn_self_att.output.dense.bias', 'lang_encoder.layer.11.attention.self.key.weight', 'lang_encoder.layer.1.attention.output.LayerNorm.weight', 'lang_encoder.layer.8.attention.output.dense.weight', 'lang_encoder.layer.11.attention.output.LayerNorm.weight', 'lang_encoder.layer.4.attention.self.key.weight', 'lang_encoder.layer.8.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.2.lang_output.dense.bias', 'lang_encoder.layer.5.attention.output.LayerNorm.weight', 'lang_encoder.layer.11.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.2.text_attention.att.key.bias', 'lang_encoder.layer.7.attention.output.dense.weight', 'global_encoder.encoder.x_layers.3.text_attention.att.key.weight', 'global_encoder.encoder.x_layers.2.visual_attention.att.value.weight', 'global_sap_head.net.0.bias', 'global_encoder.encoder.x_layers.1.visual_attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.2.visual_attention.att.key.weight', 'lang_encoder.layer.6.attention.self.value.bias', 'lang_encoder.layer.7.attention.self.query.weight', 'global_encoder.encoder.x_layers.2.text_attention.att.query.weight', 'global_sap_head.net.4.weight', 'lang_encoder.layer.5.attention.self.value.bias', 'lang_encoder.layer.10.attention.self.query.weight', 'lang_encoder.layer.6.attention.output.dense.weight', 'global_encoder.encoder.x_layers.1.lang_inter.dense.weight', 'lang_encoder.layer.11.attention.self.query.bias', 'lang_encoder.layer.2.attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.1.lang_output.LayerNorm.bias', 'lang_encoder.layer.8.attention.output.dense.bias', 'lang_encoder.layer.2.output.LayerNorm.weight', 'lang_encoder.layer.3.attention.self.value.bias', 'lang_encoder.layer.6.intermediate.dense.bias', 'global_encoder.encoder.x_layers.0.visn_output.LayerNorm.bias', 'global_encoder.encoder.x_layers.0.visual_attention.att.query.weight', 'global_encoder.encoder.x_layers.2.visn_output.LayerNorm.bias', 'global_encoder.encoder.x_layers.3.visual_attention.output.dense.weight', 'img_embeddings.loc_layer_norm.weight', 'global_encoder.encoder.x_layers.2.lang_self_att.output.dense.bias', 'lang_encoder.layer.8.attention.self.key.bias', 'lang_encoder.layer.6.attention.self.key.bias', 'global_encoder.encoder.x_layers.3.text_attention.output.LayerNorm.bias', 'lang_encoder.layer.2.attention.self.value.bias', 'lang_encoder.layer.2.attention.self.key.weight', 'lang_encoder.layer.6.output.dense.bias', 'global_encoder.encoder.x_layers.0.lang_output.dense.bias', 'lang_encoder.layer.6.attention.self.key.weight', 'global_encoder.encoder.x_layers.1.text_attention.att.value.bias', 'global_encoder.encoder.x_layers.1.visn_self_att.output.LayerNorm.bias', 'lang_encoder.layer.0.output.LayerNorm.bias', 'lang_encoder.layer.3.attention.self.key.weight', 'lang_encoder.layer.7.attention.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.1.visn_self_att.output.LayerNorm.weight', 'lang_encoder.layer.2.attention.self.query.bias', 'img_embeddings.pano_encoder.layers.1.self_attn.out_proj.bias', 'lang_encoder.layer.5.attention.self.query.bias', 'lang_encoder.layer.3.output.LayerNorm.weight', 'lang_encoder.layer.4.attention.self.key.bias', 'lang_encoder.layer.11.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.0.text_attention.att.value.weight', 'global_encoder.encoder.x_layers.3.visn_output.dense.weight', 'lang_encoder.layer.11.attention.output.dense.weight', 'lang_encoder.layer.1.attention.output.dense.bias', 'global_encoder.sprel_linear.bias', 'lang_encoder.layer.6.attention.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.3.lang_self_att.self.value.bias', 'img_embeddings.pano_encoder.layers.0.norm1.weight', 'lang_encoder.layer.8.attention.self.value.weight', 'global_encoder.encoder.x_layers.0.lang_self_att.self.query.weight', 'lang_encoder.layer.9.attention.self.query.weight', 'global_encoder.encoder.x_layers.1.lang_output.LayerNorm.weight', 'lang_encoder.layer.5.attention.output.dense.bias', 'lang_encoder.layer.4.attention.self.value.bias', 'lang_encoder.layer.9.output.LayerNorm.bias', 'global_encoder.gmap_pos_embeddings.1.weight', 'global_encoder.encoder.x_layers.2.visual_attention.att.query.bias', 'lang_encoder.layer.0.attention.output.LayerNorm.bias', 'lang_encoder.layer.8.attention.self.query.weight', 'img_embeddings.dep_linear.weight', 'img_embeddings.pano_encoder.layers.0.self_attn.in_proj_weight', 'global_encoder.encoder.x_layers.1.text_attention.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.3.visn_self_att.self.key.bias', 'global_encoder.encoder.x_layers.0.text_attention.att.query.weight', 'global_encoder.encoder.x_layers.1.lang_output.dense.bias', 'global_encoder.encoder.x_layers.1.visn_self_att.output.dense.bias', 'lang_encoder.layer.8.attention.self.key.weight', 'global_encoder.encoder.x_layers.0.text_attention.att.key.bias', 'global_encoder.encoder.x_layers.1.visn_inter.dense.bias', 'global_encoder.encoder.x_layers.2.lang_inter.dense.weight', 'img_embeddings.pano_encoder.layers.0.linear2.bias', 'global_encoder.encoder.x_layers.1.visual_attention.output.dense.bias', 'global_encoder.encoder.x_layers.0.text_attention.output.LayerNorm.bias', 'global_encoder.encoder.x_layers.0.visn_self_att.output.LayerNorm.weight', 'lang_encoder.layer.7.intermediate.dense.bias', 'global_encoder.encoder.x_layers.3.visn_self_att.self.value.bias', 'img_embeddings.pano_encoder.layers.1.self_attn.out_proj.weight', 'global_encoder.encoder.x_layers.3.visn_self_att.self.value.weight', 'lang_encoder.layer.10.attention.self.key.weight', 'global_encoder.gmap_pos_embeddings.1.bias', 'lang_encoder.layer.2.output.LayerNorm.bias', 'lang_encoder.layer.10.intermediate.dense.weight', 'global_encoder.encoder.x_layers.1.visual_attention.att.query.bias', 'lang_encoder.layer.9.attention.output.dense.weight', 'global_encoder.encoder.x_layers.2.visn_self_att.self.key.weight', 'global_encoder.encoder.x_layers.1.visual_attention.att.key.bias', 'lang_encoder.layer.1.attention.self.key.bias', 'global_encoder.encoder.x_layers.0.lang_self_att.output.dense.weight', 'global_encoder.encoder.x_layers.3.visn_self_att.self.query.bias', 'global_encoder.encoder.x_layers.3.visual_attention.output.LayerNorm.weight', 'graph_attentioned_txt_embeds_transform.fc2.bias', 'global_encoder.encoder.x_layers.0.visn_self_att.self.query.bias', 'global_encoder.encoder.x_layers.1.visn_self_att.output.dense.weight', 'global_encoder.encoder.x_layers.1.lang_self_att.self.value.weight', 'global_encoder.encoder.x_layers.2.text_attention.att.key.weight', 'img_embeddings.layer_norm.bias', 'lang_encoder.layer.7.intermediate.dense.weight', 'lang_encoder.layer.4.intermediate.dense.weight', 'global_encoder.encoder.x_layers.2.lang_inter.dense.bias', 'lang_encoder.layer.10.attention.self.value.bias', 'global_encoder.encoder.x_layers.1.visn_self_att.self.query.weight', 'global_encoder.encoder.x_layers.1.lang_self_att.self.query.weight', 'global_encoder.encoder.x_layers.2.text_attention.att.value.bias', 'global_encoder.gmap_step_embeddings.weight', 'global_encoder.encoder.x_layers.3.lang_self_att.output.dense.weight', 'global_encoder.encoder.x_layers.0.visual_attention.output.dense.bias', 'img_embeddings.pano_encoder.layers.1.norm1.weight', 'global_encoder.encoder.x_layers.0.visn_self_att.self.key.bias', 'lang_encoder.layer.7.attention.output.dense.bias', 'global_encoder.encoder.x_layers.2.lang_output.dense.weight', 'global_encoder.encoder.x_layers.0.lang_self_att.output.LayerNorm.bias', 'lang_encoder.layer.5.intermediate.dense.bias', 'img_embeddings.nav_type_embedding.weight', 'lang_encoder.layer.0.output.dense.bias', 'global_encoder.encoder.x_layers.0.visn_output.LayerNorm.weight', 'lang_encoder.layer.4.output.LayerNorm.weight', 'lang_encoder.layer.9.attention.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.0.lang_self_att.output.dense.bias', 'global_encoder.encoder.x_layers.0.lang_inter.dense.bias', 'global_encoder.encoder.x_layers.0.visual_attention.att.value.bias', 'global_encoder.encoder.x_layers.1.visual_attention.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.1.visn_output.LayerNorm.bias', 'global_encoder.encoder.x_layers.1.text_attention.att.key.weight', 'graph_query_text.query.bias', 'global_encoder.encoder.x_layers.3.visn_self_att.output.LayerNorm.weight', 'global_encoder.encoder.x_layers.1.text_attention.output.LayerNorm.bias', 'lang_encoder.layer.9.intermediate.dense.weight', 'global_encoder.encoder.x_layers.1.visual_attention.att.value.weight', 'global_encoder.encoder.x_layers.3.text_attention.att.query.bias', 'lang_encoder.layer.10.output.dense.bias', 'img_embeddings.pano_encoder.norm.weight', 'global_encoder.encoder.x_layers.0.lang_self_att.self.query.bias', 'graph_attentioned_txt_embeds_transform.fc1.weight', 'lang_encoder.layer.2.intermediate.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-05-12 18:57:48,961 -------------------Load pretrain weight: /data/kyungjun/VLN/ETP-R1/pretrained/r2r_rxr_ce/mlm.sap_habitat_depth/store2/model_step_367500.pt-------------------
+2026-05-12 18:57:50,443 Loaded weights from checkpoint: /data/kyungjun/VLN/ETP-R1/data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth, iteration: 0
+2026-05-12 18:57:50,448 Agent parameters: 531.51 MB. Trainable: 373.16 MB.
+2026-05-12 18:57:50,448 Finished setting up policy.
+I0512 19:00:31.177115 1084530 PhysicsManager.cpp:33] Deconstructing PhysicsManager
+I0512 19:00:31.177181 1084530 SemanticScene.h:41] Deconstructing SemanticScene
+I0512 19:00:31.179426 1084530 SceneManager.h:25] Deconstructing SceneManager
+I0512 19:00:31.179440 1084530 SceneGraph.h:26] Deconstructing SceneGraph
+I0512 19:00:31.180016 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.180420 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.180706 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.180997 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.181280 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.181561 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.181843 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.182122 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.182415 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.182696 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.182973 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.183252 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.183528 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.183873 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.184224 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.184564 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.184909 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.185247 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.185585 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.185925 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.186259 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.186620 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.186967 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.187150 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:00:31.190821 1084530 Renderer.cpp:34] Deconstructing Renderer
+I0512 19:00:31.190841 1084530 WindowlessContext.h:17] Deconstructing WindowlessContext
+I0512 19:00:31.197145 1084530 MetadataMediator.cpp:56] MetadataMediator::setActiveSceneDatasetName : Old active dataset default changed to default successfully.
+I0512 19:00:31.197350 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Physics Manager) : Proposing JSON name : ./data/default.physics_config.json from original name : ./data/default.physics_config.json | This file  does not exist.
+I0512 19:00:31.197395 1084530 PhysicsAttributesManager.cpp:27] File (./data/default.physics_config.json) not found, so new default physics manager attributes created and registered.
+I0512 19:00:31.197410 1084530 AbstractObjectAttributesManagerBase.h:175] AbstractObjectAttributesManager<T>::createObject  (Stage) : Making attributes with handle : data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb
+I0512 19:00:31.197420 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb changed to proposed JSON configuration filename : data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.stage_config.json
+I0512 19:00:31.197449 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Stage) : Proposing JSON name : data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.stage_config.json from original name : data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb | This file  does not exist.
+I0512 19:00:31.197507 1084530 AbstractObjectAttributesManagerBase.h:181] AbstractObjectAttributesManager<T>::createObject  (Stage) : Done making attributes with handle : data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb
+I0512 19:00:31.197516 1084530 AbstractObjectAttributesManagerBase.h:188] File (data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb) exists but is not a recognized config filename extension, so new default Stage attributes created and registered.
+I0512 19:00:31.197525 1084530 Simulator.cpp:156] Loading navmesh from data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.navmesh
+I0512 19:00:31.197695 1084530 Simulator.cpp:158] Loaded.
+I0512 19:00:31.197711 1084530 SceneGraph.h:93] Created DrawableGroup: 
+I0512 19:00:31.206867 1084530 ResourceManager.cpp:234] ResourceManager::loadStage : Not loading semantic mesh
+I0512 19:00:31.206883 1084530 ResourceManager.cpp:262] ResourceManager::loadStage : start load render asset data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb.
+I0512 19:00:31.206888 1084530 ResourceManager.cpp:569] ResourceManager::loadStageInternal : Attempting to load stage data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb 
+I0512 19:00:31.206903 1084530 ResourceManager.cpp:1119] Importing Basis files as BC7 for TbHJrupSAjP.glb
+W0512 19:00:33.443475 1084530 Simulator.cpp:248] :
+---
+ The active scene does not contain semantic annotations. 
+---
+I0512 19:00:33.493232 1084530 simulator.py:213] Loaded navmesh data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.navmesh
+I0512 19:03:07.910969 1084530 PhysicsManager.cpp:33] Deconstructing PhysicsManager
+I0512 19:03:07.911033 1084530 SemanticScene.h:41] Deconstructing SemanticScene
+I0512 19:03:07.915179 1084530 SceneManager.h:25] Deconstructing SceneManager
+I0512 19:03:07.915190 1084530 SceneGraph.h:26] Deconstructing SceneGraph
+I0512 19:03:07.915796 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.916218 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.916517 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.916810 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.917091 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.917371 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.917658 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.917944 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.918238 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.918524 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.918805 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.919088 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.919365 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.919714 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.920066 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.920403 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.920748 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.921088 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.921423 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.921787 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.922139 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.922492 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.922861 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.923064 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:03:07.931001 1084530 Renderer.cpp:34] Deconstructing Renderer
+I0512 19:03:07.931023 1084530 WindowlessContext.h:17] Deconstructing WindowlessContext
+I0512 19:03:07.942396 1084530 MetadataMediator.cpp:56] MetadataMediator::setActiveSceneDatasetName : Old active dataset default changed to default successfully.
+I0512 19:03:07.942606 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Physics Manager) : Proposing JSON name : ./data/default.physics_config.json from original name : ./data/default.physics_config.json | This file  does not exist.
+I0512 19:03:07.942659 1084530 PhysicsAttributesManager.cpp:27] File (./data/default.physics_config.json) not found, so new default physics manager attributes created and registered.
+I0512 19:03:07.942674 1084530 AbstractObjectAttributesManagerBase.h:175] AbstractObjectAttributesManager<T>::createObject  (Stage) : Making attributes with handle : data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb
+I0512 19:03:07.942682 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb changed to proposed JSON configuration filename : data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.stage_config.json
+I0512 19:03:07.942693 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Stage) : Proposing JSON name : data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.stage_config.json from original name : data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb | This file  does not exist.
+I0512 19:03:07.942752 1084530 AbstractObjectAttributesManagerBase.h:181] AbstractObjectAttributesManager<T>::createObject  (Stage) : Done making attributes with handle : data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb
+I0512 19:03:07.942760 1084530 AbstractObjectAttributesManagerBase.h:188] File (data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb) exists but is not a recognized config filename extension, so new default Stage attributes created and registered.
+I0512 19:03:07.942770 1084530 Simulator.cpp:156] Loading navmesh from data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.navmesh
+I0512 19:03:07.942914 1084530 Simulator.cpp:158] Loaded.
+I0512 19:03:07.942927 1084530 SceneGraph.h:93] Created DrawableGroup: 
+I0512 19:03:07.952062 1084530 ResourceManager.cpp:234] ResourceManager::loadStage : Not loading semantic mesh
+I0512 19:03:07.952078 1084530 ResourceManager.cpp:262] ResourceManager::loadStage : start load render asset data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb.
+I0512 19:03:07.952083 1084530 ResourceManager.cpp:569] ResourceManager::loadStageInternal : Attempting to load stage data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb 
+I0512 19:03:07.952100 1084530 ResourceManager.cpp:1119] Importing Basis files as BC7 for EU6Fwq7SyZv.glb
+W0512 19:03:10.625970 1084530 Simulator.cpp:248] :
+---
+ The active scene does not contain semantic annotations. 
+---
+I0512 19:03:10.655964 1084530 simulator.py:213] Loaded navmesh data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.navmesh
+I0512 19:04:43.527666 1084530 PhysicsManager.cpp:33] Deconstructing PhysicsManager
+I0512 19:04:43.527729 1084530 SemanticScene.h:41] Deconstructing SemanticScene
+I0512 19:04:43.530038 1084530 SceneManager.h:25] Deconstructing SceneManager
+I0512 19:04:43.530049 1084530 SceneGraph.h:26] Deconstructing SceneGraph
+I0512 19:04:43.530684 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.531136 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.531427 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.531721 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.532002 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.532286 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.532577 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.532871 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.533167 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.533468 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.533762 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.534054 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.534346 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.534706 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.535065 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.535419 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.535772 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.536152 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.536520 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.536888 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.537235 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.537573 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.537927 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.538111 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:04:43.545933 1084530 Renderer.cpp:34] Deconstructing Renderer
+I0512 19:04:43.545962 1084530 WindowlessContext.h:17] Deconstructing WindowlessContext
+I0512 19:04:43.555773 1084530 MetadataMediator.cpp:56] MetadataMediator::setActiveSceneDatasetName : Old active dataset default changed to default successfully.
+I0512 19:04:43.555979 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Physics Manager) : Proposing JSON name : ./data/default.physics_config.json from original name : ./data/default.physics_config.json | This file  does not exist.
+I0512 19:04:43.556022 1084530 PhysicsAttributesManager.cpp:27] File (./data/default.physics_config.json) not found, so new default physics manager attributes created and registered.
+I0512 19:04:43.556037 1084530 AbstractObjectAttributesManagerBase.h:175] AbstractObjectAttributesManager<T>::createObject  (Stage) : Making attributes with handle : data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb
+I0512 19:04:43.556046 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb changed to proposed JSON configuration filename : data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.stage_config.json
+I0512 19:04:43.556058 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Stage) : Proposing JSON name : data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.stage_config.json from original name : data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb | This file  does not exist.
+I0512 19:04:43.556115 1084530 AbstractObjectAttributesManagerBase.h:181] AbstractObjectAttributesManager<T>::createObject  (Stage) : Done making attributes with handle : data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb
+I0512 19:04:43.556123 1084530 AbstractObjectAttributesManagerBase.h:188] File (data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb) exists but is not a recognized config filename extension, so new default Stage attributes created and registered.
+I0512 19:04:43.556133 1084530 Simulator.cpp:156] Loading navmesh from data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.navmesh
+I0512 19:04:43.556409 1084530 Simulator.cpp:158] Loaded.
+I0512 19:04:43.556425 1084530 SceneGraph.h:93] Created DrawableGroup: 
+I0512 19:04:43.565546 1084530 ResourceManager.cpp:234] ResourceManager::loadStage : Not loading semantic mesh
+I0512 19:04:43.565562 1084530 ResourceManager.cpp:262] ResourceManager::loadStage : start load render asset data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb.
+I0512 19:04:43.565567 1084530 ResourceManager.cpp:569] ResourceManager::loadStageInternal : Attempting to load stage data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb 
+I0512 19:04:43.565583 1084530 ResourceManager.cpp:1119] Importing Basis files as BC7 for QUCTc6BB5sX.glb
+W0512 19:04:46.966833 1084530 Simulator.cpp:248] :
+---
+ The active scene does not contain semantic annotations. 
+---
+I0512 19:04:47.029936 1084530 simulator.py:213] Loaded navmesh data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.navmesh
+I0512 19:07:37.914922 1084530 PhysicsManager.cpp:33] Deconstructing PhysicsManager
+I0512 19:07:37.914983 1084530 SemanticScene.h:41] Deconstructing SemanticScene
+I0512 19:07:37.920994 1084530 SceneManager.h:25] Deconstructing SceneManager
+I0512 19:07:37.921007 1084530 SceneGraph.h:26] Deconstructing SceneGraph
+I0512 19:07:37.921645 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.922097 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.922394 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.922712 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.923017 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.923295 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.923578 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.923859 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.924145 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.924422 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.924696 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.924981 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.925259 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.925607 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.925953 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.926291 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.926645 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.926988 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.927331 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.927685 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.928022 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.928368 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.928716 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.929147 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:07:37.936357 1084530 Renderer.cpp:34] Deconstructing Renderer
+I0512 19:07:37.936378 1084530 WindowlessContext.h:17] Deconstructing WindowlessContext
+I0512 19:07:37.952136 1084530 MetadataMediator.cpp:56] MetadataMediator::setActiveSceneDatasetName : Old active dataset default changed to default successfully.
+I0512 19:07:37.952416 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Physics Manager) : Proposing JSON name : ./data/default.physics_config.json from original name : ./data/default.physics_config.json | This file  does not exist.
+I0512 19:07:37.952455 1084530 PhysicsAttributesManager.cpp:27] File (./data/default.physics_config.json) not found, so new default physics manager attributes created and registered.
+I0512 19:07:37.952469 1084530 AbstractObjectAttributesManagerBase.h:175] AbstractObjectAttributesManager<T>::createObject  (Stage) : Making attributes with handle : data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb
+I0512 19:07:37.952476 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb changed to proposed JSON configuration filename : data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.stage_config.json
+I0512 19:07:37.952487 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Stage) : Proposing JSON name : data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.stage_config.json from original name : data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb | This file  does not exist.
+I0512 19:07:37.952548 1084530 AbstractObjectAttributesManagerBase.h:181] AbstractObjectAttributesManager<T>::createObject  (Stage) : Done making attributes with handle : data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb
+I0512 19:07:37.952553 1084530 AbstractObjectAttributesManagerBase.h:188] File (data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb) exists but is not a recognized config filename extension, so new default Stage attributes created and registered.
+I0512 19:07:37.952562 1084530 Simulator.cpp:156] Loading navmesh from data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.navmesh
+I0512 19:07:37.952735 1084530 Simulator.cpp:158] Loaded.
+I0512 19:07:37.952752 1084530 SceneGraph.h:93] Created DrawableGroup: 
+I0512 19:07:37.962621 1084530 ResourceManager.cpp:234] ResourceManager::loadStage : Not loading semantic mesh
+I0512 19:07:37.962637 1084530 ResourceManager.cpp:262] ResourceManager::loadStage : start load render asset data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb.
+I0512 19:07:37.962643 1084530 ResourceManager.cpp:569] ResourceManager::loadStageInternal : Attempting to load stage data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb 
+I0512 19:07:37.962682 1084530 ResourceManager.cpp:1119] Importing Basis files as BC7 for oLBMNvg9in8.glb
+W0512 19:07:40.896384 1084530 Simulator.cpp:248] :
+---
+ The active scene does not contain semantic annotations. 
+---
+I0512 19:07:40.978935 1084530 simulator.py:213] Loaded navmesh data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.navmesh
+I0512 19:09:38.366958 1084530 PhysicsManager.cpp:33] Deconstructing PhysicsManager
+I0512 19:09:38.367013 1084530 SemanticScene.h:41] Deconstructing SemanticScene
+I0512 19:09:38.372342 1084530 SceneManager.h:25] Deconstructing SceneManager
+I0512 19:09:38.372357 1084530 SceneGraph.h:26] Deconstructing SceneGraph
+I0512 19:09:38.372987 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.373435 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.373726 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.374022 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.374329 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.374614 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.374904 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.375198 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.375481 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.375756 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.376035 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.376317 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.376597 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.376938 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.377287 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.377622 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.377977 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.378320 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.378659 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.379006 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.379348 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.379684 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.380031 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.380208 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:09:38.388144 1084530 Renderer.cpp:34] Deconstructing Renderer
+I0512 19:09:38.388164 1084530 WindowlessContext.h:17] Deconstructing WindowlessContext
+I0512 19:09:38.399328 1084530 MetadataMediator.cpp:56] MetadataMediator::setActiveSceneDatasetName : Old active dataset default changed to default successfully.
+I0512 19:09:38.399569 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Physics Manager) : Proposing JSON name : ./data/default.physics_config.json from original name : ./data/default.physics_config.json | This file  does not exist.
+I0512 19:09:38.399616 1084530 PhysicsAttributesManager.cpp:27] File (./data/default.physics_config.json) not found, so new default physics manager attributes created and registered.
+I0512 19:09:38.399633 1084530 AbstractObjectAttributesManagerBase.h:175] AbstractObjectAttributesManager<T>::createObject  (Stage) : Making attributes with handle : data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb
+I0512 19:09:38.399642 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb changed to proposed JSON configuration filename : data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.stage_config.json
+I0512 19:09:38.399654 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Stage) : Proposing JSON name : data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.stage_config.json from original name : data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb | This file  does not exist.
+I0512 19:09:38.399716 1084530 AbstractObjectAttributesManagerBase.h:181] AbstractObjectAttributesManager<T>::createObject  (Stage) : Done making attributes with handle : data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb
+I0512 19:09:38.399721 1084530 AbstractObjectAttributesManagerBase.h:188] File (data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb) exists but is not a recognized config filename extension, so new default Stage attributes created and registered.
+I0512 19:09:38.399745 1084530 Simulator.cpp:156] Loading navmesh from data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.navmesh
+I0512 19:09:38.399928 1084530 Simulator.cpp:158] Loaded.
+I0512 19:09:38.399940 1084530 SceneGraph.h:93] Created DrawableGroup: 
+I0512 19:09:38.409117 1084530 ResourceManager.cpp:234] ResourceManager::loadStage : Not loading semantic mesh
+I0512 19:09:38.409130 1084530 ResourceManager.cpp:262] ResourceManager::loadStage : start load render asset data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb.
+I0512 19:09:38.409135 1084530 ResourceManager.cpp:569] ResourceManager::loadStageInternal : Attempting to load stage data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb 
+I0512 19:09:38.409148 1084530 ResourceManager.cpp:1119] Importing Basis files as BC7 for X7HyMhZNoso.glb
+W0512 19:09:39.904412 1084530 Simulator.cpp:248] :
+---
+ The active scene does not contain semantic annotations. 
+---
+I0512 19:09:39.935912 1084530 simulator.py:213] Loaded navmesh data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.navmesh
+I0512 19:10:56.579798 1084530 PhysicsManager.cpp:33] Deconstructing PhysicsManager
+I0512 19:10:56.579854 1084530 SemanticScene.h:41] Deconstructing SemanticScene
+I0512 19:10:56.582345 1084530 SceneManager.h:25] Deconstructing SceneManager
+I0512 19:10:56.582355 1084530 SceneGraph.h:26] Deconstructing SceneGraph
+I0512 19:10:56.582957 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.583386 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.583668 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.583964 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.584241 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.584518 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.584801 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.585074 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.585361 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.585638 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.585912 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.586196 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.586476 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.586829 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.587181 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.587523 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.587882 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.588225 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.588562 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.588904 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.589241 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.589576 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.589922 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.590360 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:10:56.595641 1084530 Renderer.cpp:34] Deconstructing Renderer
+I0512 19:10:56.595659 1084530 WindowlessContext.h:17] Deconstructing WindowlessContext
+I0512 19:10:56.604316 1084530 MetadataMediator.cpp:56] MetadataMediator::setActiveSceneDatasetName : Old active dataset default changed to default successfully.
+I0512 19:10:56.604553 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Physics Manager) : Proposing JSON name : ./data/default.physics_config.json from original name : ./data/default.physics_config.json | This file  does not exist.
+I0512 19:10:56.604590 1084530 PhysicsAttributesManager.cpp:27] File (./data/default.physics_config.json) not found, so new default physics manager attributes created and registered.
+I0512 19:10:56.604605 1084530 AbstractObjectAttributesManagerBase.h:175] AbstractObjectAttributesManager<T>::createObject  (Stage) : Making attributes with handle : data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb
+I0512 19:10:56.604624 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb changed to proposed JSON configuration filename : data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.stage_config.json
+I0512 19:10:56.604636 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Stage) : Proposing JSON name : data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.stage_config.json from original name : data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb | This file  does not exist.
+I0512 19:10:56.604696 1084530 AbstractObjectAttributesManagerBase.h:181] AbstractObjectAttributesManager<T>::createObject  (Stage) : Done making attributes with handle : data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb
+I0512 19:10:56.604700 1084530 AbstractObjectAttributesManagerBase.h:188] File (data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb) exists but is not a recognized config filename extension, so new default Stage attributes created and registered.
+I0512 19:10:56.604709 1084530 Simulator.cpp:156] Loading navmesh from data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.navmesh
+I0512 19:10:56.604947 1084530 Simulator.cpp:158] Loaded.
+I0512 19:10:56.604959 1084530 SceneGraph.h:93] Created DrawableGroup: 
+I0512 19:10:56.614471 1084530 ResourceManager.cpp:234] ResourceManager::loadStage : Not loading semantic mesh
+I0512 19:10:56.614485 1084530 ResourceManager.cpp:262] ResourceManager::loadStage : start load render asset data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb.
+I0512 19:10:56.614490 1084530 ResourceManager.cpp:569] ResourceManager::loadStageInternal : Attempting to load stage data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb 
+I0512 19:10:56.614507 1084530 ResourceManager.cpp:1119] Importing Basis files as BC7 for Z6MFQCViBuw.glb
+W0512 19:11:00.983505 1084530 Simulator.cpp:248] :
+---
+ The active scene does not contain semantic annotations. 
+---
+I0512 19:11:01.016287 1084530 simulator.py:213] Loaded navmesh data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.navmesh
+I0512 19:12:29.483237 1084530 PhysicsManager.cpp:33] Deconstructing PhysicsManager
+I0512 19:12:29.483297 1084530 SemanticScene.h:41] Deconstructing SemanticScene
+I0512 19:12:29.486083 1084530 SceneManager.h:25] Deconstructing SceneManager
+I0512 19:12:29.486096 1084530 SceneGraph.h:26] Deconstructing SceneGraph
+I0512 19:12:29.486755 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.487186 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.487471 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.487764 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.488054 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.488332 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.488615 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.488893 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.489173 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.489449 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.489723 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.490007 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.490285 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.490635 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.490984 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.491323 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.491669 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.492004 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.492344 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.492704 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.493041 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.493373 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.493717 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.493906 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:12:29.508845 1084530 Renderer.cpp:34] Deconstructing Renderer
+I0512 19:12:29.508880 1084530 WindowlessContext.h:17] Deconstructing WindowlessContext
+I0512 19:12:29.527484 1084530 MetadataMediator.cpp:56] MetadataMediator::setActiveSceneDatasetName : Old active dataset default changed to default successfully.
+I0512 19:12:29.527748 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Physics Manager) : Proposing JSON name : ./data/default.physics_config.json from original name : ./data/default.physics_config.json | This file  does not exist.
+I0512 19:12:29.527786 1084530 PhysicsAttributesManager.cpp:27] File (./data/default.physics_config.json) not found, so new default physics manager attributes created and registered.
+I0512 19:12:29.527801 1084530 AbstractObjectAttributesManagerBase.h:175] AbstractObjectAttributesManager<T>::createObject  (Stage) : Making attributes with handle : data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb
+I0512 19:12:29.527807 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb changed to proposed JSON configuration filename : data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.stage_config.json
+I0512 19:12:29.527818 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Stage) : Proposing JSON name : data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.stage_config.json from original name : data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb | This file  does not exist.
+I0512 19:12:29.527875 1084530 AbstractObjectAttributesManagerBase.h:181] AbstractObjectAttributesManager<T>::createObject  (Stage) : Done making attributes with handle : data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb
+I0512 19:12:29.527880 1084530 AbstractObjectAttributesManagerBase.h:188] File (data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb) exists but is not a recognized config filename extension, so new default Stage attributes created and registered.
+I0512 19:12:29.527889 1084530 Simulator.cpp:156] Loading navmesh from data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.navmesh
+I0512 19:12:29.527972 1084530 Simulator.cpp:158] Loaded.
+I0512 19:12:29.527983 1084530 SceneGraph.h:93] Created DrawableGroup: 
+I0512 19:12:29.537277 1084530 ResourceManager.cpp:234] ResourceManager::loadStage : Not loading semantic mesh
+I0512 19:12:29.537290 1084530 ResourceManager.cpp:262] ResourceManager::loadStage : start load render asset data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb.
+I0512 19:12:29.537295 1084530 ResourceManager.cpp:569] ResourceManager::loadStageInternal : Attempting to load stage data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb 
+I0512 19:12:29.537313 1084530 ResourceManager.cpp:1119] Importing Basis files as BC7 for x8F5xyUWy9e.glb
+W0512 19:12:30.184803 1084530 Simulator.cpp:248] :
+---
+ The active scene does not contain semantic annotations. 
+---
+I0512 19:12:30.197962 1084530 simulator.py:213] Loaded navmesh data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.navmesh
+I0512 19:13:20.521759 1084530 PhysicsManager.cpp:33] Deconstructing PhysicsManager
+I0512 19:13:20.521817 1084530 SemanticScene.h:41] Deconstructing SemanticScene
+I0512 19:13:20.522769 1084530 SceneManager.h:25] Deconstructing SceneManager
+I0512 19:13:20.522778 1084530 SceneGraph.h:26] Deconstructing SceneGraph
+I0512 19:13:20.523367 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.523758 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.524044 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.524334 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.524611 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.524889 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.525169 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.525442 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.525723 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.525995 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.526268 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.526553 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.526854 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.527194 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.527539 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.527884 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.528224 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.528555 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.528890 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.529232 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.529565 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.529901 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.530246 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.530447 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:13:20.531358 1084530 Renderer.cpp:34] Deconstructing Renderer
+I0512 19:13:20.531369 1084530 WindowlessContext.h:17] Deconstructing WindowlessContext
+I0512 19:13:20.535589 1084530 MetadataMediator.cpp:56] MetadataMediator::setActiveSceneDatasetName : Old active dataset default changed to default successfully.
+I0512 19:13:20.535822 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Physics Manager) : Proposing JSON name : ./data/default.physics_config.json from original name : ./data/default.physics_config.json | This file  does not exist.
+I0512 19:13:20.535858 1084530 PhysicsAttributesManager.cpp:27] File (./data/default.physics_config.json) not found, so new default physics manager attributes created and registered.
+I0512 19:13:20.535872 1084530 AbstractObjectAttributesManagerBase.h:175] AbstractObjectAttributesManager<T>::createObject  (Stage) : Making attributes with handle : data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+I0512 19:13:20.535879 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb changed to proposed JSON configuration filename : data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.stage_config.json
+I0512 19:13:20.535889 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Stage) : Proposing JSON name : data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.stage_config.json from original name : data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb | This file  does not exist.
+I0512 19:13:20.535948 1084530 AbstractObjectAttributesManagerBase.h:181] AbstractObjectAttributesManager<T>::createObject  (Stage) : Done making attributes with handle : data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+I0512 19:13:20.535952 1084530 AbstractObjectAttributesManagerBase.h:188] File (data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb) exists but is not a recognized config filename extension, so new default Stage attributes created and registered.
+I0512 19:13:20.535961 1084530 Simulator.cpp:156] Loading navmesh from data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.navmesh
+I0512 19:13:20.536206 1084530 Simulator.cpp:158] Loaded.
+I0512 19:13:20.536218 1084530 SceneGraph.h:93] Created DrawableGroup: 
+I0512 19:13:20.545540 1084530 ResourceManager.cpp:234] ResourceManager::loadStage : Not loading semantic mesh
+I0512 19:13:20.545553 1084530 ResourceManager.cpp:262] ResourceManager::loadStage : start load render asset data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb.
+I0512 19:13:20.545558 1084530 ResourceManager.cpp:569] ResourceManager::loadStageInternal : Attempting to load stage data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb 
+I0512 19:13:20.545573 1084530 ResourceManager.cpp:1119] Importing Basis files as BC7 for 2azQ1b91cZZ.glb
+W0512 19:13:23.765206 1084530 Simulator.cpp:248] :
+---
+ The active scene does not contain semantic annotations. 
+---
+I0512 19:13:23.826604 1084530 simulator.py:213] Loaded navmesh data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.navmesh
+I0512 19:16:01.245362 1084530 PhysicsManager.cpp:33] Deconstructing PhysicsManager
+I0512 19:16:01.245424 1084530 SemanticScene.h:41] Deconstructing SemanticScene
+I0512 19:16:01.250706 1084530 SceneManager.h:25] Deconstructing SceneManager
+I0512 19:16:01.250756 1084530 SceneGraph.h:26] Deconstructing SceneGraph
+I0512 19:16:01.251827 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.252331 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.252628 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.252964 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.253291 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.253585 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.254321 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.254613 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.254911 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.255198 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.255487 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.255779 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.256063 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.256424 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.256788 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.257148 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.257506 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.257853 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.258205 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.258565 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.258914 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.259261 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.259620 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.259828 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:01.271332 1084530 Renderer.cpp:34] Deconstructing Renderer
+I0512 19:16:01.271353 1084530 WindowlessContext.h:17] Deconstructing WindowlessContext
+I0512 19:16:01.285739 1084530 MetadataMediator.cpp:56] MetadataMediator::setActiveSceneDatasetName : Old active dataset default changed to default successfully.
+I0512 19:16:01.286041 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Physics Manager) : Proposing JSON name : ./data/default.physics_config.json from original name : ./data/default.physics_config.json | This file  does not exist.
+I0512 19:16:01.286084 1084530 PhysicsAttributesManager.cpp:27] File (./data/default.physics_config.json) not found, so new default physics manager attributes created and registered.
+I0512 19:16:01.286099 1084530 AbstractObjectAttributesManagerBase.h:175] AbstractObjectAttributesManager<T>::createObject  (Stage) : Making attributes with handle : data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb
+I0512 19:16:01.286108 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb changed to proposed JSON configuration filename : data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.stage_config.json
+I0512 19:16:01.286120 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Stage) : Proposing JSON name : data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.stage_config.json from original name : data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb | This file  does not exist.
+I0512 19:16:01.286178 1084530 AbstractObjectAttributesManagerBase.h:181] AbstractObjectAttributesManager<T>::createObject  (Stage) : Done making attributes with handle : data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb
+I0512 19:16:01.286187 1084530 AbstractObjectAttributesManagerBase.h:188] File (data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb) exists but is not a recognized config filename extension, so new default Stage attributes created and registered.
+I0512 19:16:01.286195 1084530 Simulator.cpp:156] Loading navmesh from data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.navmesh
+I0512 19:16:01.286288 1084530 Simulator.cpp:158] Loaded.
+I0512 19:16:01.286302 1084530 SceneGraph.h:93] Created DrawableGroup: 
+I0512 19:16:01.295688 1084530 ResourceManager.cpp:234] ResourceManager::loadStage : Not loading semantic mesh
+I0512 19:16:01.295717 1084530 ResourceManager.cpp:262] ResourceManager::loadStage : start load render asset data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb.
+I0512 19:16:01.295722 1084530 ResourceManager.cpp:569] ResourceManager::loadStageInternal : Attempting to load stage data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb 
+I0512 19:16:01.295742 1084530 ResourceManager.cpp:1119] Importing Basis files as BC7 for 8194nk5LbLH.glb
+W0512 19:16:02.197718 1084530 Simulator.cpp:248] :
+---
+ The active scene does not contain semantic annotations. 
+---
+I0512 19:16:02.210492 1084530 simulator.py:213] Loaded navmesh data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.navmesh
+I0512 19:16:26.506631 1084530 PhysicsManager.cpp:33] Deconstructing PhysicsManager
+I0512 19:16:26.506692 1084530 SemanticScene.h:41] Deconstructing SemanticScene
+I0512 19:16:26.507736 1084530 SceneManager.h:25] Deconstructing SceneManager
+I0512 19:16:26.507747 1084530 SceneGraph.h:26] Deconstructing SceneGraph
+I0512 19:16:26.508303 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.508677 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.508958 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.509256 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.509536 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.509812 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.510097 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.510382 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.510668 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.510943 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.511220 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.511502 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.511781 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.512123 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.512485 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.512823 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.513172 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.513516 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.513859 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.514205 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.514555 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.514900 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.515251 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.515451 1084530 Sensor.h:87] Deconstructing Sensor
+I0512 19:16:26.519202 1084530 Renderer.cpp:34] Deconstructing Renderer
+I0512 19:16:26.519222 1084530 WindowlessContext.h:17] Deconstructing WindowlessContext
+I0512 19:16:26.535765 1084530 MetadataMediator.cpp:56] MetadataMediator::setActiveSceneDatasetName : Old active dataset default changed to default successfully.
+I0512 19:16:26.536027 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Physics Manager) : Proposing JSON name : ./data/default.physics_config.json from original name : ./data/default.physics_config.json | This file  does not exist.
+I0512 19:16:26.536065 1084530 PhysicsAttributesManager.cpp:27] File (./data/default.physics_config.json) not found, so new default physics manager attributes created and registered.
+I0512 19:16:26.536080 1084530 AbstractObjectAttributesManagerBase.h:175] AbstractObjectAttributesManager<T>::createObject  (Stage) : Making attributes with handle : data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb
+I0512 19:16:26.536088 1084530 ManagedContainerBase.cpp:19] ManagedContainerBase::convertFilenameToJSON : Filename : data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb changed to proposed JSON configuration filename : data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.stage_config.json
+I0512 19:16:26.536101 1084530 AttributesManagerBase.h:283] AttributesManager<T>::createFromJsonOrDefaultInternal  (Stage) : Proposing JSON name : data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.stage_config.json from original name : data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb | This file  does not exist.
+I0512 19:16:26.537403 1084530 AbstractObjectAttributesManagerBase.h:181] AbstractObjectAttributesManager<T>::createObject  (Stage) : Done making attributes with handle : data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb
+I0512 19:16:26.537413 1084530 AbstractObjectAttributesManagerBase.h:188] File (data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb) exists but is not a recognized config filename extension, so new default Stage attributes created and registered.
+I0512 19:16:26.537423 1084530 Simulator.cpp:156] Loading navmesh from data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.navmesh
+I0512 19:16:26.537480 1084530 Simulator.cpp:158] Loaded.
+I0512 19:16:26.537493 1084530 SceneGraph.h:93] Created DrawableGroup: 
+I0512 19:16:26.546684 1084530 ResourceManager.cpp:234] ResourceManager::loadStage : Not loading semantic mesh
+I0512 19:16:26.546698 1084530 ResourceManager.cpp:262] ResourceManager::loadStage : start load render asset data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb.
+I0512 19:16:26.546705 1084530 ResourceManager.cpp:569] ResourceManager::loadStageInternal : Attempting to load stage data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb 
+I0512 19:16:26.546720 1084530 ResourceManager.cpp:1119] Importing Basis files as BC7 for pLe4wQe7qrG.glb
+W0512 19:16:27.253898 1084530 Simulator.cpp:248] :
+---
+ The active scene does not contain semantic annotations. 
+---
+I0512 19:16:27.260884 1084530 simulator.py:213] Loaded navmesh data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.navmesh

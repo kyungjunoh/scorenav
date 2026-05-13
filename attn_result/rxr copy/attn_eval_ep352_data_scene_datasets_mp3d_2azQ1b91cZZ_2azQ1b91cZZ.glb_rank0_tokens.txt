@@ -1,0 +1,37 @@
+episode_id: 352
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 1183
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁begin ▁looking ▁at ▁some ▁she lv ing ▁unit s , ▁one ▁of ▁which ▁has ▁a ▁glob e ▁and ▁an ▁hour glass ▁on ▁it . ▁Turn ▁to ▁your ▁left ▁until ▁you ▁see ▁the ▁ar ched ▁wood en ▁entry way . ▁Go ▁ahead ▁out ▁of ▁that ▁into ▁a ▁circular ▁at rium ▁of ▁sort s ▁and ▁turn ▁to ▁the ▁left , ▁taking ▁the ▁hall way ▁immediately ▁to ▁the ▁left ▁of ▁the ▁one ▁that ▁you ' re ▁exit ing . ▁Down ▁that ▁hall ▁you ▁should ▁see ▁another , ▁smaller , ▁circular ▁at rium . ▁You ' re ▁going ▁to ▁cut ▁directly ▁across ▁it ▁to ▁the ▁door ▁just ▁be side ▁the ▁mirror , ▁and ▁once ▁you ▁are ▁through ▁there ▁you ▁are ▁going ▁to ▁continue ▁straight ▁through ▁the ▁bedroom ▁into ▁the ▁open ▁ar ch way ▁on ▁the ▁left . ▁That ▁is ▁a ▁door ▁actually , ▁it ▁was ▁just ▁hard ▁to ▁see ▁the ▁door ▁from ▁further ▁away . ▁You ▁should ▁step ▁into ▁a ▁close t , ▁a ▁walk - in ▁close t ▁with ▁a ▁window ▁on ▁the ▁other ▁end ▁of ▁it ▁to ▁the ▁one ▁you ' re ▁en tering , ▁just ▁step ▁up ▁to ▁that ▁window , ▁right ▁above ▁the ▁little ▁cabinet ▁draw ers ▁thing , ▁and ▁once ▁you ' re ▁standing ▁looking ▁out ▁of ▁that ▁window , ▁you ' re ▁done . </s>
+
+[detokenized]
+You begin looking at some shelving units, one of which has a globe and an hourglass on it. Turn to your left until you see the arched wooden entryway. Go ahead out of that into a circular atrium of sorts and turn to the left, taking the hallway immediately to the left of the one that you're exiting. Down that hall you should see another, smaller, circular atrium. You're going to cut directly across it to the door just beside the mirror, and once you are through there you are going to continue straight through the bedroom into the open archway on the left. That is a door actually, it was just hard to see the door from further away. You should step into a closet, a walk-in closet with a window on the other end of it to the one you're entering, just step up to that window, right above the little cabinet drawers thing, and once you're standing looking out of that window, you're done.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	left:0.155812 until:0.153632 your:0.130234 Turn:0.107461 to:0.071079 left,:0.058089 globe:0.038142 mirror,:0.016592 actually,:0.016312 units,:0.013803
+1	9	circular:0.080476 of:0.080419 sorts:0.070177 that:0.065443 a:0.060200 out:0.046229 left,:0.032105 into:0.028055 the:0.024566 entryway.:0.023270
+2	12	the:0.107090 and:0.103739 left:0.057237 into:0.052930 left,:0.045785 exiting.:0.042528 mirror,:0.033433 the:0.027552 to:0.019569 taking:0.019193
+3	15	left:0.142359 to:0.139674 hallway:0.088788 the:0.081340 immediately:0.080346 taking:0.058815 left,:0.030865 circular:0.027586 the:0.026770 you:0.022433
+4	20	Down:0.282858 see:0.143544 left,:0.060170 should:0.057300 archway:0.031028 entering,:0.015433 straight:0.015036 you:0.014235 to:0.012781 directly:0.010680
+5	21	directly:0.168558 across:0.111690 you:0.085531 left:0.080722 cut:0.043892 to:0.036564 archway:0.034977 through:0.032483 entering,:0.016083 Down:0.016010
+6	24	directly:0.239817 left:0.081285 across:0.069389 once:0.053254 archway:0.046001 continue:0.028768 going:0.024656 drawers:0.024234 on:0.022971 the:0.021854
+7	25	directly:0.169059 to:0.091023 left:0.081069 once:0.061506 on:0.034091 drawers:0.032997 continue:0.032478 archway:0.029680 there:0.027402 left.:0.026508
+8	27	straight:0.339568 continue:0.076729 left:0.073566 archway:0.056701 left.:0.045979 on:0.039037 the:0.032608 the:0.025317 bedroom:0.021729 atrium:0.020478
+9	28	straight:0.287245 through:0.172218 left:0.071685 archway:0.047213 the:0.040125 on:0.039855 left.:0.032578 further:0.023347 drawers:0.018701 open:0.016159
+10	30	away.:0.085444 left:0.084301 to:0.079055 closet,:0.048426 little:0.041762 That:0.041387 the:0.038492 a:0.030260 closet:0.026583 door:0.024321
+11	33	should:0.108752 end:0.080812 left:0.069832 little:0.048580 other:0.035142 a:0.033477 to:0.032224 left,:0.031805 of:0.030802 that:0.029636
+12	34	end:0.175101 to:0.107886 other:0.048328 window,:0.041160 should:0.038025 window,:0.036748 a:0.035283 walk-in:0.035173 above:0.033436 left.:0.033280
+13	35	end:0.184448 to:0.091473 should:0.086680 walk-in:0.039922 closet,:0.036375 that:0.036345 of:0.034345 standing:0.031746 left:0.029161 closet:0.029045
+14	36	end:0.120686 to:0.104744 should:0.093075 it:0.037626 walk-in:0.037508 the:0.034110 that:0.033410 that:0.030906 closet,:0.030770 window,:0.026820
+15	37	to:0.105423 should:0.101042 end:0.089368 above:0.040741 walk-in:0.035963 that:0.030292 the:0.029816 to:0.027160 from:0.026127 window,:0.024202
+16	38	to:0.106212 should:0.089131 end:0.077612 above:0.042658 walk-in:0.032491 from:0.029484 to:0.028727 that:0.028627 hard:0.028051 you're:0.027321
+17	39	to:0.106831 end:0.076843 should:0.075832 above:0.042066 you're:0.038346 from:0.031506 walk-in:0.029802 to:0.029019 hard:0.028020 that:0.027882
+18	40	to:0.108098 end:0.072714 should:0.064353 you're:0.044452 above:0.041263 door:0.032594 to:0.030340 from:0.030257 that:0.028191 away.:0.027356
+19	41	to:0.108602 end:0.072368 should:0.054232 you're:0.048566 above:0.039467 door:0.034611 to:0.030419 from:0.028936 that:0.028089 away.:0.026841
+20	42	to:0.106883 end:0.069860 you're:0.050725 should:0.043838 above:0.038757 door:0.037888 to:0.030782 that:0.028472 hard:0.025782 from:0.025528
+21	43	end:0.121742 other:0.054080 above:0.047386 window,:0.046597 to:0.046008 to:0.045121 up:0.043383 step:0.039548 that:0.036714 window,:0.034418
+22	44	to:0.124550 step:0.083458 to:0.058205 you're:0.047455 that:0.039884 you:0.038665 of:0.031919 you're:0.031773 up:0.030481 end:0.027840
+23	0	that:0.141609 step:0.109093 to:0.108797 above:0.093606 window,:0.068530 window,:0.060842 out:0.060376 up:0.054558 of:0.051391 that:0.047454

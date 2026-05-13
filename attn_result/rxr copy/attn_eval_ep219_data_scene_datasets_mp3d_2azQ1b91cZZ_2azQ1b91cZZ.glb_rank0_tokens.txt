@@ -1,0 +1,38 @@
+episode_id: 219
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 5693
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ' re ▁standing ▁in ▁the ▁kitchen ▁of ▁a ▁house ▁fac ing ▁a ▁fire place , ▁you ' ll ▁have ▁to ▁walk ▁towards ▁the ▁fire place ▁that ' s ▁in ▁the ▁living ▁room ▁and ▁stand ▁right ▁before ▁a ▁bei ge ▁cou ch ▁and ▁you ' re ▁going ▁to ▁have ▁the ▁sto ol s ▁to ▁your ▁left , ▁three ▁of ▁them . ▁You ' re ▁going ▁to ▁walk ▁to ▁the ▁right ▁side ▁of ▁the , ▁between ▁the ▁sto ol s ▁and ▁the ▁sofa ▁cou ch ▁towards ▁an ▁ar ch ▁that ▁lead s ▁to ▁another ▁room , ▁and ▁you ' ll ▁go ▁an ▁enter ▁that ▁other ▁room . ▁In ▁this ▁other ▁room ▁there ' s ▁a ▁table ▁on ▁the ▁right ▁side , ▁and ▁a ▁painting ▁on ▁the ▁right ▁wall , ▁there ▁are ▁windows ▁right ▁in ▁front ▁of ▁you ▁and ▁a ▁table ▁with ▁four ▁chair s , ▁and ▁on ▁the ▁left ▁side ▁there ▁is ▁an ▁open ▁door ▁that ▁lead s ▁to ▁the ▁patio ▁of ▁the ▁house , ▁and ▁on ▁the ▁left ▁you ' re ▁going ▁to ▁have ▁a ▁window , ▁to ▁the ▁right ▁side ▁the ▁open ▁door ▁that ▁lead s ▁to ▁the ▁patio ▁and ▁in ▁front ▁of ▁you ▁there ' s ▁going ▁to ▁be ▁another ▁door ▁that ▁lead s ▁to ▁a ▁room ▁with ▁chair s ▁and ▁a ▁carpet ▁or ▁a ▁rug ▁on ▁the ▁floor ▁and ▁seems ▁to ▁lead ▁all ▁the ▁way ▁back ▁to ▁the ▁fire place . ▁So , ▁your ' re ▁going ▁to ▁enter ▁the ▁house ▁again ▁and ▁cross ▁that ▁di
+
+[detokenized]
+You're standing in the kitchen of a house facing a fireplace, you'll have to walk towards the fireplace that's in the living room and stand right before a beige couch and you're going to have the stools to your left, three of them. You're going to walk to the right side of the, between the stools and the sofa couch towards an arch that leads to another room, and you'll go an enter that other room. In this other room there's a table on the right side, and a painting on the right wall, there are windows right in front of you and a table with four chairs, and on the left side there is an open door that leads to the patio of the house, and on the left you're going to have a window, to the right side the open door that leads to the patio and in front of you there's going to be another door that leads to a room with chairs and a carpet or a rug on the floor and seems to lead all the way back to the fireplace. So, your're going to enter the house again and cross that di
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	5	walk:0.211989 stools:0.120192 towards:0.095807 to:0.058748 or:0.032823 before:0.030731 have:0.025946 left,:0.025224 fireplace,:0.024195 to:0.021463
+1	9	left,:0.101108 stand:0.096968 living:0.074857 in:0.064151 before:0.048154 the:0.046554 the,:0.046235 to:0.036728 fireplace:0.036087 stools:0.031231
+2	10	that's:0.127149 right:0.106042 di:0.099779 left,:0.067828 going:0.064172 couch:0.063191 of:0.051528 chairs,:0.048924 painting:0.043691 sofa:0.030182
+3	14	di:0.099470 couch:0.084597 going:0.071995 left,:0.070741 room,:0.058643 sofa:0.048310 arch:0.044594 chairs,:0.029981 another:0.028679 four:0.027515
+4	17	di:0.155004 that:0.059570 room,:0.055082 go:0.051551 other:0.051084 that:0.039733 you'll:0.035454 another:0.032496 cross:0.029338 an:0.026351
+5	21	left,:0.218688 di:0.077411 back:0.069648 that:0.047723 to:0.047016 enter:0.029536 stools:0.026203 your're:0.024681 house:0.020253 a:0.019712
+6	23	di:0.167644 to:0.096705 your're:0.074808 rug:0.066875 that:0.065382 left,:0.059684 on:0.045829 the:0.036955 way:0.035785 So,:0.021861
+7	20	the:0.166340 standing:0.088231 right:0.067966 your're:0.048969 again:0.046456 So,:0.037859 to:0.034247 with:0.028645 to:0.025422 and:0.022413
+8	22	di:0.078879 that:0.078055 your're:0.056081 all:0.045105 cross:0.041252 another:0.037117 You're:0.034829 way:0.028179 and:0.020827 So,:0.019607
+9	29	the:0.070932 a:0.056916 that:0.053037 standing:0.042686 four:0.038501 another:0.036862 all:0.036042 cross:0.034642 You're:0.027102 door:0.024692
+10	31	back:0.092307 way:0.056428 door:0.050628 chairs,:0.049805 that:0.043716 you'll:0.040650 to:0.039597 door:0.034683 that:0.031139 there's:0.029231
+11	33	back:0.077919 that:0.069550 chairs,:0.043762 a:0.030241 right:0.028102 four:0.027295 to:0.024853 door:0.022213 another:0.021989 painting:0.021819
+12	34	your're:0.117539 cross:0.063290 fireplace.:0.056131 that:0.050950 of:0.041458 So,:0.036486 and:0.035660 to:0.035097 You're:0.032026 standing:0.031727
+13	30	your're:0.088869 So,:0.074556 right:0.066544 right:0.046755 You're:0.043985 standing:0.039179 fireplace.:0.038654 to:0.037654 side:0.030664 the:0.028651
+14	32	right:0.089705 back:0.080628 that:0.060787 standing:0.046553 side:0.043403 to:0.042159 the:0.035218 to:0.031487 walk:0.029416 of:0.020783
+15	36	You're:0.071967 that:0.064933 fireplace.:0.053877 side:0.053870 right:0.050039 to:0.037467 the:0.034597 standing:0.033664 right:0.031942 to:0.028065
+16	30	fireplace.:0.092283 standing:0.087447 of:0.071070 that:0.065663 right:0.052443 towards:0.049457 side:0.041238 You're:0.040338 to:0.039731 couch:0.033244
+17	38	fireplace.:0.092248 your're:0.078027 that:0.055721 to:0.048368 right:0.048339 You're:0.040572 standing:0.036769 walk:0.031945 So,:0.031119 and:0.029416
+18	33	your're:0.135299 di:0.062321 right:0.043564 of:0.041119 So,:0.033246 between:0.032278 stools:0.032259 walk:0.028549 to:0.027110 the,:0.024802
+19	33	your're:0.116116 going:0.060065 between:0.055008 rug:0.039648 couch:0.034011 stools:0.030827 walk:0.029295 right:0.027379 of:0.026546 to:0.026329
+20	39	your're:0.126687 So,:0.112179 di:0.073563 between:0.047409 lead:0.032061 the,:0.032047 walk:0.030451 fireplace.:0.027012 windows:0.026021 arch:0.024601
+21	39	So,:0.117626 right:0.071810 fireplace,:0.065656 standing:0.049249 going:0.035756 the:0.035394 fireplace:0.033084 to:0.032009 sofa:0.030499 the:0.026749
+22	39	towards:0.059635 side:0.057308 to:0.056519 cross:0.056428 standing:0.049623 walk:0.046498 of:0.044583 right:0.041161 You're:0.032400 to:0.026511
+23	40	your're:0.097668 So,:0.064616 couch:0.062177 the,:0.057978 of:0.053174 walk:0.042515 windows:0.041522 between:0.035336 and:0.030835 right:0.023449
+24	40	fireplace,:0.104067 So,:0.067290 standing:0.066460 right:0.059144 fireplace:0.048686 to:0.041878 your're:0.039242 the:0.033733 to:0.030672 side:0.027328

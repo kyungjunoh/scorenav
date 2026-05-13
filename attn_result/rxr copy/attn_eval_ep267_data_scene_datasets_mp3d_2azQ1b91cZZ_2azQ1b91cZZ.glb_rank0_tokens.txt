@@ -1,0 +1,38 @@
+episode_id: 267
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 19738
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁This ▁is ▁a ▁study ▁room . ▁Let ' s ▁get ▁out ▁of ▁here ▁through ▁the ▁open ▁door . ▁After ▁we ▁exit ▁the ▁study ▁room , ▁we ▁are ▁at ▁an ▁at rium . ▁On ▁the ▁right ▁there ▁is ▁a ▁che st ▁that ▁has ▁some ▁arts ▁on ▁it . ▁Let ' s ▁keep ▁going ▁straight . ▁When ▁we ▁could ▁see ▁some ▁flowers ▁and ▁a ▁painting ▁next ▁to ▁entra nce ▁to ▁the ▁big ▁di ning ▁room , ▁make ▁a ▁s light ▁turn ▁and ▁get ▁on to ▁another ▁hall way . ▁Keep ▁going ▁straight ▁into ▁a ▁kitchen . ▁There ▁is ▁a ▁big ▁ square ▁pre pping ▁table ▁kitchen . ▁Let ' s ▁move ▁to ▁the ▁front ▁of ▁the ▁pre pping ▁table ▁and ▁then ▁turn ▁left ▁and ▁go ▁straight ▁to ▁the ▁kitchen ▁sin k . ▁There ▁is ▁some ▁paper ▁to wel ▁and ▁spi ces ▁by ▁the ▁kitchen ▁sin k ▁and ▁then ▁we ▁turn ▁right ▁to ▁another ▁kitchen ▁sin k . ▁There ' s ▁some ▁tur quo ise ▁tea pot s ▁by ▁this ▁kitchen ▁sin k , ▁and ▁then ▁we ▁turn ▁left ▁and ▁go ▁straight ▁to ▁the ▁small ▁di ning ▁table . ▁Get ▁on ▁this ▁outside ▁hall way ▁and ▁go ▁straight ▁we ▁enter ▁the ▁big ▁di ning ▁room ▁where ▁we ▁can ▁take ▁the ▁left ▁path ▁of ▁the ▁big ▁di ning ▁room , ▁until ▁are ▁close ▁to ▁an ▁open ▁door ▁no ▁a ▁door way ▁behind ▁which ▁there ▁is ▁a ▁c handel ier ▁on ▁the ▁ce iling ▁and ▁we ▁can ▁just ▁stop ▁here . </s>
+
+[detokenized]
+This is a study room. Let's get out of here through the open door. After we exit the study room, we are at an atrium. On the right there is a chest that has some arts on it. Let's keep going straight. When we could see some flowers and a painting next to entrance to the big dining room, make a slight turn and get onto another hallway. Keep going straight into a kitchen. There is a big square prepping table kitchen. Let's move to the front of the prepping table and then turn left and go straight to the kitchen sink. There is some paper towel and spices by the kitchen sink and then we turn right to another kitchen sink. There's some turquoise teapots by this kitchen sink, and then we turn left and go straight to the small dining table. Get on this outside hallway and go straight we enter the big dining room where we can take the left path of the big dining room, until are close to an open door no a doorway behind which there is a chandelier on the ceiling and we can just stop here.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	Let's:0.144587 get:0.111299 On:0.060124 is:0.059699 the:0.050295 door.:0.028840 right:0.025356 the:0.024423 open:0.016503 of:0.015813
+1	4	After:0.192764 study:0.046179 get:0.045220 here:0.043105 is:0.042484 through:0.033192 we:0.028226 dining:0.022090 keep:0.021533 of:0.021118
+2	6	keep:0.209778 Let's:0.125642 we:0.057221 going:0.041608 an:0.033552 After:0.029221 When:0.028433 dining:0.022639 dining:0.020183 a:0.018306
+3	11	keep:0.282159 straight.:0.097042 right:0.092808 an:0.041564 going:0.028424 room,:0.028202 dining:0.026467 a:0.026333 dining:0.025697 make:0.022809
+4	14	keep:0.161691 are:0.091935 straight.:0.068545 get:0.061639 slight:0.057010 room,:0.034637 onto:0.028113 an:0.027357 dining:0.021524 dining:0.019380
+5	15	straight.:0.148399 keep:0.085618 slight:0.079339 get:0.066392 sink.:0.046406 onto:0.027635 Keep:0.027357 sink.:0.025750 hallway.:0.024769 room,:0.020530
+6	17	slight:0.203586 right:0.081819 sink.:0.063070 could:0.059440 When:0.032688 On:0.032167 kitchen:0.026398 study:0.026389 we:0.025193 Let's:0.022256
+7	21	Keep:0.184117 going:0.119712 sink.:0.048037 slight:0.037973 straight:0.037661 hallway.:0.034945 sink,:0.025953 sink.:0.023192 Let's:0.019478 room,:0.018133
+8	23	straight:0.211886 going:0.149544 Keep:0.103484 left:0.049413 turn:0.040186 sink.:0.035782 Let's:0.035607 then:0.033817 and:0.030572 sink,:0.021400
+9	27	straight:0.352867 left:0.087376 turn:0.066898 into:0.057451 then:0.044209 and:0.039842 sink.:0.032270 Keep:0.029527 going:0.029142 sink,:0.022352
+10	31	Let's:0.214451 to:0.176102 make:0.054750 go:0.052058 move:0.039621 left:0.035762 dining:0.029056 turn:0.026419 dining:0.023456 room,:0.023141
+11	33	left:0.209485 turn:0.183927 and:0.140282 then:0.135467 go:0.062865 make:0.015862 dining:0.013274 turn:0.011669 to:0.009802 atrium.:0.009087
+12	36	another:0.435289 left:0.028272 dining:0.025098 dining:0.024422 to:0.022722 and:0.022482 by:0.019143 the:0.019079 turn:0.015015 big:0.011289
+13	38	by:0.282637 the:0.102670 another:0.099065 and:0.057812 dining:0.032972 dining:0.032682 left:0.031000 turn:0.017224 big:0.016775 room,:0.012746
+14	41	turn:0.185315 right:0.167500 we:0.088356 left:0.080722 to:0.045413 some:0.034670 small:0.032735 atrium.:0.024388 then:0.021486 some:0.020607
+15	45	to:0.127842 go:0.104439 left:0.074512 then:0.049202 the:0.046441 then:0.044726 straight:0.040894 turn:0.039125 doorway:0.037393 straight:0.034362
+16	46	to:0.154243 hallway:0.109275 on:0.086326 doorway:0.062324 the:0.061400 door:0.048767 this:0.046052 chandelier:0.037115 left:0.035752 open:0.033409
+17	49	left:0.400433 on:0.160818 turn:0.146807 outside:0.050534 right:0.039295 of:0.036562 we:0.031837 hallway:0.020428 this:0.015505 Get:0.012044
+18	50	path:0.137875 hallway:0.129764 on:0.120668 go:0.092142 left:0.070123 straight:0.050111 outside:0.040734 open:0.040054 door:0.029514 to:0.029435
+19	51	go:0.218713 straight:0.191502 of:0.093427 the:0.090541 dining:0.043424 dining:0.034189 room,:0.033056 doorway:0.024415 outside:0.024167 path:0.018753
+20	55	straight:0.224759 go:0.142432 dining:0.100171 dining:0.068716 the:0.066301 of:0.059044 room,:0.055072 room:0.017766 big:0.011647 enter:0.009965
+21	58	we:0.262507 straight:0.169419 left:0.085888 a:0.058180 take:0.036021 left:0.035793 path:0.034447 turn:0.030190 the:0.026441 until:0.025209
+22	61	we:0.288898 straight:0.107992 left:0.106925 take:0.090099 until:0.042022 a:0.032492 left:0.032120 path:0.030009 turn:0.029086 the:0.023462
+23	63	path:0.222506 take:0.122662 left:0.111738 can:0.069077 the:0.059193 are:0.051653 until:0.044844 where:0.044134 to:0.024439 a:0.021772
+24	0	door:0.189449 an:0.164575 to:0.123109 the:0.097382 until:0.093104 open:0.086788 close:0.065904 dining:0.052585 room,:0.030773 of:0.030084

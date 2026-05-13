@@ -1,6 +1,8 @@
 export GLOG_minloglevel=2
 export MAGNUM_LOG=quiet
 
+eval_ckpt=${3:-/data/kyungjun/VLN/ETP-R1/data/logs/checkpoints/release_r2r_grpo/move/ckpt.iter270.pth}
+
 # 代码运行架构：
 # 节点：指的是一台独立的物理计算机或服务器，内部可能包含多个gpu。若节点为1则是单机多卡训练，若为1以上，则是多机多卡训练
 # 进程(即nproc_per_node的值)：一个“进程”是一个正在运行的程序实例。在 PyTorch 分布式训练（尤其是使用 DistributedDataParallel）中，通常每个 GPU 会由一个独立的 Python 进程来控制和运行训练代码。
@@ -22,20 +24,26 @@ flag1="--exp_name release_r2r_dagger
       TORCH_GPU_IDS [0,1,2,3]
       GPU_NUMBERS 4
       NUM_ENVIRONMENTS 8
-      IL.iters 30000
+      IL.iters 10000
       IL.lr 1e-5
-      IL.log_every 200
+      IL.log_every 10
       IL.ml_weight 1.0
-      IL.sample_ratio 0.75
+      IL.sample_ratio 0.1
       IL.decay_interval 2000
-      IL.warmup_iters 500
-      IL.min_lr_ratio 1.0
-      IL.load_from_ckpt False
+      IL.warmup_iters 100
+      IL.min_lr_ratio 0.1
+      IL.load_from_ckpt True
+      IL.ckpt_to_load /data/kyungjun/VLN/ETP-R1/data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth
       IL.is_requeue False
       IL.waypoint_aug  True
       TASK_CONFIG.SIMULATOR.HABITAT_SIM_V0.ALLOW_SLIDING True
-      TASK_CONFIG.DATASET.SUFFIX _90
       MODEL.pretrained_path pretrained/r2r_rxr_ce/mlm.sap_habitat_depth/store2/model_step_367500.pt
+      MODEL.WM.ENABLE True
+      MODEL.WM.TRAIN_SCORE_HEAD True
+      MODEL.WM.SCORE_MODE sh_score
+      MODEL.WM.SH_NDTW_W 1.0
+      MODEL.WM.SH_RANK_W 1.0
+      MODEL.WM.SH_UPDATE_STEPS 2
       "
 
 flag2="--exp_name release_r2r_grpo
@@ -44,7 +52,7 @@ flag2="--exp_name release_r2r_grpo
       SIMULATOR_GPU_IDS [0,1,2,3]
       TORCH_GPU_IDS [0,1,2,3]
       GPU_NUMBERS 4
-      NUM_ENVIRONMENTS 8
+      NUM_ENVIRONMENTS 4
       ONLY_LAST_SAVEALL True
       TRAINER_NAME GRPO-R1
       GRPO.iters 500
@@ -53,7 +61,7 @@ flag2="--exp_name release_r2r_grpo
       GRPO.min_lr_ratio 0.25
       GRPO.log_every 10
       GRPO.load_from_ckpt True
-      GRPO.ckpt_to_load data/logs/checkpoints/release_r2r_dagger/store/ckpt.iter25000.pth
+      GRPO.ckpt_to_load /data/kyungjun/VLN/ETP-R1/data/logs/checkpoints/release_r2r_dagger/ckpt.iter2200.pth
       GRPO.is_requeue False
       GRPO.waypoint_aug  True
       GRPO.sample_num 8
@@ -66,11 +74,32 @@ flag2="--exp_name release_r2r_grpo
       GRPO.dropout_rate 0.10
       GRPO.max_grad_norm 2.0
       TASK_CONFIG.SIMULATOR.HABITAT_SIM_V0.ALLOW_SLIDING True
-      TASK_CONFIG.DATASET.SUFFIX _10
       MODEL.pretrained_path pretrained/r2r_rxr_ce/mlm.sap_habitat_depth/store2/model_step_367500.pt
       "
 
-flag3=" --exp_name release_r2r_grpo
+flag3=" --exp_name eval
+      --run-type eval
+      --exp-config run_r2r/iter_train.yaml
+      SIMULATOR_GPU_IDS [0]
+      TORCH_GPU_IDS [0]
+      GPU_NUMBERS 1
+      NUM_ENVIRONMENTS 1
+      TASK_CONFIG.SIMULATOR.HABITAT_SIM_V0.ALLOW_SLIDING True
+      EVAL.CKPT_PATH_DIR data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth
+      IL.back_algo control
+      MODEL.WM.ENABLE False
+      MODEL.WM.EVAL_ENABLE_RERANK False
+      MODEL.WM.LAMBDA_FUSION 0.0
+      MODEL.WM.SCORE_MODE none
+      MODEL.WM.TRAIN_SCORE_HEAD False
+      MODEL.pretrained_path pretrained/r2r_rxr_ce/mlm.sap_habitat_depth/store2/model_step_367500.pt
+      "
+
+# Oracle upper-bound: rerank top-4 ghosts by actual step1 delta_nDTW
+# No learned model needed — uses gt_path to compute oracle bonus per candidate.
+# Expected: SR improves, SPL degrades (longer paths from prevented premature stops)
+# Run: bash run_r2r/main_server.bash oracle_ndtw <port>
+flag_oracle_ndtw=" --exp_name oracle_ndtw
       --run-type eval
       --exp-config run_r2r/iter_train.yaml
       SIMULATOR_GPU_IDS [0,1,2,3]
@@ -80,21 +109,100 @@ flag3=" --exp_name release_r2r_grpo
       TASK_CONFIG.SIMULATOR.HABITAT_SIM_V0.ALLOW_SLIDING True
       EVAL.CKPT_PATH_DIR data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth
       IL.back_algo control
+      MODEL.WM.ENABLE True
+      MODEL.WM.EVAL_ENABLE_RERANK True
+      MODEL.WM.SCORE_MODE oracle_ndtw
+      MODEL.WM.RERANK_TOPK 4
+      MODEL.WM.HORIZON 2
+      MODEL.WM.LAMBDA_FUSION 1.0
+      MODEL.WM.TRAIN_SCORE_HEAD False
       MODEL.pretrained_path pretrained/r2r_rxr_ce/mlm.sap_habitat_depth/store2/model_step_367500.pt
       "
+sample_flag=" --exp_name empty
+            --run-type eval
+            --exp-config run_r2r/iter_train.yaml
+            SIMULATOR_GPU_IDS [0]
+            TORCH_GPU_IDS [0]
+            GPU_NUMBERS 1
+            NUM_ENVIRONMENTS 1
+            TASK_CONFIG.SIMULATOR.HABITAT_SIM_V0.ALLOW_SLIDING True
+            EVAL.CKPT_PATH_DIR data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth
+            IL.back_algo control
+            MODEL.pretrained_path pretrained/r2r_rxr_ce/mlm.sap_habitat_depth/store2/model_step_367500.pt
+              TASK_CONFIG.TASK.NDTW.GT_PATH /data/kyungjun/VLN/ETP-R1/samples/val_unseen_gt_1.json.gz
+              TASK_CONFIG.TASK.SDTW.GT_PATH /data/kyungjun/VLN/ETP-R1/samples/val_unseen_gt_1.json.gz
+              TASK_CONFIG.DATASET.DATA_PATH /data/kyungjun/VLN/ETP-R1/samples/val_unseen_m_1.json.gz
+              VIDEO_OPTION ['disk']
+            "
+
+samples_flag=" --exp_name release_r2r_grpo
+              --run-type eval
+              --exp-config run_r2r/iter_train.yaml
+              SIMULATOR_GPU_IDS [0]
+              TORCH_GPU_IDS [0]
+              GPU_NUMBERS 1
+              NUM_ENVIRONMENTS 1
+              TASK_CONFIG.SIMULATOR.HABITAT_SIM_V0.ALLOW_SLIDING True
+              EVAL.CKPT_PATH_DIR data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth
+              IL.back_algo control
+              MODEL.pretrained_path pretrained/r2r_rxr_ce/mlm.sap_habitat_depth/store2/model_step_367500.pt
+              EVAL.EPISODE_COUNT -1
+              TASK_CONFIG.TASK.NDTW.GT_PATH /data/kyungjun/VLN/ETP-R1/samples/zsNo4HB9uLZ/val_unseen_gt_samples.json.gz
+              TASK_CONFIG.TASK.SDTW.GT_PATH /data/kyungjun/VLN/ETP-R1/samples/zsNo4HB9uLZ/val_unseen_gt_samples.json.gz
+              TASK_CONFIG.DATASET.DATA_PATH /data/kyungjun/VLN/ETP-R1/samples/zsNo4HB9uLZ/val_unseen_samples.json.gz
+              VIDEO_OPTION ['manual']
+              "
+
+scene_flag=" --exp_name release_r2r_grpo
+              --run-type eval
+              --exp-config run_r2r/iter_train.yaml
+              SIMULATOR_GPU_IDS [0]
+              TORCH_GPU_IDS [0]
+              GPU_NUMBERS 1
+              NUM_ENVIRONMENTS 1
+              TASK_CONFIG.SIMULATOR.HABITAT_SIM_V0.ALLOW_SLIDING True
+              EVAL.CKPT_PATH_DIR data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth
+              IL.back_algo control
+              MODEL.pretrained_path pretrained/r2r_rxr_ce/mlm.sap_habitat_depth/store2/model_step_367500.pt
+              EVAL.EPISODE_COUNT -1
+              TASK_CONFIG.TASK.NDTW.GT_PATH /data/kyungjun/VLN/ETP-R1/samples/zsNo4HB9uLZ/zsNo4HB9uLZ_val_unseen_gt.json.gz
+              TASK_CONFIG.TASK.SDTW.GT_PATH /data/kyungjun/VLN/ETP-R1/samples/zsNo4HB9uLZ/zsNo4HB9uLZ_val_unseen_gt.json.gz
+              TASK_CONFIG.DATASET.DATA_PATH /data/kyungjun/VLN/ETP-R1/samples/zsNo4HB9uLZ/zsNo4HB9uLZ_val_unseen.json.gz
+              VIDEO_OPTION ['disk']
+              "
+#    ✅ Saved Scene: TbHJrupSAjP
+#    ✅ Saved Scene: X7HyMhZNoso
+#    ✅ Saved Scene: zsNo4HB9uLZ
+#    ✅ Saved Scene: Z6MFQCViBuw
+#    ✅ Saved Scene: x8F5xyUWy9e
+#    ✅ Saved Scene: QUCTc6BB5sX
+#    ✅ Saved Scene: EU6Fwq7SyZv
+#    ✅ Saved Scene: pLe4wQe7qrG
+#    ✅ Saved Scene: 2azQ1b91cZZ
+#    ✅ Saved Scene: oLBMNvg9in8
+#    ✅ Saved Scene: 8194nk5LbLH
+
 
 flag4="--exp_name release_r2r_grpo
       --run-type inference
       --exp-config run_r2r/iter_train.yaml
-      SIMULATOR_GPU_IDS [0,1,2,3]
-      TORCH_GPU_IDS [0,1,2,3]
-      GPU_NUMBERS 4
+      SIMULATOR_GPU_IDS [0,1]
+      TORCH_GPU_IDS [0,1]
+      GPU_NUMBERS 2
       NUM_ENVIRONMENTS 8
       TASK_CONFIG.SIMULATOR.HABITAT_SIM_V0.ALLOW_SLIDING True
       INFERENCE.CKPT_PATH data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth
       INFERENCE.PREDICTIONS_FILE preds.json
       IL.back_algo control
+      MODEL.WM.ENABLE True
+      MODEL.WM.EVAL_ENABLE_RERANK True
+      MODEL.WM.ROOT_TOPK 8
+      MODEL.WM.HORIZON 3
+      MODEL.WM.LAMBDA_FUSION 0.25
+      MODEL.WM.SCORE_NORM zscore_tanh
+      MODEL.WM.ROLLOUT_ACTION_MODE argmax
       MODEL.pretrained_path pretrained/r2r_rxr_ce/mlm.sap_habitat_depth/store2/model_step_367500.pt
+      TASK_CONFIG.DATASET.DATA_PATH /data/kyungjun/VLN/ETP-R1/samples/val_unseen_m_${i}.json.gz
       "
 
 mode=$1
@@ -109,11 +217,15 @@ case $mode in
       ;;
       eval)
       echo "###### eval mode ######"
-      python -m torch.distributed.launch --nproc_per_node=4 --master_port $2 run.py $flag3
+      python -m torch.distributed.launch --nproc_per_node=4 --master_port $2 run.py $flag3 ${@:3}
+      ;;
+      oracle_ndtw)
+      echo "###### oracle_ndtw eval mode (step1 delta-nDTW reranking upper bound) ######"
+      python -m torch.distributed.launch --nproc_per_node=4 --master_port $2 run.py $flag_oracle_ndtw ${@:3}
       ;;
       infer)
       echo "###### infer mode ######"
-      python -m torch.distributed.launch --nproc_per_node=4 --master_port $2 run.py $flag4
+      python -m torch.distributed.launch --nproc_per_node=4 --master_port $2 run.py $flag4 ${@:3}
       ;;
 esac
 

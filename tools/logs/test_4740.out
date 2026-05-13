@@ -1,0 +1,301 @@
+Job Started at Tue Feb 24 03:24:47 PM KST 2026
+📂 Loading dataset from /data/kyungjun/VLN/ETP-R1/data/datasets/R2R_VLNCE_v1-3_preprocessed_xlmr/val_unseen/val_unseen.json.gz...
+   Total episodes: 1839
+   Episodes with video: 1839
+
+🚀 Evaluating 1839 episodes...
+
+🔧 Loading model: Qwen/Qwen3-VL-32B-Instruct-FP8...
+📊 Available GPUs: 2
+✅ Vision encoder (model.visual) converted to BF16
+✅ Loaded Qwen/Qwen3-VL-32B-Instruct-FP8
+
+   📐 Loading depth model (depth-anything/Depth-Anything-V2-Small-hf, CPU)...
+   ✅ Depth model loaded
+
+[1/1839] Episode 1 | Scene: zsNo4HB9uLZ
+  Video: zsNo4HB9uLZ-1-pano-SPL0.00.mp4
+  Instruction: Exit the bedroom and turn left. Walk straight passing the gray couch and stop near the rug. 
+
+======================================================================
+📹 VIDEO: zsNo4HB9uLZ-1-pano-SPL0.00.mp4
+📝 INSTRUCTION: Exit the bedroom and turn left. Walk straight passing the gray couch and stop near the rug. 
+======================================================================
+
+⏳ Loading 1024 frames from video...
+✅ Loaded 1024 frames  (source: 64 frames @ 8.0fps = 8.0s)
+
+🔍 Segmenting instruction with Qwen/Qwen3-VL-32B-Instruct-FP8...
+   ⏱️  Preparing input... (0.02s)
+   ⏱️  Generating (max 128 tokens)... (3.38s | 24 tokens | 7.1 tok/s)
+   ✅ Total segmentation: 3.40s
+
+✅ Identified 4 atomic steps:
+   1. Exit the bedroom
+   2. Turn left
+   3. Walk straight passing the gray couch
+   4. Stop near the rug
+
+📐 Computing per-window depth stats (4 windows, CPU)...
+      Step 1/4: center_depth=0.68  closest=0.00  → FAR
+      Step 2/4: center_depth=0.23  closest=0.00  → CLOSE
+      Step 3/4: center_depth=0.18  closest=0.00  → CLOSE
+      Step 4/4: center_depth=0.38  closest=0.00  → MODERATE
+✅ Depth stats computed
+
+⚡ Evaluating all 4 steps in a single pass...
+   ⏱️  Processing video (all steps, single pass)... (0.61s)
+   ⏱️  Generating... (116.62s | 1059 tok | 9.1 tok/s)
+
+   [1/4] ❌ "Exit the bedroom"
+        window=1/4 | labels=[TURN LEFT 42deg, FORWARD]
+        scene: The view starts in a hallway with white walls and marble-like flooring. A glass-enclosed room (likely a bathroom or dressing area) is visible on the right. The agent turns left and moves forward through a narrow corridor with framed artwork on the walls. The environment is bright, with recessed lighting and clean, modern finishes. No bedroom furniture is visible in this window.
+        landmarks named=[['bedroom']] | visible=[none]
+        depth: depth(center)=0.68 → FAR. The agent is still in a hallway and has not yet exited a bedroom; no bedroom features (bed, nightstand, etc.) are visible.
+        satisfied=False | conf=0.30 | The label 'FORWARD' and 'TURN LEFT' are present, but the scene does not show a bedroom or any bedroom features. The agent is moving through a hallway, and the depth is FAR (0.68), indicating the agent is not near any bedroom. Therefore, the step 'Exit the bedroom' is not satisfied.
+
+   [2/4] ✅ "Turn left"
+        window=2/4 | labels=[FORWARD, TURN LEFT 83deg]
+        scene: The agent moves forward through a wide, open hallway with white walls and polished floors. On the right, a large abstract painting is visible. The agent then turns left, revealing a spacious open-plan area with a kitchen island, dining table, and living room in the distance. The space is bright, with high ceilings and modern decor.
+        landmarks named=[['left']] | visible=[none]
+        depth: depth(center)=0.23 → CLOSE. The agent is close to the turning point, and the 'TURN LEFT 83deg' label matches the required direction.
+        satisfied=True | conf=0.90 | The label 'TURN LEFT 83deg' is present in this window, matching the required direction. The agent is physically close to the turning point (depth=0.23), and the scene shows a clear left turn into an open living area. The step is satisfied.
+
+   [3/4] ✅ "Walk straight passing the gray couch"
+        window=3/4 | labels=[FORWARD]
+        scene: The agent moves forward through a large, open living space. A long, dark gray curved couch is visible on the left, positioned in front of a fireplace. The agent passes the couch while continuing forward. The kitchen island is on the right, with a dining table nearby. The space is well-lit with recessed lighting and modern fixtures.
+        landmarks named=[['gray couch']] | visible=[['gray couch']]
+        depth: depth(center)=0.18 → CLOSE. The gray couch is clearly visible and the agent is passing it at close range (depth < 0.35), satisfying the 'passing' requirement.
+        satisfied=True | conf=0.95 | The label 'FORWARD' is present, and the gray couch is clearly visible in the scene. The agent is moving forward and passing the couch at close proximity (depth=0.18), which satisfies the step. The landmark is visible and the depth is within the required range.
+
+   [4/4] ✅ "Stop near the rug"
+        window=4/4 | labels=[FORWARD, STOP]
+        scene: The agent continues forward into a living area with a large dark rug on the floor. A white sofa, coffee table, and large TV are visible. The agent stops near the rug, with the rug clearly visible in the foreground. The space is well-lit, with modern decor and artwork on the walls.
+        landmarks named=[['rug']] | visible=[['rug']]
+        depth: depth(center)=0.38 → MODERATE. The rug is visible in the foreground, and the agent has stopped (label 'STOP' present). Although depth is MODERATE, the rug is clearly visible and the agent is near it, satisfying the 'stop near' requirement.
+        satisfied=True | conf=0.95 | The label 'STOP' is present in the final window, and the rug is clearly visible in the foreground. The depth is 0.38 (MODERATE), which is acceptable for 'near' as the rug is directly in front and visible. The step is satisfied.
+
+  💾 Saved → /data/kyungjun/VLN/ETP-R1/data/logs/eval_results.json
+
+[2/1839] Episode 2 | Scene: zsNo4HB9uLZ
+  Video: zsNo4HB9uLZ-2-pano-SPL0.00.mp4
+  Instruction: Walk out of the bedroom through the open door into the hallway. Turn the corner and walk into the dining area. Pass the dining table and walk  into the living room area towards the television. Stop near the chair and open sliding doors to outside. 
+
+======================================================================
+📹 VIDEO: zsNo4HB9uLZ-2-pano-SPL0.00.mp4
+📝 INSTRUCTION: Walk out of the bedroom through the open door into the hallway. Turn the corner and walk into the dining area. Pass the dining table and walk  into the living room area towards the television. Stop near the chair and open sliding doors to outside. 
+======================================================================
+
+⏳ Loading 1024 frames from video...
+✅ Loaded 1024 frames  (source: 55 frames @ 8.0fps = 6.88s)
+
+🔍 Segmenting instruction with Qwen/Qwen3-VL-32B-Instruct-FP8...
+   ⏱️  Preparing input... (0.00s)
+   ⏱️  Generating (max 128 tokens)... (5.78s | 54 tokens | 9.3 tok/s)
+   ✅ Total segmentation: 5.80s
+
+✅ Identified 4 atomic steps:
+   1. Walk out of the bedroom through the open door into the hallway
+   2. Turn the corner and walk into the dining area
+   3. Pass the dining table and walk into the living room area towards the television
+   4. Stop near the chair and open sliding doors to outside
+
+📐 Computing per-window depth stats (4 windows, CPU)...
+      Step 1/4: center_depth=0.64  closest=0.00  → FAR
+      Step 2/4: center_depth=0.51  closest=0.00  → MODERATE
+      Step 3/4: center_depth=0.20  closest=0.00  → CLOSE
+      Step 4/4: center_depth=0.20  closest=0.00  → CLOSE
+✅ Depth stats computed
+
+⚡ Evaluating all 4 steps in a single pass...
+   ⏱️  Processing video (all steps, single pass)... (0.49s)
+   ⏱️  Generating... (127.25s | 1159 tok | 9.1 tok/s)
+
+   [1/4] ✅ "Walk out of the bedroom through the open door into the hallway"
+        window=1/4 | labels=[TURN LEFT 42deg, FORWARD]
+        scene: The view starts inside a bedroom with an open door leading into a hallway. The hallway has white walls, light-colored flooring, and a visible door at the end. The agent turns left and moves forward into the hallway, passing by a wall with abstract art and a partially visible kitchen area to the left.
+        landmarks named=[['bedroom', 'open door', 'hallway']] | visible=[['bedroom', 'open door', 'hallway']]
+        depth: depth(center)=0.64 → FAR. The agent is moving out of the bedroom and into the hallway, but the hallway is still at a moderate distance. However, the open door and hallway are clearly visible and the agent is transitioning into it, satisfying the step despite the depth being FAR as the action is 'walk out' and the transition is visible.
+        satisfied=True | conf=0.95 | The labels 'TURN LEFT 42deg' and 'FORWARD' are present. The bedroom, open door, and hallway are clearly visible. The agent is moving from the bedroom into the hallway, which is confirmed by the scene transition. Although depth is FAR, the action of exiting the bedroom through the door into the hallway is visually evident and matches the step description.
+
+   [2/4] ✅ "Turn the corner and walk into the dining area"
+        window=2/4 | labels=[TURN LEFT 83deg, FORWARD]
+        scene: The agent turns left into a wider open space. The view reveals a modern kitchen with white cabinetry and a large island. To the right, a dining area with a long white table and chairs becomes visible. The agent moves forward into this space, approaching the dining table.
+        landmarks named=[['corner', 'dining area']] | visible=[['dining area']]
+        depth: depth(center)=0.51 → MODERATE. The dining area is visible and the agent is moving toward it, but not yet close. The step requires entering the dining area, which is visually confirmed as the agent moves forward into the space with the dining table in view.
+        satisfied=True | conf=0.90 | Labels 'TURN LEFT 83deg' and 'FORWARD' are present. The dining area is clearly visible with a long white table and chairs. The agent is moving into this area, satisfying the step. Depth is MODERATE, but the dining area is in view and the agent is approaching it, which aligns with 'walk into the dining area'.
+
+   [3/4] ✅ "Pass the dining table and walk into the living room area towards the television"
+        window=3/4 | labels=[FORWARD]
+        scene: The agent continues forward, passing the dining table on the right. The view opens into a spacious living room with a large black curved sofa, a fireplace, and a television mounted on the wall. The agent moves toward the center of the living room, approaching the sofa and television area.
+        landmarks named=[['dining table', 'living room area', 'television']] | visible=[['dining table', 'living room area', 'television']]
+        depth: depth(center)=0.20 → CLOSE. The dining table is passed on the right, and the living room area with the television is clearly visible and close. The agent is moving toward the television, which is directly visible in the frames.
+        satisfied=True | conf=0.95 | Label 'FORWARD' is present. The dining table is visible and passed on the right. The living room area and television are clearly visible and close (depth < 0.35). The agent is moving toward the television, satisfying the step.
+
+   [4/4] ✅ "Stop near the chair and open sliding doors to outside"
+        window=4/4 | labels=[FORWARD, STOP]
+        scene: The agent continues forward into the living room, approaching a large black sofa. The view shows a chair near the sofa and large sliding glass doors leading outside. The agent stops, and the final frames show the chair and sliding doors clearly in view.
+        landmarks named=[['chair', 'open sliding doors to outside']] | visible=[['chair', 'open sliding doors to outside']]
+        depth: depth(center)=0.20 → CLOSE. The chair and sliding doors are clearly visible and close to the agent. The 'STOP' label is present, and the agent has reached the location near the chair and sliding doors.
+        satisfied=True | conf=0.95 | Labels 'FORWARD' and 'STOP' are present. The chair and open sliding doors to outside are clearly visible in the final frames. Depth is CLOSE (0.20), satisfying the 'stop near' requirement. The agent has reached the intended location.
+
+  💾 Saved → /data/kyungjun/VLN/ETP-R1/data/logs/eval_results.json
+
+[3/1839] Episode 3 | Scene: zsNo4HB9uLZ
+  Video: zsNo4HB9uLZ-3-pano-SPL1.00.mp4
+  Instruction: Go out of the room you're in.  Turn left.  Go poast the dining room and into the living room.  Wait right by the coffee table. 
+
+======================================================================
+📹 VIDEO: zsNo4HB9uLZ-3-pano-SPL1.00.mp4
+📝 INSTRUCTION: Go out of the room you're in.  Turn left.  Go poast the dining room and into the living room.  Wait right by the coffee table. 
+======================================================================
+
+⏳ Loading 1024 frames from video...
+✅ Loaded 1024 frames  (source: 42 frames @ 8.0fps = 5.25s)
+
+🔍 Segmenting instruction with Qwen/Qwen3-VL-32B-Instruct-FP8...
+   ⏱️  Preparing input... (0.00s)
+   ⏱️  Generating (max 128 tokens)... (3.83s | 35 tokens | 9.1 tok/s)
+   ✅ Total segmentation: 3.85s
+
+✅ Identified 4 atomic steps:
+   1. Go out of the room you're in
+   2. Turn left
+   3. Go past the dining room and into the living room
+   4. Wait right by the coffee table
+
+📐 Computing per-window depth stats (4 windows, CPU)...
+      Step 1/4: center_depth=0.53  closest=0.00  → MODERATE
+      Step 2/4: center_depth=0.33  closest=0.00  → MODERATE
+      Step 3/4: center_depth=0.17  closest=0.00  → CLOSE
+      Step 4/4: center_depth=0.22  closest=0.00  → CLOSE
+✅ Depth stats computed
+
+⚡ Evaluating all 4 steps in a single pass...
+   ⏱️  Processing video (all steps, single pass)... (0.51s)
+   ⏱️  Generating... (121.49s | 1098 tok | 9.0 tok/s)
+
+   [1/4] ❌ "Go out of the room you're in"
+        window=1/4 | labels=[FORWARD]
+        scene: The view starts in a hallway with white walls and marble-like finishes. There are glass-enclosed rooms or closets on both sides, with one door open revealing a white interior. The floor is light-colored tile. The agent moves forward down the hallway, passing by a closed wooden door ahead.
+        landmarks named=[['room']] | visible=[none]
+        depth: depth(center)=0.53 → MODERATE. The agent is still within the hallway and has not clearly exited into a new room. No distinct room boundary or exit is visually confirmed.
+        satisfied=False | conf=0.30 | The label 'FORWARD' is present, but the scene remains within a hallway. No clear exit from a room is visually confirmed. The depth is MODERATE (0.53), indicating the agent is not yet close to any new room entrance. The step requires exiting a room, which is not visually evident.
+
+   [2/4] ✅ "Turn left"
+        window=2/4 | labels=[TURN LEFT 83deg]
+        scene: The agent turns left from the hallway, revealing a view into an open kitchen area with white cabinetry, a central island, and a large refrigerator. The hallway continues to the left, with a glass-enclosed room visible. The turn is sharp, and the kitchen becomes more visible to the right.
+        landmarks named=[['left']] | visible=[none]
+        depth: depth(center)=0.33 → MODERATE. The agent has turned left and is now facing the kitchen area, but is still at a moderate distance from the kitchen island. The turn direction matches the label exactly.
+        satisfied=True | conf=0.90 | The label 'TURN LEFT 83deg' is present and matches the required direction. The agent clearly turns left, and the scene changes to show the kitchen area. Although the depth is MODERATE, the turn is correctly executed and the direction is accurate. No specific landmark is named, so the step is satisfied based on the turn label and visual change.
+
+   [3/4] ✅ "Go past the dining room and into the living room"
+        window=3/4 | labels=[FORWARD]
+        scene: The agent moves forward into a large open space. A dining table with chairs is visible on the left, and a glass-enclosed structure (possibly a wine cellar or display) is in the center. To the right, a dark sofa and coffee table indicate the living room area. The kitchen island is still visible in the background. The agent passes the dining area and approaches the living room.
+        landmarks named=[['dining room', 'living room']] | visible=[['dining room', 'living room']]
+        depth: depth(center)=0.17 → CLOSE. The agent is now very close to the central glass structure and the living room furniture. The dining room is clearly visible on the left, and the living room with sofa and coffee table is visible on the right. The agent has passed the dining room and entered the living room area.
+        satisfied=True | conf=0.95 | The label 'FORWARD' is present. The dining room (table and chairs) and living room (sofa, coffee table) are clearly visible. The depth is CLOSE (0.17), indicating the agent is physically near these areas. The agent has passed the dining room and is now in the living room, satisfying the step.
+
+   [4/4] ✅ "Wait right by the coffee table"
+        window=4/4 | labels=[STOP]
+        scene: The agent stops in the living room. The dark sofa, coffee table, and rug are clearly visible in the center of the view. The glass-enclosed structure is to the left, and the kitchen is visible in the background to the right. The agent is positioned directly in front of the coffee table.
+        landmarks named=[['coffee table']] | visible=[['coffee table']]
+        depth: depth(center)=0.22 → CLOSE. The agent is very close to the coffee table, which is clearly visible in the center of the frame. The depth is below 0.35, satisfying the proximity requirement for 'wait right by'.
+        satisfied=True | conf=1.00 | The label 'STOP' is present. The coffee table is clearly visible in the center of the frame. The depth is CLOSE (0.22), indicating the agent is right by the coffee table. All conditions for the step are met.
+
+  💾 Saved → /data/kyungjun/VLN/ETP-R1/data/logs/eval_results.json
+
+[4/1839] Episode 4 | Scene: TbHJrupSAjP
+  Video: TbHJrupSAjP-4-pano-SPL0.00.mp4
+  Instruction: Walk up the flight of stairs to the top. Turn and follow the railing into the bedroom area. Walk towards the closet. 
+
+======================================================================
+📹 VIDEO: TbHJrupSAjP-4-pano-SPL0.00.mp4
+📝 INSTRUCTION: Walk up the flight of stairs to the top. Turn and follow the railing into the bedroom area. Walk towards the closet. 
+======================================================================
+
+⏳ Loading 1024 frames from video...
+✅ Loaded 1024 frames  (source: 83 frames @ 8.0fps = 10.38s)
+
+🔍 Segmenting instruction with Qwen/Qwen3-VL-32B-Instruct-FP8...
+   ⏱️  Preparing input... (0.00s)
+   ⏱️  Generating (max 128 tokens)... (3.19s | 29 tokens | 9.1 tok/s)
+   ✅ Total segmentation: 3.20s
+
+✅ Identified 3 atomic steps:
+   1. Walk up the flight of stairs to the top
+   2. Turn and follow the railing into the bedroom area
+   3. Walk towards the closet
+
+📐 Computing per-window depth stats (3 windows, CPU)...
+      Step 1/3: center_depth=0.43  closest=0.00  → MODERATE
+      Step 2/3: center_depth=0.18  closest=0.00  → CLOSE
+      Step 3/3: center_depth=0.37  closest=0.00  → MODERATE
+✅ Depth stats computed
+
+⚡ Evaluating all 3 steps in a single pass...
+   ⏱️  Processing video (all steps, single pass)... (0.49s)
+   ⏱️  Generating... (130.32s | 1183 tok | 9.1 tok/s)
+
+   [1/3] ✅ "Walk up the flight of stairs to the top"
+        window=1/3 | labels=[FORWARD, TURN RIGHT 54deg, FORWARD, TURN FORWARD 5deg, FORWARD, TURN LEFT 48deg, FORWARD, TURN RIGHT 160deg, TURN LEFT 50deg, FORWARD]
+        scene: The video begins in a spacious entryway with a grand wooden staircase featuring white risers and a dark wooden handrail. The walls are cream-colored with decorative shell art. The agent moves forward, ascending the stairs. The top of the staircase opens into a large, open hallway with hardwood floors, white walls, and recessed lighting. A black console table with a mirror above it is visible ahead. The agent continues forward, passing the console table and moving into a hallway with multiple doorways.
+        landmarks named=[['flight of stairs', 'top']] | visible=[['flight of stairs']]
+        depth: depth(center)=0.43 (MODERATE) — the agent is ascending the stairs and reaches the top within this window. The top landing is clearly visible, and the agent is physically close to the top of the staircase (depth < 0.50).
+        satisfied=True | conf=0.95 | The labels include multiple 'FORWARD' commands and turns that align with ascending the stairs. The flight of stairs is clearly visible throughout the window. The agent reaches the top landing, which is confirmed by the change in perspective and the appearance of the hallway above. Depth is MODERATE (0.43), which is acceptable for reaching the top of the stairs. The landmark 'top' is visually confirmed as the agent arrives at the upper landing.
+
+   [2/3] ✅ "Turn and follow the railing into the bedroom area"
+        window=2/3 | labels=[FORWARD, TURN RIGHT 45deg, FORWARD, FORWARD, TURN LEFT 72deg, FORWARD, TURN LEFT 63deg, FORWARD]
+        scene: The agent is now at the top of the stairs, facing a hallway with a black console table and mirror. The agent turns right and moves forward into a long hallway with hardwood floors and white walls. The hallway leads to a bedroom with a large bed, nightstands, and a chandelier. The agent continues forward, passing the bedroom entrance, then turns left and proceeds down a corridor with multiple doors and a white rug on the floor. The bedroom is visible on the right, with a bed, nightstands, and a large mirror above a dresser.
+        landmarks named=[['railing', 'bedroom area']] | visible=[['bedroom area']]
+        depth: depth(center)=0.18 (CLOSE) — the agent is very close to the bedroom area, having entered the hallway leading to it. The bedroom is clearly visible and the agent is within close proximity (depth < 0.35) to the bedroom entrance.
+        satisfied=True | conf=0.90 | The labels include 'FORWARD' and 'TURN RIGHT 45deg', which align with turning and moving into the bedroom area. The bedroom area is clearly visible in the frames, with the bed, nightstands, and dresser visible. The agent is physically close to the bedroom (depth=0.18, CLOSE), satisfying the requirement to 'follow the railing into the bedroom area'. The railing is not explicitly visible, but the path follows the upper level hallway, which is consistent with following a railing from the stairs.
+
+   [3/3] ✅ "Walk towards the closet"
+        window=3/3 | labels=[FORWARD, STOP]
+        scene: The agent continues forward from the bedroom hallway into a large, open space with multiple doorways. The area features white built-in cabinets with glass doors, likely a walk-in closet or dressing area. The floor is hardwood with a white rug in the center. The agent moves forward toward the built-in cabinets, which are clearly visible on the left. The final frame shows the agent stopped in front of the white cabinets, with the closet area directly ahead.
+        landmarks named=[['closet']] | visible=[['closet']]
+        depth: depth(center)=0.37 (MODERATE) — the agent is approaching the closet area, and the built-in cabinets are clearly visible. Although depth is MODERATE, the closet is directly in front and clearly visible, and the agent is within close enough proximity (depth < 0.50) to be considered 'walking towards' the closet. The final 'STOP' label confirms the agent has reached the intended location.
+        satisfied=True | conf=0.95 | The labels include 'FORWARD' and 'STOP', indicating movement toward a destination. The closet is clearly visible as white built-in cabinets with glass doors on the left side of the frame. The agent is moving directly toward them, and the final frame shows the agent stopped in front of the closet area. Depth is 0.37 (MODERATE), which is acceptable for 'walking towards' as the agent is approaching the landmark and has not yet reached it, but is close enough to be considered on target. The 'STOP' label confirms the agent has reached the intended location.
+
+  💾 Saved → /data/kyungjun/VLN/ETP-R1/data/logs/eval_results.json
+
+[5/1839] Episode 5 | Scene: TbHJrupSAjP
+  Video: TbHJrupSAjP-5-pano-SPL0.00.mp4
+  Instruction: Go up the stairs, and then turn around and go through the door past the stairs. Walk up to the bed, then turn to the right and walk into the doorway. Stop there. 
+
+======================================================================
+📹 VIDEO: TbHJrupSAjP-5-pano-SPL0.00.mp4
+📝 INSTRUCTION: Go up the stairs, and then turn around and go through the door past the stairs. Walk up to the bed, then turn to the right and walk into the doorway. Stop there. 
+======================================================================
+
+⏳ Loading 1024 frames from video...
+✅ Loaded 1024 frames  (source: 140 frames @ 8.0fps = 17.5s)
+
+🔍 Segmenting instruction with Qwen/Qwen3-VL-32B-Instruct-FP8...
+   ⏱️  Preparing input... (0.01s)
+   ⏱️  Generating (max 128 tokens)... (4.70s | 43 tokens | 9.2 tok/s)
+   ✅ Total segmentation: 4.71s
+
+✅ Identified 7 atomic steps:
+   1. Go up the stairs
+   2. Turn around
+   3. Go through the door past the stairs
+   4. Walk up to the bed
+   5. Turn to the right
+   6. Walk into the doorway
+   7. Stop there
+
+📐 Computing per-window depth stats (7 windows, CPU)...
+      Step 1/7: center_depth=0.36  closest=0.00  → MODERATE
+      Step 2/7: center_depth=0.56  closest=0.00  → FAR
+      Step 3/7: center_depth=0.24  closest=0.00  → CLOSE
+      Step 4/7: center_depth=0.24  closest=0.00  → CLOSE
+      Step 5/7: center_depth=0.19  closest=0.00  → CLOSE
+      Step 6/7: center_depth=0.28  closest=0.00  → MODERATE
+      Step 7/7: center_depth=0.33  closest=0.00  → MODERATE
+✅ Depth stats computed
+
+⚡ Evaluating all 7 steps in a single pass...
+   ⏱️  Processing video (all steps, single pass)... (0.38s)
+   ⏱️  Generating... 

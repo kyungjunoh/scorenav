@@ -1,0 +1,38 @@
+episode_id: 44
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 112921
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Okay ▁right ▁now ▁you ▁are ▁fac ing ▁towards ▁the ▁glass ▁window . ▁Turn ▁slightly ▁left ▁and ▁walk ▁straight . ▁Now ▁enter ▁into ▁the ▁slid ing ▁door ▁to ▁your ▁right ▁side ▁and ▁walk ▁straight ▁towards ▁the ▁sofa . ▁Now ▁you ▁see ▁di ning ▁table ▁in ▁front ▁of ▁you . ▁Go ▁near ▁the ▁di ning ▁table . ▁Turn ▁s light ▁right ▁and ▁you ▁see ▁wide ▁ar ch ▁in ▁front ▁of ▁you ▁that ▁is ▁the ▁right ▁side . ▁Go ▁straight ▁into ▁the ▁ar ch . ▁Walk ▁straight ▁into ▁the ▁small ▁ar ch . ▁Now ▁you ▁find ▁stair s ▁to ▁your ▁right ▁side . ▁Go ▁near ▁the ▁stair s ▁and ▁walk ▁straight ▁into ▁the ▁ar ch way . ▁Now ▁walk ▁into ▁the ▁left ▁side ▁ar ch ▁way . ▁Turn ▁s light ▁left ▁and ▁you ▁see ▁a ▁door ▁open ▁in ▁front ▁of ▁you . ▁Walk ▁straight ▁till ▁you ▁reach ▁the ▁bed ▁to ▁your ▁left ▁side . ▁Now ▁you ▁see ▁curta ins ▁in ▁front ▁of ▁you . ▁Go ▁and ▁stand ▁near ▁the ▁curta ins . ▁Now ▁to ▁your ▁left ▁side ▁there ▁is ▁TV . ▁Walk ▁towards ▁the ▁towards ▁the ▁TV ▁and ▁stop . ▁That ▁is ▁the ▁end ▁point . </s>
+
+[detokenized]
+Okay right now you are facing towards the glass window. Turn slightly left and walk straight. Now enter into the sliding door to your right side and walk straight towards the sofa. Now you see dining table in front of you. Go near the dining table. Turn slight right and you see wide arch in front of you that is the right side. Go straight into the arch. Walk straight into the small arch. Now you find stairs to your right side. Go near the stairs and walk straight into the archway. Now walk into the left side arch way. Turn slight left and you see a door open in front of you. Walk straight till you reach the bed to your left side. Now you see curtains in front of you. Go and stand near the curtains. Now to your left side there is TV. Walk towards the towards the TV and stop. That is the end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	5	left:0.367708 slightly:0.121174 and:0.086295 right:0.032438 Turn:0.025055 is:0.019641 your:0.017363 That:0.017065 straight.:0.016562 stop.:0.014292
+1	6	the:0.102814 sliding:0.099788 enter:0.080167 into:0.074195 door:0.053805 and:0.044116 TV:0.042578 side.:0.028986 That:0.024274 the:0.023333
+2	11	right:0.275276 your:0.163702 Now:0.046817 That:0.038802 to:0.031029 are:0.027058 side:0.024477 of:0.023180 dining:0.017171 is:0.013547
+3	14	Now:0.221957 Go:0.141494 straight:0.085203 stairs:0.045753 near:0.035065 stairs:0.030317 archway.:0.027362 the:0.022109 find:0.016845 you:0.013394
+4	16	right:0.134929 right:0.084871 the:0.081453 of:0.068773 and:0.064199 you:0.037077 side.:0.031163 you:0.031073 TV:0.027206 Turn:0.023602
+5	18	straight:0.139556 Go:0.088625 into:0.080660 front:0.076426 right:0.068133 to:0.031633 your:0.029079 TV:0.029048 the:0.027047 arch:0.025653
+6	23	Walk:0.137188 straight:0.064665 your:0.063875 right:0.046311 slight:0.046062 and:0.042934 TV:0.042091 to:0.040806 stairs:0.036779 stairs:0.028336
+7	27	to:0.178082 right:0.165423 your:0.070678 side.:0.054112 left:0.047112 and:0.046379 Go:0.040597 Turn:0.037556 of:0.024788 walk:0.018837
+8	32	archway.:0.185974 straight:0.149536 the:0.102222 into:0.077521 side:0.053273 left:0.043566 the:0.035302 That:0.033679 curtains.:0.026775 curtains:0.023577
+9	33	archway.:0.329959 the:0.105857 left:0.057145 into:0.045095 side:0.032510 curtains.:0.022046 curtains:0.020544 Now:0.019604 TV.:0.019032 of:0.018780
+10	34	archway.:0.325751 straight:0.063888 the:0.053731 arch:0.040211 side:0.039294 into:0.035244 TV.:0.023272 the:0.020960 and:0.019203 straight:0.018404
+11	35	archway.:0.166851 walk:0.086422 the:0.053036 Now:0.038216 into:0.025379 the:0.025199 of:0.025126 curtains.:0.023033 arch:0.021883 curtains:0.021734
+12	39	Now:0.184972 left:0.088535 side:0.079915 way.:0.058733 walk:0.054554 Turn:0.039680 the:0.026632 left:0.024882 slight:0.023621 TV.:0.016748
+13	41	left:0.252729 see:0.105230 Turn:0.074400 slight:0.070109 front:0.034574 your:0.026739 right:0.025744 TV.:0.024935 left:0.018255 you:0.016427
+14	44	Walk:0.301346 left:0.056849 your:0.048261 Now:0.034677 curtains.:0.032208 you:0.031045 slight:0.028442 front:0.024133 curtains:0.023255 right:0.021123
+15	45	Walk:0.355150 straight:0.056245 side:0.043344 Now:0.038465 left:0.027614 left:0.023464 side:0.021822 front:0.021819 left:0.021041 curtains.:0.019768
+16	47	Walk:0.355824 straight:0.108832 side:0.061500 Now:0.057182 left:0.030847 towards:0.020323 TV.:0.018765 curtains.:0.018076 left:0.018054 towards:0.017566
+17	48	straight:0.461478 left:0.061861 curtains.:0.045139 left:0.044711 Walk:0.028602 the:0.017933 Now:0.017614 reach:0.014950 to:0.014907 your:0.014690
+18	51	straight:0.198325 you:0.117811 bed:0.100379 till:0.046197 left:0.044225 left:0.037898 the:0.032732 left:0.025974 curtains.:0.025805 reach:0.025435
+19	53	you:0.157723 bed:0.115074 left:0.096728 reach:0.082746 straight:0.077730 the:0.049522 the:0.039426 left:0.039322 the:0.037151 side:0.036116
+20	54	you:0.157662 Go:0.102932 stand:0.066589 curtains:0.061749 the:0.057148 left:0.053648 and:0.045783 reach:0.037085 the:0.035866 till:0.032038
+21	58	Go:0.179929 stand:0.068764 you:0.050421 to:0.050148 left:0.040857 left:0.038811 your:0.038505 side:0.038180 TV:0.029019 the:0.025939
+22	60	till:0.128010 side:0.105021 the:0.071448 TV:0.060430 Now:0.056157 the:0.054576 left:0.041813 towards:0.035305 your:0.030563 reach:0.026451
+23	61	side.:0.147360 Walk:0.117595 is:0.095000 TV:0.077346 you:0.040408 left:0.037262 the:0.032921 TV.:0.026144 till:0.024752 window.:0.019740
+24	62	is:0.110036 Walk:0.095138 TV:0.081679 end:0.078368 side.:0.075932 you:0.045500 left:0.041504 the:0.026292 TV.:0.023519 towards:0.022579

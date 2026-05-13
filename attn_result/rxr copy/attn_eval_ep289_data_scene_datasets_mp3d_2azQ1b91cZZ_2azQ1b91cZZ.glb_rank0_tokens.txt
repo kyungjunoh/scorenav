@@ -1,0 +1,26 @@
+episode_id: 289
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 904
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁standing ▁in ▁a ▁was h room , ▁exit ▁the ▁was h room , ▁turn ▁right , ▁walk ▁straight ▁in ▁the ▁n arrow ▁path , ▁in - front ▁of ▁you ▁you ▁can ▁see ▁a ▁platform , ▁walk ▁to ▁the ▁platform , ▁turn ▁left , ▁walk ▁straight , ▁to ▁right ▁you ▁can ▁see ▁an ▁open ▁entra nce , ▁walk ▁to ▁the ▁open ▁entra nce . ▁In - front ▁of ▁you ▁you ▁can ▁see ▁a ▁stand ▁and ▁a ▁lamp ▁on ▁it , ▁walk ▁to ▁the ▁lamp , ▁slightly ▁turn ▁left , ▁walk ▁little ▁bit ▁forward ▁and ▁stand ▁in - front ▁of ▁the ▁table ▁with ▁a ▁ flower ▁vase ▁on ▁it , ▁that ' s ▁your ▁end ▁point . </s>
+
+[detokenized]
+You are standing in a washroom, exit the washroom, turn right, walk straight in the narrow path, in-front of you you can see a platform, walk to the platform, turn left, walk straight, to right you can see an open entrance, walk to the open entrance. In-front of you you can see a stand and a lamp on it, walk to the lamp, slightly turn left, walk little bit forward and stand in-front of the table with a flower vase on it, that's your end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	3	washroom,:0.262457 right,:0.181224 turn:0.100085 washroom,:0.068367 standing:0.035220 that's:0.031641 point.:0.030328 exit:0.022061 the:0.018344 end:0.016942
+1	5	walk:0.433740 right,:0.060933 that's:0.047295 turn:0.030048 narrow:0.025993 platform,:0.023418 platform,:0.015107 lamp,:0.012211 the:0.011115 washroom,:0.011036
+2	7	platform,:0.167240 in-front:0.090518 in:0.087808 straight:0.084924 right,:0.069790 left,:0.054095 platform,:0.044585 your:0.038724 that's:0.031290 turn:0.029359
+3	9	platform,:0.270744 in-front:0.121132 left,:0.080165 that's:0.062135 turn:0.038959 straight:0.037840 platform,:0.034016 flower:0.023221 entrance.:0.023044 lamp,:0.019292
+4	12	left,:0.383035 turn:0.185280 platform,:0.071095 narrow:0.065253 standing:0.056936 in-front:0.026578 left,:0.010869 little:0.010337 bit:0.009018 slightly:0.008614
+5	18	walk:0.327664 straight,:0.114098 In-front:0.062549 platform,:0.046980 walk:0.036191 it,:0.027845 flower:0.024762 table:0.024655 a:0.023033 turn:0.018332
+6	20	right:0.387573 to:0.089683 left,:0.069981 washroom,:0.065765 washroom,:0.045778 you:0.040245 to:0.030310 the:0.024640 standing:0.022159 lamp,:0.016609
+7	23	walk:0.288206 left,:0.133984 right:0.072132 left,:0.056725 In-front:0.055523 turn:0.043046 washroom,:0.034534 open:0.032269 washroom,:0.030258 table:0.026644
+8	27	left,:0.306069 In-front:0.151766 turn:0.129138 walk:0.047736 left,:0.045587 it,:0.029326 lamp,:0.022757 it,:0.021538 turn:0.020716 walk:0.018721
+9	29	walk:0.078209 little:0.064501 to:0.063629 In-front:0.049041 bit:0.045634 right:0.037403 it,:0.037246 to:0.035710 left,:0.034092 forward:0.029122
+10	30	walk:0.134760 left,:0.111940 table:0.059973 washroom,:0.057769 to:0.045847 washroom,:0.043740 right:0.041233 turn:0.039005 forward:0.037076 flower:0.033078
+11	32	stand:0.111775 flower:0.105763 walk:0.095364 table:0.086076 In-front:0.044589 end:0.044090 forward:0.035931 of:0.033671 to:0.032911 of:0.032747
+12	0	table:0.191737 left,:0.111065 little:0.109657 the:0.065702 bit:0.051680 of:0.047966 forward:0.039697 in-front:0.039457 of:0.039386 walk:0.037011

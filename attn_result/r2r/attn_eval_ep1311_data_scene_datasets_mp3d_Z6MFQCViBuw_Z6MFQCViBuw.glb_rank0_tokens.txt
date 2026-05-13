@@ -1,0 +1,16 @@
+episode_id: 1311
+scene_id: data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Walk ▁forward ▁and ▁turn ▁right ▁when ▁you ▁pass ▁the ▁sign ▁on ▁the ▁wall ▁and ▁to ▁the ▁right ▁of ▁the ▁large ▁painting ▁of ▁a ▁man . ▁Keep ▁walking ▁forward ▁and ▁exit ▁out ▁the ▁last ▁door ▁on ▁the ▁left ▁and ▁stop . </s>
+
+[detokenized]
+Walk forward and turn right when you pass the sign on the wall and to the right of the large painting of a man. Keep walking forward and exit out the last door on the left and stop.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	9	right:0.361199 turn:0.137305 when:0.063403 man.:0.035063 of:0.033444 stop.:0.031241 and:0.028663 the:0.027334 and:0.024755 and:0.024495
+2	11	right:0.142136 turn:0.136281 man.:0.123128 wall:0.117810 forward:0.046514 Keep:0.042895 stop.:0.042114 and:0.040756 and:0.038974 painting:0.035248
+3	16	forward:0.155252 pass:0.107395 stop.:0.085220 man.:0.077812 to:0.077418 walking:0.063708 turn:0.063483 forward:0.058268 painting:0.055191 of:0.052351

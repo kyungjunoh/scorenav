@@ -1,0 +1,20 @@
+episode_id: 1454
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Go ▁straight ▁and ▁then ▁turn ▁right . ▁Go ▁straight ▁until ▁you ▁get ▁to ▁the ▁stair s . ▁Go ▁up ▁the ▁stair s ▁about ▁half ▁way ▁then ▁stop . </s>
+
+[detokenized]
+Go straight and then turn right. Go straight until you get to the stairs. Go up the stairs about half way then stop.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	8	right.:0.249642 until:0.151598 stop.:0.101613 Go:0.089273 straight:0.081684 straight:0.077487 then:0.051604 turn:0.035275 stairs.:0.029587 you:0.025431
+2	13	right.:0.435962 straight:0.137104 turn:0.073853 until:0.072840 Go:0.060141 stairs.:0.050125 stop.:0.029398 stairs:0.019960 then:0.019262 straight:0.013111
+3	14	straight:0.186087 right.:0.162126 until:0.157359 turn:0.090780 straight:0.081682 stop.:0.070899 stairs.:0.056235 then:0.037115 Go:0.036191 and:0.032544
+4	16	right.:0.232501 turn:0.209892 straight:0.158999 stop.:0.084807 until:0.070464 stairs.:0.054245 and:0.042937 Go:0.042179 then:0.034999 you:0.022915
+5	18	straight:0.337391 until:0.084292 right.:0.070324 up:0.063222 Go:0.056718 turn:0.055397 stop.:0.050468 stairs.:0.045437 the:0.037520 then:0.030925
+6	22	turn:0.173322 stairs.:0.123956 right.:0.122393 stop.:0.119175 and:0.069539 stairs:0.065481 then:0.054109 you:0.045509 Go:0.026722 up:0.025555
+7	0	half:0.218217 stairs:0.153658 way:0.114825 stairs.:0.090119 about:0.080469 up:0.070375 the:0.066132 get:0.052492 the:0.041689 stop.:0.033069

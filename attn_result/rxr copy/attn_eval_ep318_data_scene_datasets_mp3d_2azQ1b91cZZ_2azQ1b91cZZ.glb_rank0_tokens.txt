@@ -1,0 +1,25 @@
+episode_id: 318
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 13249
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁standing ▁on ▁a ▁carpet , ▁go ▁straight ▁ahead ▁exit ▁this ▁room ▁and ▁turn ▁left , ▁go ▁on ▁your ▁immediate ▁left ▁through ▁the ▁ar ch way . ▁Once ▁you ▁are ▁in ▁the ▁middle ▁of ▁the ▁foyer ▁turn ▁left , ▁and ▁you ▁should ▁be ▁standing ▁in ▁the ▁n arrow ▁hall ▁way ▁with ▁a ▁rug ▁on ▁the ▁floor ▁and ▁windows ▁with ▁curta ins ▁on ▁your ▁right . ▁Take ▁first ▁right ▁and ▁now ▁you ▁should ▁be ▁standing ▁at ▁the ▁door ▁of ▁the ▁was h room ▁you ▁are ▁done . </s>
+
+[detokenized]
+You are standing on a carpet, go straight ahead exit this room and turn left, go on your immediate left through the archway. Once you are in the middle of the foyer turn left, and you should be standing in the narrow hall way with a rug on the floor and windows with curtains on your right. Take first right and now you should be standing at the door of the washroom you are done.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	go:0.204296 and:0.189018 straight:0.087623 archway.:0.051913 carpet,:0.042930 you:0.038850 room:0.035226 exit:0.029226 done.:0.028012 ahead:0.024472
+1	5	exit:0.170906 this:0.135792 room:0.116019 left,:0.073561 and:0.049754 go:0.048106 archway.:0.038979 straight:0.030344 turn:0.026094 washroom:0.023603
+2	7	exit:0.187436 archway.:0.094301 middle:0.059463 washroom:0.057831 are:0.047156 in:0.044392 the:0.038813 left,:0.035204 the:0.025079 left:0.023215
+3	10	left,:0.281477 turn:0.137993 and:0.087609 immediate:0.075219 archway.:0.031778 washroom:0.029315 through:0.026687 the:0.025368 your:0.018622 with:0.017588
+4	14	right:0.177919 be:0.169200 in:0.156326 Take:0.084858 and:0.057176 narrow:0.054600 left:0.041641 the:0.037929 now:0.025168 the:0.024075
+5	16	right:0.251182 first:0.173066 be:0.115303 and:0.059025 Take:0.048786 go:0.046997 washroom:0.045298 left,:0.043027 in:0.033507 should:0.030751
+6	19	right:0.265380 turn:0.128137 left,:0.127167 washroom:0.083244 first:0.065735 you:0.047746 the:0.031494 and:0.027763 archway.:0.026653 done.:0.021730
+7	22	right:0.310032 in:0.065286 your:0.059624 washroom:0.056827 first:0.053590 left,:0.050485 be:0.032637 at:0.024479 of:0.023737 standing:0.022436
+8	25	right:0.250112 in:0.097773 washroom:0.067752 your:0.049754 immediate:0.041215 at:0.040793 right.:0.034199 are:0.030642 done.:0.030372 of:0.025383
+9	26	right:0.238476 turn:0.093409 and:0.071402 first:0.057202 standing:0.055800 done.:0.048245 archway.:0.047107 left,:0.045571 at:0.033091 you:0.022557
+10	29	right:0.180990 and:0.099522 Take:0.084921 now:0.075409 narrow:0.038306 washroom:0.037949 done.:0.036175 archway.:0.030622 the:0.026546 at:0.025960
+11	0	washroom:0.191806 right:0.150933 the:0.143754 at:0.120337 windows:0.070175 of:0.055693 now:0.053517 done.:0.051938 the:0.049745 door:0.041753

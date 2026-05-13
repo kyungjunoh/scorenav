@@ -1,0 +1,959 @@
+Job started at Mon May 11 11:30:49 PM KST 2026  SLURM_JOB_ID=9128
+Extracting oracle dataset:
+  ckpt:   /data/kyungjun/VLN/ETP-R1/data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth
+  pretrain: /data/kyungjun/VLN/ETP-R1/pretrained/r2r_rxr_ce/mlm.sap_habitat_depth/store2/model_step_367500.pt
+  split:  val_unseen
+  max_ep: 100
+  topk:   6
+  output: data/oracle_dataset/val_unseen_k6_n100
+[WM] WM config found, ENABLE=False
+init camera information: resize_config:[('rgb', (224, 298)), ('depth', (256, 341))], crop_config:[('rgb', (224, 224)), ('depth', (256, 256))], new_camera_heading:{'30': [0.0, 0.5235987755982988, 0.0], '60': [0.0, 1.0471975511965976, 0.0], '90': [0.0, 1.5707963267948966, 0.0], '120': [0.0, 2.0943951023931953, 0.0], '150': [0.0, 2.617993877991494, 0.0], '180': [0.0, 3.141592653589793, 0.0], '210': [0.0, 3.665191429188092, 0.0], '240': [0.0, 4.1887902047863905, 0.0], '270': [0.0, 4.71238898038469, 0.0], '300': [0.0, 5.235987755982988, 0.0], '330': [0.0, 5.759586531581287, 0.0]}
+Renderer: NVIDIA GeForce RTX 4090/PCIe/SSE2 by NVIDIA Corporation
+OpenGL version: 4.6.0 NVIDIA 580.126.09
+Using optional features:
+    GL_ARB_ES2_compatibility
+    GL_ARB_direct_state_access
+    GL_ARB_get_texture_sub_image
+    GL_ARB_invalidate_subdata
+    GL_ARB_multi_bind
+    GL_ARB_robustness
+    GL_ARB_separate_shader_objects
+    GL_ARB_texture_filter_anisotropic
+    GL_ARB_texture_storage
+    GL_ARB_texture_storage_multisample
+    GL_ARB_vertex_array_object
+    GL_KHR_debug
+Using driver workarounds:
+    no-forward-compatible-core-context
+    nv-egl-incorrect-gl11-function-pointers
+    no-layout-qualifiers-on-old-glsl
+    nv-zero-context-profile-mask
+    nv-implementation-color-read-format-dsa-broken
+    nv-cubemap-inconsistent-compressed-image-size
+    nv-cubemap-broken-full-compressed-image-query
+    nv-compressed-block-size-in-bits
+
+Initalizing the ETP model ...
+LANG EMBEDDING can be trained!!!!!!!!!!!!!!!!!!!!!!!!
+PANO EMBEDDING can be trained!!!!!!!!!!!!!!!!!!!!!!!!
+
+========================= Weight loading mismatch report =========================
+All network layers present in the model were found in the weight file.
+
+There are no extra network layers in the weight file.
+===========================================================================
+
+[WM] WM config found, ENABLE=False
+[Oracle] WM config: ENABLE=False TRAIN_SCORE_HEAD=False EVAL_ENABLE_RERANK=False SCORE_MODE=none
+[Oracle] wm_reranker = None (clean)
+[Oracle] scoring_head = None (clean)
+[Oracle] candidate_value_head = None (clean)
+[Oracle] nav_logits source: policy.net(mode='navigation') — raw base logits, no ScoringHead, no reranking
+[Oracle] Starting extraction: max_episodes=100, topk=6, step2_best=True, ALPHA_S2=0.5, strong_margin=0.1
+[env_action] i=0 step=0 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/9 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/13 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=20/21 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=22/24 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/27 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 1/100 done | steps=8 | records=8 | elapsed=43s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/13 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/21 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 2/100 done | steps=7 | records=15 | elapsed=67s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 3/100 done | steps=6 | records=21 | elapsed=85s
+[env_action] i=0 step=0 global_idx=3/7 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/8 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/10 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=13/15 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=18/20 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=22/23 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=0/27 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 4/100 done | steps=9 | records=30 | elapsed=122s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/13 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=20/21 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/25 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 5/100 done | steps=8 | records=38 | elapsed=152s
+[env_action] i=0 step=0 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/9 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/17 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=19/21 vp=g17 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/24 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 6/100 done | steps=7 | records=45 | elapsed=182s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 7/100 done | steps=6 | records=51 | elapsed=200s
+[env_action] i=0 step=0 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/9 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=11/12 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/14 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/21 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 8/100 done | steps=6 | records=57 | elapsed=225s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/14 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=14/17 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 9/100 done | steps=6 | records=63 | elapsed=247s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=13/14 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 10/100 done | steps=7 | records=70 | elapsed=278s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=11/12 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/15 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/17 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/21 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 11/100 done | steps=7 | records=77 | elapsed=306s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/13 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/21 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 12/100 done | steps=7 | records=84 | elapsed=330s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/10 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/11 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=7/13 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=10/23 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=20/26 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=24/29 vp=g22 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=27/32 vp=g25 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=29/35 vp=g27 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=11 global_idx=32/37 vp=g30 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=12 global_idx=31/38 vp=g28 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=13 global_idx=0/40 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 13/100 done | steps=14 | records=98 | elapsed=428s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=19/21 vp=g17 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=15/22 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=16/24 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=23/24 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=25/29 vp=g23 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=11 global_idx=26/31 vp=g24 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=12 global_idx=31/32 vp=g29 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=13 global_idx=33/35 vp=g31 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=14 global_idx=29/35 vp=g25 type=ghost no_vp_left=False is_stop=True
+[Oracle] ep 14/100 done | steps=15 | records=113 | elapsed=506s
+[env_action] i=0 step=0 global_idx=3/7 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/8 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=11/12 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/14 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=14/17 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=17/20 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/23 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 15/100 done | steps=8 | records=121 | elapsed=535s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=22/23 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=24/26 vp=g22 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=0/29 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 16/100 done | steps=9 | records=130 | elapsed=575s
+[env_action] i=0 step=0 global_idx=3/7 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=8/10 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=13/14 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=0/18 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 17/100 done | steps=4 | records=134 | elapsed=592s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/9 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=7/12 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 18/100 done | steps=5 | records=139 | elapsed=610s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/22 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 19/100 done | steps=6 | records=145 | elapsed=637s
+[env_action] i=0 step=0 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/9 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/13 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=14/19 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=21/22 vp=g19 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=23/24 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/28 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 20/100 done | steps=8 | records=153 | elapsed=678s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/16 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/22 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/25 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 21/100 done | steps=7 | records=160 | elapsed=711s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=15/19 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=20/21 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=23/25 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=28/29 vp=g26 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=29/32 vp=g27 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=34/36 vp=g32 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=11 global_idx=0/37 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 22/100 done | steps=12 | records=172 | elapsed=779s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/14 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=14/17 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 23/100 done | steps=6 | records=178 | elapsed=802s
+[env_action] i=0 step=0 global_idx=3/5 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=7/10 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/14 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/16 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/18 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 24/100 done | steps=6 | records=184 | elapsed=820s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/8 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=10/13 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/15 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 25/100 done | steps=6 | records=190 | elapsed=836s
+[env_action] i=0 step=0 global_idx=2/5 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=13/14 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/16 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 26/100 done | steps=6 | records=196 | elapsed=852s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=8/10 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/11 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=8/11 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=17/19 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=21/22 vp=g19 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=18/24 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=24/27 vp=g22 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=19/28 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=11 global_idx=23/28 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=12 global_idx=28/31 vp=g26 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=13 global_idx=30/31 vp=g28 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=14 global_idx=16/32 vp=g0 type=ghost no_vp_left=False is_stop=True
+[Oracle] ep 27/100 done | steps=15 | records=211 | elapsed=930s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/8 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=14/16 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=19/20 vp=g17 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=22/23 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=20/25 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=26/28 vp=g24 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=11 global_idx=28/29 vp=g26 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=12 global_idx=22/30 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=13 global_idx=21/31 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=14 global_idx=29/32 vp=g27 type=ghost no_vp_left=False is_stop=True
+[Oracle] ep 28/100 done | steps=15 | records=226 | elapsed=1000s
+[env_action] i=0 step=0 global_idx=2/5 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/17 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 29/100 done | steps=7 | records=233 | elapsed=1021s
+[env_action] i=0 step=0 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/9 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=0/17 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 30/100 done | steps=5 | records=238 | elapsed=1038s
+[env_action] i=0 step=0 global_idx=4/6 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=16/19 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/22 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 31/100 done | steps=6 | records=244 | elapsed=1064s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=17/18 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=20/21 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=22/24 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=24/27 vp=g22 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=0/30 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 32/100 done | steps=9 | records=253 | elapsed=1111s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=8/10 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/11 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=8/11 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=10/15 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=16/17 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=10/18 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=18/20 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=22/23 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=23/26 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=11 global_idx=28/30 vp=g26 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=12 global_idx=30/33 vp=g28 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=13 global_idx=0/35 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 33/100 done | steps=14 | records=267 | elapsed=1178s
+[env_action] i=0 step=0 global_idx=2/7 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/8 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=11/13 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/18 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 34/100 done | steps=6 | records=273 | elapsed=1197s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=11/15 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/17 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/24 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 35/100 done | steps=7 | records=280 | elapsed=1225s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/16 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/22 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/25 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 36/100 done | steps=7 | records=287 | elapsed=1259s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=19/20 vp=g17 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=20/23 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/26 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 37/100 done | steps=7 | records=294 | elapsed=1293s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=4/10 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=11/12 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/14 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=17/19 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=12/20 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=16/24 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/26 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 38/100 done | steps=8 | records=302 | elapsed=1334s
+[env_action] i=0 step=0 global_idx=2/5 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/14 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/20 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 39/100 done | steps=8 | records=310 | elapsed=1358s
+[env_action] i=0 step=0 global_idx=3/7 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/10 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=17/21 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/24 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 40/100 done | steps=6 | records=316 | elapsed=1387s
+[env_action] i=0 step=0 global_idx=3/7 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/8 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/10 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=13/15 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=18/20 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/23 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 41/100 done | steps=8 | records=324 | elapsed=1417s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/13 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=0/18 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 42/100 done | steps=5 | records=329 | elapsed=1437s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 43/100 done | steps=6 | records=335 | elapsed=1455s
+[env_action] i=0 step=0 global_idx=3/5 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/10 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=0/14 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 44/100 done | steps=5 | records=340 | elapsed=1468s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=13/14 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=13/18 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=18/21 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/24 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 45/100 done | steps=7 | records=347 | elapsed=1501s
+[env_action] i=0 step=0 global_idx=4/6 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=20/21 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/24 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 46/100 done | steps=7 | records=354 | elapsed=1535s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/8 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/14 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=14/17 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/21 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 47/100 done | steps=6 | records=360 | elapsed=1556s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=17/19 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=21/22 vp=g19 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=21/25 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=26/29 vp=g24 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=0/32 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 48/100 done | steps=10 | records=370 | elapsed=1608s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/14 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=14/17 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 49/100 done | steps=6 | records=376 | elapsed=1630s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/8 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/14 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=14/17 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/21 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 50/100 done | steps=6 | records=382 | elapsed=1652s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=17/19 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=18/22 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=23/25 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=26/29 vp=g24 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=26/32 vp=g23 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=29/34 vp=g27 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=11 global_idx=0/36 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 51/100 done | steps=12 | records=394 | elapsed=1724s
+[env_action] i=0 step=0 global_idx=3/5 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=7/10 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/14 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/16 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/20 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 52/100 done | steps=7 | records=401 | elapsed=1747s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/8 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=14/16 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=14/18 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 53/100 done | steps=8 | records=409 | elapsed=1772s
+[env_action] i=0 step=0 global_idx=3/7 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/10 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=11/14 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=14/16 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=17/19 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=20/21 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=12/22 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=22/26 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=25/28 vp=g23 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=16/28 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=20/30 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=11 global_idx=0/32 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 54/100 done | steps=12 | records=421 | elapsed=1841s
+[env_action] i=0 step=0 global_idx=2/5 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=13/14 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/16 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 55/100 done | steps=6 | records=427 | elapsed=1857s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/10 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=7/18 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=18/20 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=22/24 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=26/27 vp=g24 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=27/30 vp=g25 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=0/33 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 56/100 done | steps=10 | records=437 | elapsed=1917s
+[env_action] i=0 step=0 global_idx=3/7 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/8 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=11/12 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/14 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=14/17 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=17/20 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/23 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 57/100 done | steps=8 | records=445 | elapsed=1946s
+[env_action] i=0 step=0 global_idx=3/5 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=7/10 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/14 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/16 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/20 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 58/100 done | steps=7 | records=452 | elapsed=1969s
+[env_action] i=0 step=0 global_idx=4/6 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/19 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/21 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 59/100 done | steps=6 | records=458 | elapsed=1995s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/8 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=10/13 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/15 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 60/100 done | steps=6 | records=464 | elapsed=2011s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/16 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 61/100 done | steps=5 | records=469 | elapsed=2032s
+[env_action] i=0 step=0 global_idx=4/6 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 62/100 done | steps=5 | records=474 | elapsed=2051s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=19/20 vp=g17 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=20/23 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=23/26 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=26/30 vp=g24 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=0/32 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 63/100 done | steps=9 | records=483 | elapsed=2104s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/15 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=21/22 vp=g19 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=23/25 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=25/28 vp=g23 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=0/30 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 64/100 done | steps=9 | records=492 | elapsed=2150s
+[env_action] i=0 step=0 global_idx=3/7 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/10 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=11/14 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=11/16 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=0/18 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 65/100 done | steps=5 | records=497 | elapsed=2172s
+[env_action] i=0 step=0 global_idx=2/7 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/10 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=14/16 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=16/19 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/22 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 66/100 done | steps=6 | records=503 | elapsed=2200s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/15 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=21/22 vp=g19 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=23/25 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=25/28 vp=g23 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=0/30 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 67/100 done | steps=9 | records=512 | elapsed=2246s
+[env_action] i=0 step=0 global_idx=3/5 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/10 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=0/12 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 68/100 done | steps=4 | records=516 | elapsed=2256s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/13 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/21 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 69/100 done | steps=7 | records=523 | elapsed=2280s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/22 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 70/100 done | steps=6 | records=529 | elapsed=2306s
+[env_action] i=0 step=0 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/10 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/14 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=18/21 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=21/25 vp=g19 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=25/29 vp=g23 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/32 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 71/100 done | steps=8 | records=537 | elapsed=2355s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=17/19 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=21/22 vp=g19 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/25 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 72/100 done | steps=8 | records=545 | elapsed=2389s
+[env_action] i=0 step=0 global_idx=4/6 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 73/100 done | steps=5 | records=550 | elapsed=2409s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=9/12 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 74/100 done | steps=6 | records=556 | elapsed=2427s
+[env_action] i=0 step=0 global_idx=4/6 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=10/19 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=14/23 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=19/26 vp=g17 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=11/28 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=28/31 vp=g26 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=28/34 vp=g25 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=30/37 vp=g28 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=11 global_idx=37/40 vp=g35 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=12 global_idx=17/43 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=13 global_idx=45/46 vp=g43 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=14 global_idx=48/49 vp=g46 type=ghost no_vp_left=False is_stop=True
+[Oracle] ep 75/100 done | steps=15 | records=571 | elapsed=2556s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/16 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/22 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 76/100 done | steps=6 | records=577 | elapsed=2582s
+[env_action] i=0 step=0 global_idx=5/6 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=11/14 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=14/17 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=7/20 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=20/22 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=24/26 vp=g22 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=28/29 vp=g26 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=29/32 vp=g27 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=0/35 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 77/100 done | steps=10 | records=587 | elapsed=2649s
+[env_action] i=0 step=0 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/10 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/14 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=18/21 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=21/25 vp=g19 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=25/29 vp=g23 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/32 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 78/100 done | steps=8 | records=595 | elapsed=2699s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=17/18 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=20/21 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=22/24 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=24/27 vp=g22 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=26/30 vp=g24 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=31/32 vp=g29 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=0/34 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 79/100 done | steps=11 | records=606 | elapsed=2763s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/15 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=21/22 vp=g19 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=23/25 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/28 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 80/100 done | steps=8 | records=614 | elapsed=2801s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/23 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 81/100 done | steps=7 | records=621 | elapsed=2826s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=17/18 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/20 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 82/100 done | steps=6 | records=627 | elapsed=2852s
+[env_action] i=0 step=0 global_idx=3/7 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/8 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=11/12 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/14 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=15/17 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=19/20 vp=g17 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=20/23 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=0/27 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 83/100 done | steps=9 | records=636 | elapsed=2887s
+[env_action] i=0 step=0 global_idx=2/7 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=11/12 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=18/19 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=19/22 vp=g17 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=12/24 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=15/27 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=17/29 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=23/31 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=0/32 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 84/100 done | steps=11 | records=647 | elapsed=2953s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=8/10 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/11 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=8/11 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=10/15 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=16/17 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=10/18 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=18/20 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=22/23 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=24/26 vp=g22 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=11 global_idx=29/30 vp=g27 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=12 global_idx=31/33 vp=g29 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=13 global_idx=0/34 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 85/100 done | steps=14 | records=661 | elapsed=3019s
+[env_action] i=0 step=0 global_idx=3/5 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/10 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=8/12 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=13/14 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=13/16 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=14/17 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=14/19 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=14/19 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=19/21 vp=g17 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=21/22 vp=g19 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=11 global_idx=19/22 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=12 global_idx=23/24 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=13 global_idx=19/26 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=14 global_idx=27/29 vp=g25 type=ghost no_vp_left=False is_stop=True
+[Oracle] ep 86/100 done | steps=15 | records=676 | elapsed=3076s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/13 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=0/15 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 87/100 done | steps=4 | records=680 | elapsed=3090s
+[env_action] i=0 step=0 global_idx=3/7 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=7/8 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=11/12 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/14 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=14/17 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=17/20 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/23 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 88/100 done | steps=8 | records=688 | elapsed=3118s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/13 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=20/21 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/25 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 89/100 done | steps=8 | records=696 | elapsed=3148s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/13 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=0/18 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 90/100 done | steps=5 | records=701 | elapsed=3168s
+[env_action] i=0 step=0 global_idx=2/5 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=0/17 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 91/100 done | steps=6 | records=707 | elapsed=3184s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/11 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=12/14 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=15/18 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=17/23 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/28 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 92/100 done | steps=8 | records=715 | elapsed=3219s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=11/12 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=15/18 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=18/20 vp=g16 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=24/25 vp=g22 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=0/28 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 93/100 done | steps=9 | records=724 | elapsed=3256s
+[env_action] i=0 step=0 global_idx=3/6 vp=g1 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=12/13 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=19/20 vp=g17 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=20/23 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=23/26 vp=g21 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/30 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 94/100 done | steps=8 | records=732 | elapsed=3299s
+[env_action] i=0 step=0 global_idx=2/5 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=8/9 vp=g6 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/17 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/19 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 95/100 done | steps=7 | records=739 | elapsed=3320s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=5/7 vp=g3 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/10 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/13 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=15/16 vp=g13 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=16/18 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/21 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 96/100 done | steps=7 | records=746 | elapsed=3343s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=14/15 vp=g12 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=17/18 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=20/21 vp=g18 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=22/24 vp=g20 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=24/27 vp=g22 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=8 global_idx=26/30 vp=g24 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=9 global_idx=31/32 vp=g29 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=10 global_idx=0/34 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 97/100 done | steps=11 | records=757 | elapsed=3408s
+[env_action] i=0 step=0 global_idx=4/5 vp=g2 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/8 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=7/10 vp=g5 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=12/15 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=17/18 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=0/22 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 98/100 done | steps=7 | records=764 | elapsed=3433s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/7 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=9/11 vp=g7 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=11/15 vp=g9 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=0/17 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 99/100 done | steps=5 | records=769 | elapsed=3448s
+[env_action] i=0 step=0 global_idx=2/6 vp=g0 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=1 global_idx=6/9 vp=g4 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=2 global_idx=10/12 vp=g8 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=3 global_idx=13/16 vp=g11 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=4 global_idx=17/18 vp=g15 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=5 global_idx=17/20 vp=g14 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=6 global_idx=15/20 vp=g10 type=ghost no_vp_left=False is_stop=False
+[env_action] i=0 step=7 global_idx=0/22 vp=None type=stop no_vp_left=False is_stop=True
+[Oracle] ep 100/100 done | steps=8 | records=777 | elapsed=3487s
+[Oracle] Saved shard 0: 777 records → data/oracle_dataset/val_unseen_k6_n100/shard_0000.pkl
+
+================================================================
+ORACLE DATASET SANITY STATS
+================================================================
+Episodes processed   : 100
+Timesteps (records)  : 777
+Candidate evals      : 4347
+step2_best coverage  : 100.0%  (timesteps with ≥1 step2_best)
+
+Label distribution  (progress_score = step1 + 0.5×step2_best):
+  GOOD   :    710  (16.3%)
+  NEUTRAL:    980  (22.5%)
+  FAIL   :   2657  (61.1%)
+
+Oracle progress gain  (oracle_best_prog - base_model_prog):
+  mean=0.1016  median=0.0000  >0: 46.2%  >0.05: 36.2%
+
+Oracle step1 gain     (oracle_best_s1 - base_model_s1):
+  mean=0.0435  median=0.0000  >0: 32.7%  >0.05: 19.6%
+
+Base model delta_ndtw at step1:
+  mean=-0.0205  >0: 56.1%
+
+Pairwise pairs:  strong=5980  weak=2944  total=8924
+================================================================
+
+Stats → data/oracle_dataset/val_unseen_k6_n100/stats.json
+================================================================
+Job finished at Tue May 12 12:29:16 AM KST 2026

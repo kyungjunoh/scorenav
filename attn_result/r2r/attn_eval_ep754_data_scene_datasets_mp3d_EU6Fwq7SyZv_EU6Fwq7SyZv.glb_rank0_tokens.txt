@@ -1,0 +1,16 @@
+episode_id: 754
+scene_id: data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁walk ▁across ▁living ▁room ▁behind ▁cou ch , ▁turn ▁left ▁at ▁cou ch , ▁Walk ▁directly ▁across ▁the ▁living ▁room , ▁stop ▁at ▁stair s . </s>
+
+[detokenized]
+walk across living room behind couch, turn left at couch, Walk directly across the living room, stop at stairs.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	10	behind:0.205902 stairs.:0.128387 walk:0.107248 across:0.090648 at:0.068625 turn:0.057561 couch,:0.050020 directly:0.049477 couch,:0.046599 room,:0.045115
+2	11	directly:0.177622 couch,:0.123742 behind:0.106272 across:0.085941 living:0.075898 couch,:0.075063 turn:0.067709 stairs.:0.064889 left:0.056870 the:0.038360
+3	13	living:0.141018 directly:0.138589 across:0.097938 couch,:0.091089 left:0.078774 walk:0.076462 behind:0.067551 turn:0.066724 stairs.:0.063062 couch,:0.062473

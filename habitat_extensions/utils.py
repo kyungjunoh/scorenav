@@ -550,6 +550,7 @@ def colorize_draw_agent_and_fit_to_height(
     info: Dict[str, Any], 
     output_height: int,
     vis_info: Dict,
+    hide_goal: bool = False,
 ):
     r"""Given the output of the TopDownMap measure, colorizes the map, draws the agent,
     and fits to a desired output height
@@ -567,6 +568,67 @@ def colorize_draw_agent_and_fit_to_height(
 
     top_down_map = deepcopy(info["map"])
 
+    # Optionally hide goal/target markers (e.g., for no-GT videos)
+    # The underlying top-down map uses integer indicators before colorization.
+    if hide_goal and isinstance(top_down_map, np.ndarray) and top_down_map.ndim == 2:
+        try:
+            top_down_map[top_down_map == maps.MAP_TARGET_POINT_INDICATOR] = maps.MAP_VALID_POINT
+            top_down_map[top_down_map == maps.MAP_TARGET_BOUNDING_BOX] = maps.MAP_VALID_POINT
+        except Exception:
+            pass
+    if vis_info and 'gt_path' in vis_info and vis_info['gt_path'] is not None:
+        try:
+            gt_path = vis_info['gt_path']
+            meters_per_px = info["meters_per_px"]
+            bounds = info["bounds"]
+
+            # [수정] bounds가 딕셔너리인지 리스트인지 확인하여 min_x, min_z 추출
+            min_x, min_z = 0.0, 0.0
+            
+            if isinstance(bounds, dict):
+                # 딕셔너리인 경우: 'lower' 또는 'min' 키 확인
+                if 'lower' in bounds:
+                    min_x = bounds['lower'][0]
+                    min_z = bounds['lower'][2]
+                elif 'min' in bounds:
+                    min_x = bounds['min'][0]
+                    min_z = bounds['min'][2]
+                else:
+                    # 키를 모를 경우 디버깅용 출력
+                    print(f"[DEBUG] Unknown bounds keys: {bounds.keys()}")
+                    # 임시로 첫 번째 값을 사용 (에러 방지)
+                    first_val = list(bounds.values())[0]
+                    min_x = first_val[0]
+                    min_z = first_val[2]
+            else:
+                # 리스트나 튜플인 경우 (기존 방식)
+                min_x = bounds[0]
+                min_z = bounds[2]
+
+            path_pixels = []
+            for loc in gt_path:
+                # 좌표 변환: (x, z) 사용
+                px = (loc[0] - min_x) / meters_per_px
+                py = (loc[2] - min_z) / meters_per_px
+                path_pixels.append([int(px), int(py)])
+
+            # cv2.polylines를 위해 int32 numpy 배열로 변환
+            # shape: (N, 1, 2) 혹은 (N, 2) -> polylines는 [pts] 리스트로 받음
+            pts = np.array(path_pixels, dtype=np.int32)
+            
+            # 점이 2개 이상이어야 선을 그릴 수 있음
+            if len(pts) > 1:
+                # pts.reshape((-1, 1, 2)) # 필요시 reshape (보통 (N, 2)도 작동함)
+                cv2.polylines(top_down_map, [pts], isClosed=False, color=(255, 0, 0), thickness=2)
+
+        except Exception as e:
+            # 에러 발생 시 원인과 bounds의 실제 값을 출력해서 디버깅
+            print(f"Error drawing GT path: {e}")
+            if 'bounds' in locals():
+                print(f"DEBUG: bounds content: {bounds}")
+            import traceback
+            traceback.print_exc()
+
     if vis_info is not None:
         if 'nodes' in vis_info:
             for p in vis_info['nodes']:
@@ -582,12 +644,42 @@ def colorize_draw_agent_and_fit_to_height(
     top_down_map = maps.colorize_topdown_map(
         top_down_map, info["fog_of_war_mask"]
     )
+    if vis_info is not None and 'collisions' in vis_info:
+        for item in vis_info['collisions']:
+            try:
+                # [수정] 데이터가 (좌표, 타입) 형태인지 확인하고 분리
+                if isinstance(item, (list, tuple)) and len(item) == 2 and isinstance(item[1], str):
+                    p, col_type = item
+                else:
+                    # 예전 방식 데이터(좌표만 있는 경우) 호환성 유지
+                    p, col_type = item, "collision"
+
+                # 좌표 변환
+                point_2d = np.array([p[0], p[2]])
+                
+                # [수정] 타입에 따른 색상 설정
+                if col_type == "sliding":
+                    color = [148, 0, 211] # 보라색 (DarkViolet)
+                else:
+                    color = [0, 0, 0]     # 검은색 (기존 Collision)
+
+                # 점 찍기
+                maps.draw_waypoint(
+                    top_down_map, 
+                    point_2d, 
+                    info["meters_per_px"], 
+                    info["bounds"], 
+                    color 
+                )
+            except Exception:
+                pass
+    
     map_agent_pos = info["agent_map_coord"]
     top_down_map = habitat_maps.draw_agent(
         image=top_down_map,
         agent_center_coord=map_agent_pos,
         agent_rotation=info["agent_angle"],
-        agent_radius_px=min(top_down_map.shape[0:2]) // 32,
+        agent_radius_px=min(top_down_map.shape[0:2]) // 64,
     )
 
     if top_down_map.shape[0] > top_down_map.shape[1]:
@@ -664,8 +756,11 @@ def planner_video_frame(
     frame = cv2.copyMakeBorder(frame, 2,2,2,2, cv2.BORDER_CONSTANT, value=(0,0,0))
     frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
     # frame = append_text_to_image(frame, observations["instruction"]["text"])
+    topdown_only = cv2.cvtColor(top_down_map.copy(), cv2.COLOR_RGB2BGR)
 
-    return frame
+    return frame, topdown_only
+
+# utils.py
 
 def navigator_video_frame(
     observations,
@@ -673,41 +768,122 @@ def navigator_video_frame(
     vis_info=None,
     map_k="top_down_map_vlnce",
 ):
-    # rgb = {k: v for k, v in observations.items() if k.startswith("rgb")}
-    # rgb["rgb_0"] = rgb["rgb"]
-    # del rgb["rgb"]
-    # rgb = [
-    #     f[1]
-    #     for f in sorted(rgb.items(), key=lambda f: int(f[0].split("_")[1]))
-    # ]
-
-    # rgb = [
-    #     add_id_on_img(rgb[i][:, 80 : (rgb[i].shape[1] - 80), :], str(i))
-    #     for i in range(len(rgb))
-    # ][::-1]
-    # rgb = np.concatenate(rgb[6:] + rgb[:6], axis=1).astype(np.uint8)
-    # new_height = int((frame_width / rgb.shape[1]) * rgb.shape[0])
-    # rgb = cv2.resize(
-    #     rgb,
-    #     (frame_width, new_height),
-    #     interpolation=cv2.INTER_CUBIC,
-    # )
+    # 큐브맵에서 파노라마(Equirectangular) 변환
     cube = {uuid: observations.pop(uuid) for uuid in UUIDS_EQ}
     cube = {k: torch.from_numpy(v).unsqueeze(0) for k,v in cube.items()}
     eq = CUBE2EQ(cube)
-    rgb = eq['rgbback'][0].numpy().copy()
+    
+    # [중요] 여기서 파노라마 이미지를 복사해둡니다.
+    rgb_pano = eq['rgbback'][0].numpy().copy()
 
+    # Top-down map 생성 (GT path 포함)
     top_down_map = colorize_draw_agent_and_fit_to_height(
         info[map_k], 
-        rgb.shape[0], 
+        rgb_pano.shape[0], 
         vis_info,
     )
-    frame = np.concatenate([rgb, top_down_map], axis=1)
+
+    # Top-down map 생성 (GT path 제외)
+    vis_info_no_gt = {k: v for k, v in vis_info.items() if k != 'gt_path'} if vis_info else vis_info
+    top_down_map_no_gt = colorize_draw_agent_and_fit_to_height(
+        info[map_k],
+        rgb_pano.shape[0],
+        vis_info_no_gt,
+        hide_goal=True,
+    )
+
+    # Top-down map 생성 (GT path + stop 위치 제외)
+    # stop 위치는 보통 vis_info['predict_ghost']로 그려짐
+    if vis_info:
+        vis_info_no_gt_nostop = {
+            k: v
+            for k, v in vis_info.items()
+            if k not in ("gt_path", "predict_ghost")
+        }
+    else:
+        vis_info_no_gt_nostop = vis_info
+    top_down_map_no_gt_nostop = colorize_draw_agent_and_fit_to_height(
+        info[map_k],
+        rgb_pano.shape[0],
+        vis_info_no_gt_nostop,
+        hide_goal=True,
+    )
+    
+    # 기존: 프레임 합치기 및 텍스트 추가
     text = observations["instruction"]["text"]
-    # print(observations["instruction"]["text"])
+    frame = np.concatenate([rgb_pano, top_down_map], axis=1)
     frame = append_text_to_image(frame, text)
 
-    return frame
+    # GT path 없는 프레임 (top-down map 부분만 다름)
+    frame_no_gt = np.concatenate([rgb_pano.copy(), top_down_map_no_gt], axis=1)
+    frame_no_gt = append_text_to_image(frame_no_gt, text)
+
+    # GT path + stop 위치 없는 프레임
+    frame_no_gt_nostop = np.concatenate([rgb_pano.copy(), top_down_map_no_gt_nostop], axis=1)
+    frame_no_gt_nostop = append_text_to_image(frame_no_gt_nostop, text)
+
+    # 방향 화살표 + 텍스트: vis_info에 target_ang 또는 is_stop이 있으면 오버레이
+    # if vis_info is not None and ('target_ang' in vis_info or vis_info.get('is_stop', False)):
+    #     is_stop = vis_info.get('is_stop', False)
+    #     target_ang = vis_info.get('target_ang', None)
+    #     if target_ang is not None and target_ang > np.pi:
+    #         target_ang -= 2 * np.pi
+
+    #     # 텍스트 레이블 결정
+    #     if is_stop:
+    #         label, text_color = 'STOP', (0, 0, 255)
+    #     elif target_ang is not None:
+    #         ang_deg = abs(np.degrees(target_ang))
+    #         if ang_deg < 5:
+    #             label, text_color = 'FORWARD', (0, 255, 80)
+    #         elif target_ang > 0:
+    #             label, text_color = f'TURN LEFT {int(round(ang_deg))}deg', (0, 200, 255)
+    #         else:
+    #             label, text_color = f'TURN RIGHT {int(round(ang_deg))}deg', (0, 200, 255)
+    #     else:
+    #         label, text_color = None, None
+
+    #     def _draw_overlay(img):
+    #         h_img, w_img = img.shape[:2]
+    #         font = cv2.FONT_HERSHEY_SIMPLEX
+    #         font_scale = max(0.5, w_img / 640.0)
+    #         thick = max(1, int(font_scale * 2))
+
+    #         # 화살표 (STOP이 아닐 때만)
+    #         if not is_stop and target_ang is not None:
+    #             cx = w_img // 2
+    #             cy = int(h_img * 0.82)
+    #             arrow_len = min(w_img, h_img) // 10
+    #             dx = int(-arrow_len * np.sin(target_ang))
+    #             dy = int(-arrow_len * np.cos(target_ang))
+    #             cv2.arrowedLine(img, (cx, cy), (cx + dx, cy + dy),
+    #                             color=(0, 0, 0), thickness=7, tipLength=0.35, line_type=cv2.LINE_AA)
+    #             cv2.arrowedLine(img, (cx, cy), (cx + dx, cy + dy),
+    #                             color=(0, 255, 80), thickness=4, tipLength=0.35, line_type=cv2.LINE_AA)
+
+    #         # 텍스트
+    #         if label is not None:
+    #             (tw, th), _ = cv2.getTextSize(label, font, font_scale, thick)
+    #             tx, ty = (w_img - tw) // 2, int(h_img * 0.10) + th
+    #             cv2.putText(img, label, (tx + 2, ty + 2), font, font_scale,
+    #                         (0, 0, 0), thick + 2, cv2.LINE_AA)
+    #             cv2.putText(img, label, (tx, ty), font, font_scale,
+    #                         text_color, thick, cv2.LINE_AA)
+
+        # # frame (video_frames용): 파노라마 영역에만 오버레이
+        # _draw_overlay(frame[:, :rgb_pano.shape[1]])
+        # # rgb_pano (pano_frames용)에도 동일하게 오버레이
+        # _draw_overlay(rgb_pano)
+        # # frame_no_gt (no_gt_video_frames용): 파노라마 영역에 동일한 오버레이
+        # _draw_overlay(frame_no_gt[:, :rgb_pano.shape[1]])
+        # # frame_no_gt_nostop: 파노라마 영역에 동일한 오버레이
+        # _draw_overlay(frame_no_gt_nostop[:, :rgb_pano.shape[1]])
+
+    # 수정: frame(기존 영상용), rgb_pano(파노라마 영상용), frame_no_gt(GT path 없는 영상용) 세 개를 반환
+    # 만약 저장된 영상의 색상이 이상하다면(파란색 계열), 아래 주석을 해제하여 BGR로 변환하세요.
+    # rgb_pano = cv2.cvtColor(rgb_pano, cv2.COLOR_RGB2BGR)
+    
+    return frame, rgb_pano, frame_no_gt, frame_no_gt_nostop
 
 
 def generate_video(

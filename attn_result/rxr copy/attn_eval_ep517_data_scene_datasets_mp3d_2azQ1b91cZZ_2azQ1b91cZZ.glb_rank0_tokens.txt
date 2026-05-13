@@ -1,0 +1,38 @@
+episode_id: 517
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 12645
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁begin ▁fac ing ▁a ▁door ▁with ▁a ▁ar ch way ▁next ▁to ▁it , ▁go ▁through ▁that ▁ar ch ▁way , ▁not ▁the ▁one ▁on ▁the ▁right , ▁go ▁into ▁the ▁foyer , ▁and ▁go ▁up ▁the ▁stair s , ▁once ▁you ▁get ▁to ▁the ▁top ▁of ▁the ▁stair s ▁go ▁down ▁the ▁walk way , ▁just ▁keep ▁going ▁forward , ▁once ▁you ▁get ▁to ▁the ▁end ▁of ▁the ▁walk way , ▁you ▁will ▁enter ▁a ▁bedroom , ▁go ▁to ▁the ▁left ▁of ▁the ▁bed , ▁there ▁will ▁be ▁an ▁ar ch way ▁to ▁the ▁left ▁of ▁the ▁bed , ▁go ▁through ▁it , ▁once ▁you ▁go ▁through ▁that ▁ar ch way , ▁go ▁through ▁the ▁ar ch way ▁that ' s ▁on ▁the ▁left , ▁it ▁will ▁be ▁a ▁bathroom , ▁and ▁just ▁take ▁one ▁step ▁towards ▁the ▁left ▁side ▁of ▁the ▁bath tub , ▁towards ▁the ▁sto ol , ▁you ▁are ▁done . </s>
+
+[detokenized]
+You begin facing a door with a archway next to it, go through that arch way, not the one on the right, go into the foyer, and go up the stairs, once you get to the top of the stairs go down the walkway, just keep going forward, once you get to the end of the walkway, you will enter a bedroom, go to the left of the bed, there will be an archway to the left of the bed, go through it, once you go through that archway, go through the archway that's on the left, it will be a bathroom, and just take one step towards the left side of the bathtub, towards the stool, you are done.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	go:0.421495 next:0.066466 you:0.051237 bathtub,:0.026196 stool,:0.021267 done.:0.017918 are:0.015708 stairs:0.014662 get:0.012451 top:0.012147
+1	10	go:0.371154 right,:0.106117 bathtub,:0.081046 stairs:0.030399 stool,:0.028545 you:0.026642 stairs,:0.025707 the:0.024109 to:0.023485 get:0.023222
+2	11	right,:0.219142 go:0.129700 and:0.106275 of:0.056885 bathtub,:0.051198 the:0.037127 stairs,:0.032989 you:0.028498 to:0.026611 stool,:0.022825
+3	16	right,:0.285963 go:0.103684 and:0.089740 bathtub,:0.060057 of:0.055793 stool,:0.036191 the:0.035531 to:0.034583 get:0.028519 you:0.016478
+4	20	go:0.228621 and:0.161980 right,:0.091365 bathtub,:0.070040 of:0.051041 get:0.034689 stairs,:0.032889 the:0.030087 to:0.029236 stool,:0.028165
+5	22	stairs,:0.117402 and:0.115285 next:0.072081 once:0.067855 go:0.062903 the:0.048630 up:0.032796 stairs:0.030579 bathtub,:0.021780 bathroom,:0.016392
+6	27	stairs,:0.267057 go:0.050588 next:0.046391 up:0.044761 the:0.038822 bathtub,:0.032087 archway:0.022932 and:0.021857 walkway,:0.020872 stool,:0.019404
+7	30	stairs,:0.311091 up:0.062153 go:0.046848 the:0.044778 arch:0.039074 archway:0.027278 next:0.025696 into:0.022867 bathtub,:0.019180 walkway,:0.017482
+8	34	go:0.157938 stairs,:0.073543 stairs:0.039624 arch:0.035977 up:0.033986 archway:0.033373 go:0.032533 the:0.026287 way,:0.020327 get:0.020142
+9	38	stairs:0.179116 the:0.074999 stairs,:0.050280 the:0.042709 of:0.041734 top:0.036764 the:0.032611 archway:0.029247 get:0.023944 to:0.022036
+10	40	of:0.131817 the:0.126230 stairs:0.091796 to:0.076459 get:0.056919 the:0.054825 top:0.050429 walkway,:0.033075 once:0.029557 once:0.026053
+11	43	go:0.412860 keep:0.039315 down:0.031609 of:0.027409 bathroom,:0.023056 bathtub,:0.022179 walkway,:0.021984 forward,:0.019558 get:0.017577 going:0.016104
+12	44	go:0.257304 walkway,:0.098373 of:0.062942 keep:0.061210 top:0.040653 forward,:0.033111 down:0.028099 to:0.023466 get:0.019195 the:0.015683
+13	46	go:0.235896 walkway,:0.065227 end:0.041933 of:0.038033 once:0.034960 keep:0.032150 the:0.024070 forward,:0.022721 going:0.022525 of:0.021017
+14	48	go:0.158797 down:0.115490 walkway,:0.051877 walkway,:0.047852 the:0.038494 end:0.033837 just:0.033567 keep:0.031397 of:0.020595 forward,:0.020009
+15	49	go:0.157041 down:0.134653 walkway,:0.050976 keep:0.048443 the:0.040606 forward,:0.031848 bed,:0.031416 end:0.023692 walkway,:0.023153 bathtub,:0.022567
+16	50	down:0.221423 go:0.173855 the:0.060351 bathtub,:0.036208 walkway,:0.034001 bed,:0.030797 bedroom,:0.030270 bathroom,:0.023897 bed,:0.020202 a:0.015638
+17	51	keep:0.111365 forward,:0.107846 once:0.058887 archway:0.057584 going:0.047660 walkway,:0.042448 once:0.030961 arch:0.028731 way,:0.027300 bedroom,:0.025723
+18	54	down:0.156601 going:0.116222 forward,:0.078854 walkway,:0.062041 the:0.039373 just:0.038687 bathtub,:0.031224 walkway,:0.026365 archway:0.023606 foyer,:0.021831
+19	57	walkway,:0.118264 end:0.083633 once:0.073617 walkway,:0.064285 of:0.063369 the:0.052711 bathtub,:0.038272 down:0.034833 the:0.033136 forward,:0.029229
+20	61	walkway,:0.203750 the:0.118342 bathtub,:0.096700 of:0.083115 left,:0.050469 forward,:0.044472 walkway,:0.028011 bedroom,:0.027836 going:0.020304 bed,:0.019731
+21	64	walkway,:0.251520 bathtub,:0.140623 of:0.062055 forward,:0.061459 left:0.048224 the:0.034419 left,:0.032706 left:0.028416 going:0.024468 the:0.023232
+22	65	once:0.148251 walkway,:0.109005 bathtub,:0.098634 of:0.039000 end:0.036964 you:0.035437 bedroom,:0.030055 bed,:0.030007 a:0.026744 left:0.026286
+23	68	a:0.264174 bedroom,:0.109870 bathtub,:0.079262 left:0.062067 will:0.046835 enter:0.034614 the:0.024212 left:0.020372 bed,:0.019625 archway:0.019568
+24	71	left:0.228240 the:0.139339 to:0.109844 left:0.086260 go:0.053782 bathtub,:0.045377 left,:0.020707 bathroom,:0.019437 archway:0.019052 to:0.016123

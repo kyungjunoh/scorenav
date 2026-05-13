@@ -910,6 +910,279 @@ class RLTrainer(BaseVLNCETrainer):
             txt_masks=all_txt_masks,
         )
 
+        # Optional: dump per-step instruction attention maps (rank0 only).
+        # NOTE: GRPO uses this sampling loop during training, so enable dump here.
+        dump_instr_attn = bool(getattr(self.config.MODEL, "DUMP_INSTR_ATTN", False)) and self.local_rank < 1
+        attn_dir = None
+        attn_states = None
+        if dump_instr_attn:
+            base_attn_dir = str(
+                getattr(
+                    self.config.MODEL,
+                    "INSTR_ATTN_DIR",
+                    "/data/kyungjun/VLN/ETPNav/attn_dump",
+                )
+            )
+            task_tag = str(getattr(self.config.MODEL, "task_type", "unknown"))
+            attn_dir = os.path.join(base_attn_dir, task_tag)
+            os.makedirs(attn_dir, exist_ok=True)
+
+            def _detokenize_fallback(tokens: List[str]) -> str:
+                if any("▁" in t for t in tokens):
+                    s = "".join([t.replace("▁", " ") for t in tokens])
+                    return " ".join(s.split())
+                out = []
+                for tok in tokens:
+                    if len(out) == 0:
+                        out.append(tok)
+                        continue
+                    if tok.startswith("##"):
+                        out[-1] = out[-1] + tok[2:]
+                    else:
+                        out.append(tok)
+                return " ".join(out)
+
+            def _build_merge_groups(tokens_masked: List[str], special_tokens=None):
+                special = set(special_tokens) if special_tokens is not None else set()
+                if len(special) == 0:
+                    special = {
+                        "[PAD]",
+                        "[CLS]",
+                        "[SEP]",
+                        "<pad>",
+                        "<s>",
+                        "</s>",
+                        "<unk>",
+                        "<mask>",
+                    }
+
+                is_wordpiece = any(t.startswith("##") for t in tokens_masked)
+                is_sentencepiece = (not is_wordpiece) and any("▁" in t for t in tokens_masked)
+
+                merged_tokens = []
+                groups = []
+                for j, tok in enumerate(tokens_masked):
+                    if tok in special:
+                        continue
+
+                    if is_wordpiece:
+                        if tok.startswith("##") and len(merged_tokens) > 0:
+                            merged_tokens[-1] = merged_tokens[-1] + tok[2:]
+                            groups[-1].append(j)
+                        else:
+                            merged_tokens.append(tok)
+                            groups.append([j])
+                    elif is_sentencepiece:
+                        if tok.startswith("▁") or len(merged_tokens) == 0:
+                            clean = tok[1:] if tok.startswith("▁") else tok
+                            merged_tokens.append(clean)
+                            groups.append([j])
+                        else:
+                            merged_tokens[-1] = merged_tokens[-1] + tok
+                            groups[-1].append(j)
+                    else:
+                        merged_tokens.append(tok)
+                        groups.append([j])
+
+                merged_tokens = [t if t != "" else "_" for t in merged_tokens]
+                return merged_tokens, groups
+
+            def _cross_attn_token_weights(cross_attn_scores, env_idx: int, query_idx: int) -> torch.Tensor:
+                if cross_attn_scores is None:
+                    return torch.empty(0)
+
+                def _one(scores: torch.Tensor) -> torch.Tensor:
+                    s = scores
+                    if s.dim() == 4:
+                        s = s[int(env_idx)]
+                    probs = torch.softmax(s, dim=-1)
+                    if probs.dim() == 3 and 0 <= int(query_idx) < int(probs.shape[1]):
+                        return probs[:, int(query_idx), :].mean(dim=0)
+                    return probs.mean(dim=(0, 1))
+
+                if isinstance(cross_attn_scores, (list, tuple)):
+                    per_layer = [_one(x) for x in cross_attn_scores if x is not None]
+                    if len(per_layer) == 0:
+                        return torch.empty(0)
+                    return torch.stack(per_layer, dim=0).mean(dim=0)
+
+                return _one(cross_attn_scores)
+
+            def _finalize_attn_state(state: dict):
+                if state is None or len(state.get("rows", [])) == 0:
+                    return
+                import warnings
+                import matplotlib
+
+                matplotlib.use("Agg")
+                import matplotlib.pyplot as plt
+
+                # RxR can include multilingual tokens; if the current font lacks glyphs
+                # matplotlib emits very noisy RuntimeWarnings. Suppress them.
+                warnings.filterwarnings(
+                    "ignore",
+                    message=r"Glyph .* missing from current font.*",
+                    category=RuntimeWarning,
+                )
+                try:
+                    matplotlib.rcParams["font.family"] = ["DejaVu Sans"]
+                except Exception:
+                    pass
+
+                rows = np.stack(state["rows"], axis=0)
+                tokens = state["merged_tokens"]
+
+                fig_w = max(10, min(30, 0.35 * max(1, len(tokens))))
+                fig_h = max(6, min(20, 0.25 * max(1, rows.shape[0])))
+                fig, ax = plt.subplots(1, 1, figsize=(fig_w, fig_h))
+                im = ax.imshow(rows, aspect="auto", cmap="viridis")
+                ax.set_ylabel("Step")
+                ax.set_xlabel("Token")
+                ax.set_title(state.get("title", "instruction attention"))
+                fig.colorbar(im, ax=ax, fraction=0.02, pad=0.01)
+
+                x_stride = max(1, int(math.ceil(len(tokens) / 200)))
+                x_pos = list(range(0, len(tokens), x_stride))
+                ax.set_xticks(x_pos)
+                ax.set_xticklabels(
+                    [tokens[j] for j in x_pos],
+                    rotation=0,
+                    fontsize=7,
+                    ha="center",
+                )
+
+                y_stride = max(1, int(math.ceil(rows.shape[0] / 50)))
+                y_pos = list(range(0, rows.shape[0], y_stride))
+                ax.set_yticks(y_pos)
+                ax.set_yticklabels([str(state["steps"][j]) for j in y_pos], fontsize=8)
+
+                fig.tight_layout()
+                fig.savefig(state["heatmap_path"], dpi=200)
+                plt.close(fig)
+
+            tokenizer_path = str(
+                getattr(
+                    self.config.MODEL,
+                    "TOKENIZER_PATH",
+                    "/data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base",
+                )
+            )
+            if (not hasattr(self, "_attn_tokenizer")) or getattr(self, "_attn_tokenizer_path", None) != tokenizer_path:
+                self._attn_tokenizer = None
+                self._attn_tokenizer_backend = None
+                try:
+                    from transformers import AutoTokenizer
+
+                    self._attn_tokenizer = AutoTokenizer.from_pretrained(
+                        tokenizer_path, use_fast=True, local_files_only=True
+                    )
+                    self._attn_tokenizer_backend = "transformers"
+                except Exception:
+                    try:
+                        import sentencepiece as spm
+
+                        sp = spm.SentencePieceProcessor()
+                        sp.Load(os.path.join(tokenizer_path, "sentencepiece.bpe.model"))
+                        self._attn_tokenizer = sp
+                        self._attn_tokenizer_backend = "sentencepiece"
+                    except Exception as e:
+                        logger.warning(
+                            f"[attn_dump] failed to load tokenizer from {tokenizer_path}: {e}"
+                        )
+                self._attn_tokenizer_path = tokenizer_path
+
+            tokenizer = getattr(self, "_attn_tokenizer", None)
+            tokenizer_backend = getattr(self, "_attn_tokenizer_backend", None)
+            if tokenizer_backend == "transformers" and tokenizer is not None:
+                try:
+                    special_tokens = set(tokenizer.all_special_tokens)
+                except Exception:
+                    special_tokens = set()
+            elif tokenizer_backend == "sentencepiece" and tokenizer is not None:
+                special_tokens = {"<pad>", "<s>", "</s>", "<unk>", "<mask>"}
+            else:
+                special_tokens = set()
+
+            curr_eps = self.envs.current_episodes()
+            attn_states = []
+            for i in range(self.envs.num_envs):
+                ep = curr_eps[i]
+                ep_id = getattr(ep, "episode_id", "unknown_ep")
+                scene_id = getattr(ep, "scene_id", "unknown_scene")
+                scene_id_safe = str(scene_id).replace("/", "_")
+                inst_obj = getattr(ep, "instruction", None)
+                inst_id = getattr(inst_obj, "instruction_id", None) if inst_obj is not None else None
+
+                ids_1d = all_txt_ids[i].detach().long().cpu().tolist()
+                masks_1d = all_txt_masks[i].detach().long().cpu().tolist()
+
+                if tokenizer_backend == "transformers" and tokenizer is not None:
+                    tokens_all = tokenizer.convert_ids_to_tokens(ids_1d)
+                elif tokenizer_backend == "sentencepiece" and tokenizer is not None:
+                    tokens_all = [tokenizer.IdToPiece(int(t)) for t in ids_1d]
+                else:
+                    tokens_all = [f"<id:{int(t)}>" for t in ids_1d]
+
+                mask_idx = [j for j, m in enumerate(masks_1d) if int(m) == 1]
+                tokens_masked = [tokens_all[j] for j in mask_idx]
+
+                if tokenizer_backend == "transformers" and tokenizer is not None:
+                    detok = tokenizer.convert_tokens_to_string(
+                        [t for t in tokens_masked if t not in special_tokens]
+                    )
+                elif tokenizer_backend == "sentencepiece" and tokenizer is not None:
+                    detok = tokenizer.DecodePieces(
+                        [t for t in tokens_masked if t not in special_tokens]
+                    )
+                else:
+                    detok = _detokenize_fallback([t for t in tokens_masked if t not in special_tokens])
+
+                merged_tokens, merge_groups = _build_merge_groups(tokens_masked, special_tokens=special_tokens)
+
+                tokens_path = os.path.join(
+                    attn_dir,
+                    f"attn_grpo_{mode}_ep{ep_id}_{scene_id_safe}_rank{self.local_rank}_tokens.txt",
+                )
+                heatmap_path = os.path.join(
+                    attn_dir,
+                    f"attn_grpo_{mode}_ep{ep_id}_{scene_id_safe}_rank{self.local_rank}_heatmap.png",
+                )
+
+                try:
+                    with open(tokens_path, "w") as f:
+                        f.write(f"episode_id: {ep_id}\n")
+                        f.write(f"scene_id: {scene_id}\n")
+                        f.write(f"instruction_id: {inst_id}\n")
+                        f.write(f"tokenizer_path: {tokenizer_path}\n")
+                        f.write(f"tokenizer_backend: {tokenizer_backend}\n")
+                        f.write("\n[tokens_masked]\n")
+                        f.write(" ".join(tokens_masked) + "\n")
+                        f.write("\n[detokenized]\n")
+                        f.write(detok + "\n")
+                        f.write("\n[action_cross_attn_per_step]  # step\taction_idx\ttop_tokens (token:weight)\n")
+                except Exception as e:
+                    logger.warning(f"[attn_dump] failed to write tokens txt: {e}")
+
+                attn_states.append(
+                    {
+                        "episode_id": ep_id,
+                        "scene_id": scene_id,
+                        "instruction_id": inst_id,
+                        "mask_idx": mask_idx,
+                        "tokens_masked": tokens_masked,
+                        "merged_tokens": merged_tokens,
+                        "merge_groups": merge_groups,
+                        "tokens_path": tokens_path,
+                        "heatmap_path": heatmap_path,
+                        "rows": [],
+                        "steps": [],
+                        "actions": [],
+                        "title": f"ep{ep_id} {scene_id_safe}",
+                        "finalize": _finalize_attn_state,
+                        "cross_token_weights": _cross_attn_token_weights,
+                    }
+                )
+
         data_this_sample = {
             "reward": [None] * self.envs.num_envs,
             "data_buffer": [],
@@ -987,6 +1260,7 @@ class RLTrainer(BaseVLNCETrainer):
             nav_inputs_for_gpu = nav_inputs.copy()
             nav_inputs_for_gpu['txt_embeds'] = txt_embeds
             nav_inputs_for_gpu['txt_masks'] = txt_masks
+            nav_inputs_for_gpu['return_attentions'] = dump_instr_attn
 
             nav_inputs_copy_for_cpu = self.copy_nav_inputs_dict(nav_inputs)
             nav_outs = self.policy.net(**nav_inputs_for_gpu)
@@ -1000,6 +1274,41 @@ class RLTrainer(BaseVLNCETrainer):
             c = torch.distributions.Categorical(nav_probs)
             a_t = c.sample().detach()
             cpu_a_t = a_t.cpu().numpy()
+
+            if dump_instr_attn and (attn_states is not None):
+                try:
+                    cross_scores = nav_outs.get('cross_attn_scores', None)
+                    if cross_scores is not None:
+                        for i in range(min(self.envs.num_envs, len(attn_states))):
+                            state = attn_states[i]
+                            action_idx = int(a_t[i].item()) if a_t.numel() > 0 else -1
+                            tok_w = state["cross_token_weights"](cross_scores, env_idx=i, query_idx=action_idx)
+                            mask_idx = state.get("mask_idx", [])
+                            if tok_w.numel() == 0 or len(mask_idx) == 0:
+                                continue
+
+                            masked_w = tok_w[mask_idx].detach().float().cpu().numpy()
+                            groups = state.get("merge_groups", [])
+                            if len(groups) == 0:
+                                continue
+                            merged_w = np.array([masked_w[g].sum() for g in groups], dtype=np.float32)
+                            s = float(merged_w.sum())
+                            if s > 0:
+                                merged_w = merged_w / s
+
+                            state["rows"].append(merged_w)
+                            state["steps"].append(int(stepk))
+                            state["actions"].append(int(action_idx))
+
+                            merged_tokens = state.get("merged_tokens", [])
+                            k = min(10, len(merged_w))
+                            if k > 0 and len(merged_tokens) == len(merged_w):
+                                top_idx = np.argsort(-merged_w)[:k]
+                                top_parts = [f"{merged_tokens[j]}:{float(merged_w[j]):.6f}" for j in top_idx]
+                                with open(state["tokens_path"], "a") as f:
+                                    f.write(f"{stepk}\t{action_idx}\t" + " ".join(top_parts) + "\n")
+                except Exception as e:
+                    logger.warning(f"[attn_dump] failed to record per-step attention: {e}")
 
             # ------------------- start store data ------------------- 
             data_this_stepk = {}
@@ -1129,6 +1438,13 @@ class RLTrainer(BaseVLNCETrainer):
             if sum(dones) > 0:
                 for i in reversed(list(range(self.envs.num_envs))):
                     if dones[i]:
+                        if dump_instr_attn and (attn_states is not None):
+                            try:
+                                attn_states[i]["finalize"](attn_states[i])
+                            except Exception as e:
+                                logger.warning(f"[attn_dump] failed to finalize heatmap: {e}")
+                            attn_states.pop(i)
+
                         stopped_env_index = not_done_index.pop(i)
                         self.envs.pause_at(i)
                         observations.pop(i)
@@ -1147,4 +1463,12 @@ class RLTrainer(BaseVLNCETrainer):
                                                                          max_length=instr_max_len, pad_id=instr_pad_id, task_type=task_type)
             batch = batch_obs(observations, self.device)
             batch = apply_obs_transforms_batch(batch, self.obs_transforms)
+
+        if dump_instr_attn and (attn_states is not None):
+            for state in attn_states:
+                try:
+                    state["finalize"](state)
+                except Exception as e:
+                    logger.warning(f"[attn_dump] failed to finalize heatmap (end of rollout): {e}")
+
         return data_this_sample

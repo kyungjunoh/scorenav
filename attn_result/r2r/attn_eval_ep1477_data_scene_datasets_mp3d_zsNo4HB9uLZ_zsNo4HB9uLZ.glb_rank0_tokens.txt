@@ -1,0 +1,16 @@
+episode_id: 1477
+scene_id: data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁With ▁the ▁window ▁behind ▁you , ▁walk ▁straight ▁past ▁the ▁table ▁and ▁kitchen ▁area ▁and ▁through ▁the ▁door way . ▁Keep ▁going ▁until ▁you ▁get ▁to ▁a ▁separate ▁sitting ▁room ▁on ▁the ▁left ▁with ▁blue ▁wall s ▁and ▁white ▁cou ches . ▁Walk ▁into ▁the ▁room ▁and ▁stop ▁once ▁you ▁step ▁on ▁the ▁carpet . </s>
+
+[detokenized]
+With the window behind you, walk straight past the table and kitchen area and through the doorway. Keep going until you get to a separate sitting room on the left with blue walls and white couches. Walk into the room and stop once you step on the carpet.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	8	past:0.237169 once:0.058084 the:0.047198 and:0.047053 with:0.046850 table:0.046361 doorway.:0.039831 couches.:0.039203 stop:0.038323 and:0.035215
+2	9	past:0.127456 doorway.:0.103420 Keep:0.092094 the:0.082872 you,:0.055958 through:0.050938 couches.:0.041319 with:0.040851 straight:0.039409 and:0.035680
+3	14	kitchen:0.247855 going:0.198052 doorway.:0.076579 the:0.070248 and:0.042509 and:0.037685 you:0.032303 and:0.031471 you,:0.028627 with:0.028208

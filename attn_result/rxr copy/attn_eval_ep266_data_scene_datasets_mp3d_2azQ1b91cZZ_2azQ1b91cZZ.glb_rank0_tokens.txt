@@ -1,0 +1,36 @@
+episode_id: 266
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 2839
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁now ▁fac ing ▁the ▁ rack , ▁from ▁there ▁take ▁a ▁right ▁turn , ▁start ▁walking ▁straight ▁until ▁you ▁find ▁white ▁color ▁ flower ▁vase ▁to ▁your ▁left ▁side . ▁Here ▁take ▁a ▁right ▁turn , ▁start ▁walking ▁straight ▁through ▁the ▁n arrow ▁corri dor , ▁at ▁the ▁end ▁point ▁of ▁the ▁corri dor ▁slightly ▁turn ▁to ▁your ▁left , ▁start ▁walking ▁straight , ▁again ▁take ▁a ▁left ▁turn ▁walk ▁straight ▁near ▁to ▁the ▁sin k ▁which ▁is ▁in ▁front ▁of ▁you ▁and ▁take ▁a ▁right ▁turn . ▁Walk ▁straight ▁until ▁you ▁find ▁a ▁way ▁to ▁your ▁left ▁side ▁take ▁a ▁left ▁turn ▁walk ▁a ▁few ▁steps ▁forward ▁and ▁go ▁out ▁of ▁the ▁room ▁which ▁is ▁to ▁your ▁left ▁side . ▁S light ly ▁turn ▁to ▁your ▁left , ▁start ▁walking ▁straight ▁through ▁the ▁corri dor ▁and ▁enter ▁into ▁the ▁room ▁stand ▁near ▁the ▁din ning ▁table . ▁From ▁there ▁take ▁a ▁left ▁turn ▁walk ▁straight ▁and ▁stand ▁in ▁front ▁of ▁the ▁door . </s>
+
+[detokenized]
+You are now facing the rack, from there take a right turn, start walking straight until you find white color flower vase to your left side. Here take a right turn, start walking straight through the narrow corridor, at the end point of the corridor slightly turn to your left, start walking straight, again take a left turn walk straight near to the sink which is in front of you and take a right turn. Walk straight until you find a way to your left side take a left turn walk a few steps forward and go out of the room which is to your left side. Slightly turn to your left, start walking straight through the corridor and enter into the room stand near the dinning table. From there take a left turn walk straight and stand in front of the door.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	right:0.271785 a:0.163834 there:0.083621 take:0.080193 turn,:0.042868 are:0.034131 now:0.011269 walk:0.008867 turn,:0.008386 left,:0.008041
+1	4	until:0.291859 right:0.059270 turn,:0.058507 start:0.055549 take:0.054158 a:0.052878 white:0.041980 you:0.041210 dinning:0.032901 walking:0.023457
+2	6	you:0.174826 start:0.083607 white:0.061042 flower:0.059283 and:0.048233 dinning:0.039159 vase:0.034728 side.:0.032488 find:0.028430 table.:0.022691
+3	11	to:0.133024 turn,:0.113755 right:0.094692 color:0.085583 left:0.076174 a:0.075703 flower:0.069467 until:0.059053 take:0.048727 table.:0.032070
+4	12	turn,:0.069801 and:0.055286 sink:0.055153 corridor,:0.053623 straight,:0.051850 straight:0.038962 rack,:0.037590 a:0.033416 side.:0.030906 take:0.030890
+5	14	start:0.069402 narrow:0.065258 turn,:0.064623 the:0.058601 flower:0.051170 find:0.049100 turn,:0.044715 walking:0.041857 straight:0.039150 through:0.037992
+6	19	right:0.121738 slightly:0.092484 point:0.092261 dinning:0.063302 table.:0.053714 left,:0.048465 start:0.047159 straight,:0.041562 turn,:0.037702 a:0.033117
+7	20	point:0.095189 right:0.064767 dinning:0.060848 start:0.050281 turn,:0.048236 a:0.046932 end:0.045194 slightly:0.041625 table.:0.038948 left,:0.038801
+8	21	turn,:0.065850 a:0.063849 point:0.062984 end:0.058240 dinning:0.056043 straight:0.045436 walking:0.045362 slightly:0.032250 right:0.030842 table.:0.028086
+9	23	point:0.110542 a:0.106334 left,:0.091717 turn,:0.086196 straight,:0.059575 to:0.050059 turn:0.048139 right:0.045523 the:0.044886 slightly:0.033242
+10	27	a:0.161175 turn,:0.134192 left:0.094540 left,:0.073752 start:0.069241 turn:0.043916 again:0.040123 take:0.038979 walk:0.034591 turn:0.025938
+11	29	until:0.225637 straight,:0.122632 again:0.052057 table.:0.049145 left:0.041780 the:0.038049 take:0.037532 rack,:0.023299 walk:0.023243 walking:0.022990
+12	30	right:0.141267 take:0.065817 straight:0.056985 the:0.050841 walking:0.049940 straight,:0.049822 turn.:0.029708 turn:0.028054 corridor:0.025578 left:0.025448
+13	38	right:0.209045 walk:0.078191 corridor:0.048399 the:0.046548 straight:0.041549 turn.:0.036558 take:0.033631 a:0.028820 through:0.027274 door.:0.024999
+14	39	right:0.172794 until:0.160593 turn.:0.079460 walk:0.051374 Walk:0.044351 take:0.033952 the:0.028644 through:0.025317 straight:0.023930 table.:0.022459
+15	40	right:0.110634 take:0.072698 turn.:0.062407 a:0.057848 walk:0.043397 door.:0.041960 until:0.041558 turn:0.039566 left:0.025148 the:0.024483
+16	42	until:0.458839 dinning:0.056428 straight:0.032042 table.:0.025210 the:0.024473 a:0.023487 take:0.023055 door.:0.021894 side:0.020303 the:0.019594
+17	49	until:0.265402 table.:0.054382 left:0.052457 take:0.039016 dinning:0.038244 turn:0.034898 turn:0.030858 a:0.027480 corridor,:0.026515 side.:0.023480
+18	50	left:0.131593 facing:0.118316 right:0.107798 until:0.101167 turn.:0.062471 your:0.042965 take:0.039169 a:0.037823 a:0.033321 walking:0.029701
+19	53	until:0.153135 left:0.092454 your:0.046791 walking:0.041844 a:0.034354 end:0.026980 through:0.026502 a:0.026138 left,:0.021948 you:0.020215
+20	56	take:0.052176 walking:0.046470 straight,:0.037422 straight:0.034946 left:0.034706 the:0.029277 which:0.028954 straight:0.028788 table.:0.028383 walking:0.022415
+21	59	take:0.116468 turn:0.097529 left:0.076158 a:0.061840 the:0.060850 corridor:0.039291 through:0.029217 left:0.029159 the:0.026492 left:0.025151
+22	0	door.:0.379821 the:0.158370 front:0.079782 straight:0.062588 straight:0.057042 of:0.036403 walk:0.034202 through:0.028568 the:0.026935 in:0.026015

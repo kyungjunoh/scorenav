@@ -11,11 +11,16 @@ __pycache__/
 *.zip
 # *.bash
 /data
+/log
 /logs
 /pretrained
 /interact
 /pretrain_src/datasets
 /pretrain_src/img_features
+/bert_config
 /bert-base-uncased
+/videos
+/my_tools/habitat-sim-py37
+/my_tools/logs
 *.bin
 /extra_files

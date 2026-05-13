@@ -1,0 +1,18 @@
+episode_id: 107
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 124417
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁standing ▁in ▁front ▁of ▁a ▁wood en ▁cup board , ▁just ▁turn ▁a ▁little ▁bit ▁left ▁to ▁you . ▁You ▁can ▁see ▁an ▁opened ▁room , ▁enter ▁into ▁that . ▁After ▁en tering ▁into ▁the ▁room , ▁you ▁can ▁see ▁a ▁white , ▁green ▁and ▁orang e ▁colour ed ▁designed ▁mat ▁over ▁there . ▁Go ▁to ▁the ▁corner ▁of ▁the . . ▁end ▁corner ▁of ▁the ▁mat ▁and ▁stand ▁there ▁in ▁front ▁of ▁the ▁wood en ▁door s . ▁Your ▁destination ▁is ▁arrived . </s>
+
+[detokenized]
+You are standing in front of a wooden cupboard, just turn a little bit left to you. You can see an opened room, enter into that. After entering into the room, you can see a white, green and orange coloured designed mat over there. Go to the corner of the.. end corner of the mat and stand there in front of the wooden doors. Your destination is arrived.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	5	turn:0.193113 left:0.163890 bit:0.110647 little:0.070937 mat:0.035907 is:0.035275 orange:0.033530 a:0.028673 corner:0.027540 see:0.023466
+1	7	enter:0.073294 After:0.072137 entering:0.064740 the:0.063372 to:0.053811 into:0.051237 room,:0.050520 of:0.046240 corner:0.044223 the:0.037867
+2	9	see:0.122565 room,:0.085253 Go:0.075795 enter:0.072558 of:0.058962 the:0.055414 the:0.045158 After:0.038017 can:0.029420 to:0.026816
+3	10	over:0.099665 end:0.080528 front:0.070992 Go:0.062022 there.:0.044126 the:0.043440 to:0.040746 and:0.034242 corner:0.031543 of:0.028968
+4	0	doors.:0.203690 front:0.136743 wooden:0.079100 in:0.078460 the:0.077428 of:0.065646 to:0.055531 the:0.050184 into:0.036587 arrived.:0.035853

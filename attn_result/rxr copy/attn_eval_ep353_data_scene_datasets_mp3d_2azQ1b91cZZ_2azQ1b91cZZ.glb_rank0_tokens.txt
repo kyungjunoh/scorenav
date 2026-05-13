@@ -1,0 +1,25 @@
+episode_id: 353
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 52994
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Now ▁you ▁are ▁standing ▁in - front ▁the ▁wood en ▁book ▁sh elve , ▁turn ▁around ▁walk ▁towards ▁the ▁open ▁entra nce ▁exit ▁the ▁room . ▁Turn ▁to ▁your ▁left ▁walk ▁towards ▁first ▁open ▁ar che , ▁on ▁your ▁right ▁side ▁you ▁can ▁see ▁a ▁black ▁stand ▁turn ▁to ▁your ▁left ▁walk ▁in ▁the ▁n arrow ▁path . ▁Walk ▁straight ▁towards ▁the ▁open ▁ar che ▁move ▁forward ▁move ▁into ▁the ▁bed ▁room , ▁walk ▁straight ▁towards ▁the ▁first ▁open ▁wood en ▁door . ▁On ▁your ▁left ▁side ▁you ▁can ▁see ▁two ▁curta ins ▁walk ▁straight ▁move ▁into ▁the ▁open ▁door , ▁on ▁your ▁right ▁side ▁you ▁can ▁hang ers ▁hang ing , ▁Walk ▁towards ▁the ▁brown ▁cabinet . ▁Now ▁you ▁are ▁standing ▁in - front ▁the ▁brown ▁wood en ▁cabinet ▁and ▁a ▁window ▁with ▁two ▁curta ins , ▁which ▁is ▁your ▁final ▁destination . </s>
+
+[detokenized]
+Now you are standing in-front the wooden book shelve, turn around walk towards the open entrance exit the room. Turn to your left walk towards first open arche, on your right side you can see a black stand turn to your left walk in the narrow path. Walk straight towards the open arche move forward move into the bed room, walk straight towards the first open wooden door. On your left side you can see two curtains walk straight move into the open door, on your right side you can hangers hanging, Walk towards the brown cabinet. Now you are standing in-front the brown wooden cabinet and a window with two curtains, which is your final destination.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	turn:0.274419 around:0.193530 in-front:0.077264 walk:0.049856 left:0.045761 room.:0.040919 curtains,:0.040405 shelve,:0.029427 arche,:0.023444 door,:0.019637
+1	7	the:0.136040 exit:0.094028 the:0.093985 entrance:0.069851 room.:0.064078 arche,:0.043355 left:0.032774 towards:0.032515 Turn:0.024023 is:0.023226
+2	10	room.:0.104023 Turn:0.087570 your:0.085374 left:0.080515 to:0.077576 which:0.041178 walk:0.032414 standing:0.030896 standing:0.030875 right:0.026470
+3	14	left:0.300477 turn:0.092749 your:0.066225 walk:0.063276 towards:0.052198 to:0.048434 right:0.046467 open:0.037124 your:0.036963 left:0.035847
+4	16	Walk:0.194244 in:0.164070 walk:0.118243 curtains:0.045111 left:0.037791 Turn:0.027688 two:0.024097 room,:0.024032 forward:0.022622 walk:0.021640
+5	18	move:0.189632 forward:0.102537 straight:0.077798 walk:0.068319 move:0.051858 curtains:0.048924 Walk:0.041003 left:0.038922 hangers:0.024294 two:0.022203
+6	21	forward:0.200268 move:0.150771 open:0.079534 left:0.054445 hangers:0.051472 left:0.032628 move:0.026583 cabinet.:0.025013 your:0.024682 standing:0.019789
+7	22	room,:0.215951 move:0.081603 forward:0.065039 hangers:0.046774 left:0.041211 walk:0.037763 the:0.037325 bed:0.033163 into:0.030009 towards:0.027664
+8	23	straight:0.165961 first:0.135113 walk:0.116914 towards:0.060102 left:0.054457 hangers:0.038019 hanging,:0.031736 right:0.029259 can:0.019320 cabinet.:0.016830
+9	29	straight:0.221471 move:0.213185 hanging,:0.090316 walk:0.062203 into:0.054978 arche,:0.035624 left:0.034455 cabinet.:0.028295 can:0.027031 hangers:0.021940
+10	30	move:0.251735 straight:0.164913 the:0.073852 left:0.053144 walk:0.049573 in-front:0.041260 right:0.034002 the:0.031539 towards:0.029836 into:0.028052
+11	0	wooden:0.139628 in-front:0.103325 the:0.093773 right:0.085974 hanging,:0.080660 towards:0.075512 into:0.068506 the:0.060965 cabinet.:0.047016 wooden:0.041859

@@ -1,0 +1,35 @@
+episode_id: 437
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 54645
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Slide ▁little ▁left ▁and ▁walk ▁straight ▁towards ▁the ▁open ▁door , ▁enter ▁into ▁the ▁room ▁which ▁is ▁towards ▁the ▁left . ▁now ▁walk ▁straight ▁along ▁the ▁path ▁and ▁cross ▁the ▁entra nce ▁with ▁brown ▁cup board s , ▁now ▁slide ▁little ▁right ▁and ▁walk ▁straight ▁towards ▁the ▁n arrow ▁path ▁be side ▁the ▁steps , ▁now ▁walk ▁straight ▁and ▁enter ▁into ▁the ▁open ▁door , ▁enter ▁into ▁the ▁bedroom , ▁now ▁walk ▁straight ▁towards ▁the ▁another ▁open ▁door ▁which ▁is ▁towards ▁the ▁left ▁and ▁stop ▁at ▁the ▁entra nce ▁of ▁the ▁door ▁and ▁you ▁have ▁reached ▁your ▁destination . </s>
+
+[detokenized]
+Slide little left and walk straight towards the open door, enter into the room which is towards the left. now walk straight along the path and cross the entrance with brown cupboards, now slide little right and walk straight towards the narrow path beside the steps, now walk straight and enter into the open door, enter into the bedroom, now walk straight towards the another open door which is towards the left and stop at the entrance of the door and you have reached your destination.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	3	left:0.556991 Slide:0.103795 little:0.051239 destination.:0.032502 cupboards,:0.015678 you:0.014073 your:0.012568 left.:0.010531 bedroom,:0.009507 and:0.009278
+1	5	straight:0.273079 towards:0.107192 walk:0.086922 entrance:0.038901 cupboards,:0.038473 little:0.031135 steps,:0.022950 left:0.017705 bedroom,:0.017311 destination.:0.014472
+2	10	left.:0.122834 which:0.119410 little:0.085749 towards:0.083139 the:0.052852 the:0.046667 cupboards,:0.045156 is:0.036666 steps,:0.031006 straight:0.029034
+3	14	now:0.366943 towards:0.068506 is:0.060338 steps,:0.059391 the:0.038855 left.:0.024197 bedroom,:0.022087 narrow:0.019560 which:0.017278 walk:0.015408
+4	15	and:0.227363 now:0.119173 brown:0.038884 the:0.038240 walk:0.036073 the:0.035174 narrow:0.034092 left.:0.030571 the:0.024114 another:0.022855
+5	20	enter:0.175542 the:0.061974 into:0.059728 narrow:0.053698 and:0.046936 the:0.039964 left.:0.036642 right:0.035998 path:0.034323 the:0.033956
+6	22	and:0.322151 into:0.058197 the:0.055694 enter:0.055460 door,:0.039819 right:0.031797 cupboards,:0.027771 towards:0.026213 left:0.024703 you:0.024003
+7	26	enter:0.179140 now:0.066108 into:0.050409 the:0.043736 left.:0.038869 the:0.029574 entrance:0.028962 right:0.025621 bedroom,:0.025552 and:0.022421
+8	29	now:0.419859 steps,:0.069661 the:0.044706 along:0.043051 the:0.039044 left.:0.036508 bedroom,:0.028872 the:0.020014 the:0.018167 narrow:0.015465
+9	31	and:0.139492 along:0.115203 left.:0.094684 straight:0.075085 and:0.066004 cross:0.062031 with:0.055526 now:0.033279 left:0.032589 right:0.028862
+10	32	slide:0.273785 right:0.157293 now:0.109614 left.:0.075081 and:0.051231 straight:0.029994 door,:0.029426 enter:0.026563 Slide:0.018566 left:0.015342
+11	38	walk:0.258129 now:0.201269 left.:0.039410 open:0.031676 another:0.030591 straight:0.029124 is:0.025419 entrance:0.023600 door:0.023483 the:0.022810
+12	39	walk:0.240118 now:0.233101 open:0.029883 another:0.028298 door:0.024953 narrow:0.024183 bedroom,:0.023232 entrance:0.022900 straight:0.022321 into:0.021217
+13	40	walk:0.178546 now:0.137334 straight:0.070557 left.:0.062887 another:0.036260 enter:0.035357 left:0.032376 narrow:0.032260 open:0.029088 towards:0.027800
+14	41	straight:0.267097 and:0.151754 walk:0.035468 left:0.035095 towards:0.032403 towards:0.027374 open:0.026116 cross:0.025357 door:0.024227 is:0.020784
+15	44	straight:0.217585 left:0.126894 now:0.112744 left.:0.106839 left:0.071372 and:0.050449 now:0.029084 the:0.026386 and:0.024977 right:0.022733
+16	47	open:0.185616 left:0.145329 the:0.082684 enter:0.081542 into:0.066614 door,:0.059665 left.:0.050030 towards:0.037811 the:0.029810 towards:0.029206
+17	50	enter:0.286256 left:0.150052 towards:0.085972 into:0.085785 door,:0.074693 the:0.052619 left.:0.029159 is:0.027566 now:0.024217 the:0.023301
+18	51	now:0.277769 into:0.109206 left:0.097241 enter:0.066123 towards:0.062505 left.:0.057714 the:0.049358 towards:0.030102 the:0.027370 open:0.023622
+19	52	straight:0.212427 now:0.142666 walk:0.120606 left.:0.075030 entrance:0.060197 left:0.058125 into:0.035897 towards:0.029478 the:0.028477 the:0.028461
+20	55	straight:0.178168 left:0.116358 which:0.067613 walk:0.052229 stop:0.052174 left.:0.047029 another:0.039942 the:0.035992 towards:0.033624 the:0.031734
+21	0	towards:0.129049 entrance:0.116390 door:0.092125 left:0.090062 of:0.087160 destination.:0.079710 the:0.060867 the:0.059353 towards:0.042846 straight:0.039596

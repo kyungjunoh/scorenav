@@ -1,0 +1,32 @@
+episode_id: 45
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 112922
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁" Now ▁you ▁are ▁in ▁front ▁of ▁glass ▁door , ▁turn ▁towards ▁left , ▁walk ▁forward . ▁There ▁you ▁can ▁find ▁opening , ▁walk ▁inside ▁it . ▁There ▁is ▁a ▁sofa , ▁walk ▁behind ▁it , ▁then ▁after ▁take ▁right , ▁you ▁can ▁see ▁a ▁open ▁entra nce ▁towards ▁the ▁corner , ▁quiet ▁opposite ▁to ▁it . ▁There ▁is ▁a ▁sofa , ▁which ▁is ▁pink ▁in ▁colour , ▁walk ▁inside ▁that ▁entra nce , ▁then ▁turn ▁right , ▁you ▁can ▁see ▁another ▁entra nce , ▁walk ▁inside ▁it . ▁To ward s ▁right ▁side ▁there ▁are ▁stair s , ▁be side ▁stair s , ▁there ▁is ▁an ▁entra nce , ▁walk ▁inside ▁it , ▁towards ▁left ▁side ▁first ▁room , ▁you ▁have ▁to ▁make ▁your ▁move s , ▁walk ▁inside , ▁you ▁will ▁be ▁pas sing ▁over ▁a ▁door ▁walk ▁forward ▁towards ▁the ▁dead ▁end ▁you ▁can ▁find ▁a ▁room . ▁To ward s ▁left ▁side ▁of ▁it . ▁There ▁is ▁a ▁bed , ▁walk ▁in ▁front ▁of ▁the ▁bed ▁and ▁go ▁near ▁TV . ▁Stand ▁in ▁between ▁bed ▁and ▁TV </s>
+
+[detokenized]
+"Now you are in front of glass door, turn towards left, walk forward. There you can find opening, walk inside it. There is a sofa, walk behind it, then after take right, you can see a open entrance towards the corner, quiet opposite to it. There is a sofa, which is pink in colour, walk inside that entrance, then turn right, you can see another entrance, walk inside it. Towards right side there are stairs, beside stairs, there is an entrance, walk inside it, towards left side first room, you have to make your moves, walk inside, you will be passing over a door walk forward towards the dead end you can find a room. Towards left side of it. There is a bed, walk in front of the bed and go near TV. Stand in between bed and TV
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	5	left,:0.489107 towards:0.056508 walk:0.041480 moves,:0.038102 There:0.018785 behind:0.018353 it,:0.018226 you:0.015579 forward.:0.014523 stairs,:0.012928
+1	6	opening,:0.157967 walk:0.075887 inside:0.074609 it.:0.073827 in:0.037638 after:0.033340 of:0.026058 TV.:0.025562 bed:0.022146 then:0.020560
+2	11	then:0.232159 which:0.123735 sofa,:0.080504 walk:0.076908 is:0.032411 it,:0.025667 TV.:0.024371 colour,:0.021372 after:0.017153 behind:0.015632
+3	14	walk:0.116705 behind:0.088022 turn:0.050143 sofa,:0.049371 to:0.045678 are:0.036073 left,:0.034766 you:0.033228 entrance,:0.033180 stairs,:0.027645
+4	16	right,:0.189801 you:0.137592 which:0.098425 can:0.091478 walk:0.029113 is:0.025101 see:0.021232 take:0.021106 There:0.020037 a:0.019727
+5	18	entrance,:0.085493 inside:0.080318 walk:0.077446 inside:0.056249 bed:0.049907 that:0.047107 walk:0.037147 right,:0.033364 is:0.023750 bed:0.023684
+6	23	see:0.099806 entrance,:0.082526 walk:0.070048 right:0.064021 quiet:0.062504 then:0.035382 bed:0.031610 bed,:0.024300 bed:0.023230 the:0.019626
+7	27	right,:0.214329 right:0.147225 Towards:0.070701 moves,:0.044705 you:0.044554 turn:0.043414 another:0.025016 you:0.023301 it.:0.020357 turn:0.019698
+8	29	beside:0.162424 walk:0.134326 inside:0.090566 inside:0.049743 walk:0.046108 TV.:0.032947 TV:0.021385 bed:0.021169 another:0.017884 entrance,:0.017586
+9	33	inside:0.179211 make:0.085139 walk:0.056502 inside,:0.034429 the:0.032027 TV.:0.029853 bed:0.028976 TV:0.027103 it,:0.026816 first:0.023566
+10	37	towards:0.280749 left:0.210729 side:0.110868 inside:0.042618 bed,:0.033915 make:0.033791 towards:0.021161 moves,:0.019057 opposite:0.016632 stairs,:0.014636
+11	40	walk:0.307853 inside,:0.048004 side:0.046912 TV.:0.039923 which:0.038081 right,:0.037727 bed:0.035609 front:0.035305 the:0.033596 TV:0.030582
+12	41	walk:0.223283 passing:0.102159 over:0.082658 the:0.036283 of:0.032885 inside,:0.032104 front:0.031071 in:0.026726 TV.:0.025794 TV:0.024879
+13	44	towards:0.198739 forward:0.190651 Towards:0.059400 side:0.050349 towards:0.048563 the:0.041917 right,:0.040492 walk:0.031407 front:0.028162 of:0.027416
+14	45	you:0.152281 end:0.114470 towards:0.091498 the:0.078838 left:0.076611 Towards:0.065205 left:0.049341 can:0.034955 room.:0.034373 side:0.026665
+15	49	the:0.134143 a:0.109526 can:0.105667 you:0.076203 TV.:0.072114 left:0.041748 near:0.041708 TV:0.039464 towards:0.038359 and:0.036786
+16	51	can:0.134111 the:0.096128 side:0.091670 in:0.075149 left:0.058562 and:0.057001 left:0.056083 a:0.052000 you:0.040815 TV:0.038413
+17	52	in:0.079774 can:0.077575 left:0.053716 Stand:0.053188 left:0.052414 front:0.047881 side:0.043201 of:0.041949 Towards:0.037570 you:0.036400
+18	0	TV.:0.122749 Stand:0.120214 TV:0.118237 near:0.091384 in:0.083799 between:0.062795 a:0.056950 go:0.056631 stairs,:0.019539 the:0.017385

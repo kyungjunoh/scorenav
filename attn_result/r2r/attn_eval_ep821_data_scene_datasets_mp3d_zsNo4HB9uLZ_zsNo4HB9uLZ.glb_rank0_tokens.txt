@@ -1,0 +1,19 @@
+episode_id: 821
+scene_id: data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Ex it ▁the ▁bedroom . ▁Walk ▁by ▁the ▁bathroom . ▁Take ▁the ▁first ▁left . ▁Walk ▁through ▁the ▁first ▁door ▁on ▁the ▁left . ▁Stop ▁by ▁the ▁sin k . </s>
+
+[detokenized]
+Exit the bedroom. Walk by the bathroom. Take the first left. Walk through the first door on the left. Stop by the sink.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	3	bedroom.:0.216403 left.:0.122757 bathroom.:0.102003 sink.:0.098774 Exit:0.097905 left.:0.096223 the:0.091039 the:0.042572 on:0.038670 Walk:0.011031
+1	5	Walk:0.418484 Take:0.082612 sink.:0.062519 first:0.060859 the:0.058631 left.:0.046014 through:0.027944 left.:0.026173 the:0.026001 door:0.023480
+2	8	Walk:0.370375 bedroom.:0.088333 left.:0.072837 by:0.066123 sink.:0.050577 first:0.041912 door:0.041514 the:0.039909 left.:0.036977 Take:0.031332
+3	11	left.:0.175943 Walk:0.152996 on:0.128376 left.:0.085795 bedroom.:0.076812 Take:0.040483 first:0.038501 sink.:0.035970 the:0.034444 by:0.028170
+4	13	on:0.192430 left.:0.167042 left.:0.143640 the:0.076071 the:0.066078 Take:0.055928 sink.:0.054053 bathroom.:0.036695 bedroom.:0.035006 Walk:0.034471
+5	0	by:0.303212 left.:0.170403 the:0.127419 left.:0.107014 door:0.056104 sink.:0.051633 bathroom.:0.046371 bedroom.:0.040758 through:0.038711 first:0.027751

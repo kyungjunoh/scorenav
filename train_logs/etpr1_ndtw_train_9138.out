@@ -1,0 +1,21 @@
+Job Started at Tue May 12 09:52:54 AM KST 2026
+SLURM_JOB_ID=9138
+SLURM_NTASKS=1
+SLURM_CPUS_PER_TASK=10
+SLURM_JOB_CPUS_PER_NODE=10
+SLURM_GPUS_ON_NODE=1
+CUDA_VISIBLE_DEVICES=0
+###### eval mode ######
+trainer_init
+ <class 'vlnce_baselines.ss_trainer_ETP_R1.RLTrainer'>
+[WM] WM config found, ENABLE=False
+trainer_init
+ <class 'vlnce_baselines.ss_trainer_ETP_R1.RLTrainer'>
+[WM] WM config found, ENABLE=False
+trainer_init
+ <class 'vlnce_baselines.ss_trainer_ETP_R1.RLTrainer'>
+[WM] WM config found, ENABLE=False
+trainer_init
+ <class 'vlnce_baselines.ss_trainer_ETP_R1.RLTrainer'>
+[WM] WM config found, ENABLE=False
+Job Finished at Tue May 12 09:53:00 AM KST 2026

@@ -1,0 +1,38 @@
+episode_id: 14
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 13780
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁fac ing ▁towards ▁the ▁glass ▁window . ▁Turn ▁right ▁and ▁walk ▁straight ly ▁in ▁the ▁passage ▁till ▁you ▁reach ▁near ▁to ▁the ▁second ▁open ▁room ▁which ▁is ▁on ▁your ▁right ▁side . ▁S light ly ▁turn ▁right ▁and ▁move ▁towards ▁the ▁open ▁room . ▁Turn ▁right ▁and ▁now ▁you ▁are ▁fac ing ▁towards ▁an ▁open ▁door . ▁Walk ▁through ▁the ▁open ▁door . ▁Now ▁walk ▁straight ly ▁in ▁the ▁passage ▁by ▁pas sing ▁through ▁the ▁open ▁door ▁till ▁you ▁find ▁a ▁was h bas in ▁on ▁your ▁right ▁side . ▁S light ly ▁turn ▁left ▁and ▁move ▁towards ▁the ▁cou ch . ▁S light ly ▁turn ▁left ▁and ▁move ▁towards ▁the ▁fire place . ▁Turn ▁left ▁and ▁walk ▁through ▁the ▁open ▁door . ▁Now ▁you ▁are ▁fac ing ▁towards ▁the ▁wood en ▁ben ch ▁which ▁has ▁a ▁book ▁and ▁a ▁small ▁ flower ▁vase ▁on ▁it . ▁S light ly ▁turn ▁right ▁and ▁move ▁towards ▁the ▁cou ch . ▁S light ly ▁turn ▁right ▁and ▁move ▁towards ▁the ▁glass ▁window . ▁Now ▁you ▁are ▁fac ing ▁towards ▁the ▁glass ▁window ▁and ▁the ▁cou ch . ▁That ▁will ▁be ▁the ▁end ▁point . </s>
+
+[detokenized]
+You are facing towards the glass window. Turn right and walk straightly in the passage till you reach near to the second open room which is on your right side. Slightly turn right and move towards the open room. Turn right and now you are facing towards an open door. Walk through the open door. Now walk straightly in the passage by passing through the open door till you find a washbasin on your right side. Slightly turn left and move towards the couch. Slightly turn left and move towards the fireplace. Turn left and walk through the open door. Now you are facing towards the wooden bench which has a book and a small flower vase on it. Slightly turn right and move towards the couch. Slightly turn right and move towards the glass window. Now you are facing towards the glass window and the couch. That will be the end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	3	right:0.439189 and:0.050384 the:0.047523 Turn:0.045245 That:0.031823 glass:0.018124 facing:0.016564 end:0.016286 couch.:0.013593 Slightly:0.011497
+1	6	you:0.183003 reach:0.127596 till:0.094886 till:0.069447 couch.:0.055373 couch.:0.037874 turn:0.024007 towards:0.022669 near:0.022139 on:0.020447
+2	7	Slightly:0.148157 turn:0.136567 and:0.080595 you:0.054601 right:0.052838 room.:0.035930 washbasin:0.031302 reach:0.025061 couch.:0.015732 passing:0.015343
+3	9	Slightly:0.103207 and:0.082908 Turn:0.081585 right:0.079888 right:0.079616 facing:0.055797 till:0.053963 and:0.052679 turn:0.042192 a:0.024900
+4	10	Now:0.172443 facing:0.093185 in:0.069007 couch.:0.045194 couch.:0.039059 Slightly:0.036737 Slightly:0.035955 a:0.032286 towards:0.031369 Walk:0.022490
+5	14	passing:0.153500 in:0.110578 by:0.107694 Now:0.069549 Slightly:0.063957 towards:0.041105 walk:0.030854 washbasin:0.030531 fireplace.:0.025727 couch.:0.021970
+6	15	by:0.125687 till:0.075654 washbasin:0.064004 straightly:0.056385 now:0.051353 fireplace.:0.044178 Slightly:0.038217 passing:0.035254 reach:0.027822 Turn:0.027813
+7	17	by:0.171635 till:0.094827 passing:0.057714 straightly:0.051392 washbasin:0.046276 fireplace.:0.032342 couch.:0.027589 you:0.026054 walk:0.025285 couch.:0.025075
+8	18	washbasin:0.118774 by:0.101881 till:0.082662 passing:0.053936 couch.:0.039599 now:0.034755 and:0.031422 open:0.029535 Slightly:0.026706 on:0.026609
+9	19	by:0.139510 washbasin:0.091009 till:0.089207 passing:0.060657 Slightly:0.041363 now:0.037224 couch.:0.035550 on:0.025827 fireplace.:0.025489 couch.:0.024952
+10	20	by:0.175946 washbasin:0.077152 till:0.067001 passing:0.058343 Slightly:0.044441 now:0.033796 couch.:0.031608 passage:0.031570 through:0.025495 fireplace.:0.024651
+11	21	by:0.197762 washbasin:0.077187 till:0.061543 passing:0.047246 Slightly:0.042281 couch.:0.030282 passage:0.028525 through:0.023699 couch.:0.022776 open:0.022508
+12	22	by:0.194634 washbasin:0.063322 till:0.056122 passing:0.044949 Slightly:0.030690 passage:0.030575 open:0.029863 through:0.028302 couch.:0.025158 in:0.024029
+13	23	by:0.185551 till:0.051321 washbasin:0.051008 passing:0.043331 open:0.033175 through:0.032808 passage:0.029677 and:0.028570 in:0.026812 couch.:0.022214
+14	24	by:0.156956 till:0.053729 washbasin:0.045049 passing:0.039553 through:0.033323 open:0.033229 and:0.031881 passage:0.028953 in:0.027246 you:0.020212
+15	25	by:0.122143 till:0.053215 washbasin:0.041463 passing:0.035045 and:0.033953 open:0.032620 through:0.032517 passage:0.029294 in:0.026471 you:0.022575
+16	26	by:0.088150 till:0.052099 washbasin:0.041716 and:0.034544 open:0.031688 passing:0.030431 passage:0.030329 through:0.030047 you:0.026363 in:0.024013
+17	27	by:0.072330 till:0.049734 washbasin:0.041371 and:0.032634 open:0.032337 passing:0.030181 passage:0.030106 through:0.028421 you:0.027792 you:0.024902
+18	28	washbasin:0.051146 till:0.049578 by:0.046568 and:0.030931 open:0.029994 you:0.029593 passage:0.029235 couch.:0.026438 passing:0.026225 you:0.025484
+19	29	washbasin:0.050119 till:0.047328 till:0.036527 you:0.033457 and:0.033042 passage:0.029596 open:0.029506 couch.:0.025292 straightly:0.024272 by:0.023631
+20	30	washbasin:0.055462 till:0.044461 till:0.038527 and:0.034091 straightly:0.033322 you:0.032293 open:0.028383 passage:0.026333 couch.:0.025830 you:0.020964
+21	31	walk:0.036375 washbasin:0.033482 and:0.032578 Turn:0.030396 the:0.029190 right:0.028362 passage:0.026935 you:0.024199 till:0.023932 couch.:0.023341
+22	32	passing:0.040197 washbasin:0.035926 by:0.035785 you:0.030855 till:0.029854 You:0.026262 Slightly:0.024208 and:0.024173 are:0.021848 Slightly:0.021484
+23	33	passing:0.038948 by:0.036215 washbasin:0.033077 till:0.032335 you:0.030738 You:0.025979 Slightly:0.023282 Slightly:0.021483 in:0.021451 are:0.021250
+24	34	passing:0.037407 till:0.035512 by:0.035420 you:0.030729 washbasin:0.030279 You:0.025938 Slightly:0.022469 Slightly:0.021648 in:0.021366 are:0.020707

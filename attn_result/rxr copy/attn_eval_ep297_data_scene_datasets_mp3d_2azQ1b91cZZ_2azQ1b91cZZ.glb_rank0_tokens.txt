@@ -1,0 +1,28 @@
+episode_id: 297
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 48821
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁begin ▁in ▁toilet . ▁Ex it ▁the ▁toilet ▁and ▁take ▁a ▁right ▁head ing ▁through ▁the ▁ar ched ▁hall way ▁towards ▁a ▁kitchen ▁island . ▁Once ▁you ▁get ▁to ▁the ▁kitchen ▁island ▁take ▁a ▁left . ▁head ▁out ▁the ▁big ▁ar ched ▁door way . ▁Take ▁a ▁right ▁into ▁the ▁di ning ▁area . ▁Head ▁past ▁the ▁kitchen ▁table ▁towards ▁the ▁tall ▁lamp . ▁At ▁the ▁lamp ▁make ▁a ▁left ▁and ▁you ' ve ▁arrived . </s>
+
+[detokenized]
+begin in toilet. Exit the toilet and take a right heading through the arched hallway towards a kitchen island. Once you get to the kitchen island take a left. head out the big arched doorway. Take a right into the dining area. Head past the kitchen table towards the tall lamp. At the lamp make a left and you've arrived.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	3	take:0.169786 right:0.163660 a:0.141852 Exit:0.093365 toilet.:0.092982 toilet:0.042801 you've:0.030903 the:0.026085 heading:0.022627 arrived.:0.015285
+1	5	heading:0.385033 arched:0.092417 you've:0.067490 a:0.047777 right:0.025460 island.:0.021241 dining:0.021010 the:0.020914 towards:0.020584 island:0.018196
+2	7	towards:0.234940 through:0.124732 a:0.106387 right:0.080314 you've:0.072860 the:0.049595 take:0.029269 island.:0.022212 left.:0.015744 a:0.014007
+3	8	towards:0.420085 you've:0.077658 a:0.046730 left.:0.037488 into:0.026082 dining:0.025641 Take:0.025625 a:0.022876 take:0.019220 kitchen:0.019201
+4	12	left.:0.391620 a:0.070513 the:0.069912 take:0.066859 heading:0.050155 you've:0.039382 table:0.024507 dining:0.024293 Take:0.023163 towards:0.023079
+5	15	the:0.342092 doorway.:0.092867 head:0.084899 table:0.075525 the:0.058364 take:0.032763 towards:0.032110 a:0.031039 past:0.028286 out:0.024336
+6	17	a:0.189236 Take:0.163984 out:0.069042 the:0.060887 right:0.059411 kitchen:0.049879 take:0.043240 doorway.:0.036241 arrived.:0.020875 a:0.019943
+7	18	the:0.212036 dining:0.197969 past:0.102523 the:0.054894 lamp.:0.044848 towards:0.041996 into:0.041957 left.:0.039176 tall:0.037616 lamp:0.029544
+8	24	kitchen:0.226918 Head:0.073483 right:0.071974 the:0.062570 dining:0.054518 left.:0.053711 make:0.043856 area.:0.038375 table:0.036129 a:0.035806
+9	25	kitchen:0.319919 head:0.153989 At:0.064916 a:0.057319 lamp.:0.038270 the:0.037173 Take:0.028602 left.:0.022331 the:0.022098 tall:0.020989
+10	28	past:0.184907 right:0.150251 a:0.101882 towards:0.054158 Take:0.051313 kitchen:0.050972 area.:0.045649 make:0.043420 left.:0.039306 left:0.034380
+11	34	left:0.252834 towards:0.191878 Head:0.125174 past:0.062062 and:0.054526 right:0.045209 a:0.043704 a:0.039549 make:0.037408 lamp:0.021426
+12	36	make:0.130553 left:0.128956 right:0.104105 Head:0.086498 a:0.072591 a:0.050689 kitchen:0.049713 the:0.044417 area.:0.036960 arrived.:0.031182
+13	37	Head:0.182725 kitchen:0.087225 arrived.:0.080704 left:0.055256 you've:0.052833 lamp.:0.050827 make:0.041811 the:0.039077 left.:0.038952 take:0.036657
+14	0	lamp:0.437958 kitchen:0.126626 make:0.079309 towards:0.065173 arrived.:0.052400 lamp.:0.035930 the:0.034557 the:0.029402 table:0.025721 left:0.025573

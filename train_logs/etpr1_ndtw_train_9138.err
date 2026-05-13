@@ -1,0 +1,102 @@
+/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/distributed/launch.py:186: FutureWarning: The module torch.distributed.launch is deprecated
+and will be removed in future. Use torchrun.
+Note that --use_env is set by default in torchrun.
+If your script expects `--local_rank` argument to be set, please
+change it to read from `os.environ['LOCAL_RANK']` instead. See 
+https://pytorch.org/docs/stable/distributed.html#launch-utility for 
+further instructions
+
+  FutureWarning,
+WARNING:torch.distributed.run:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/functional.py:445: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/functional.py:445: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/functional.py:445: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/functional.py:445: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File "run.py", line 105, in <module>
+Traceback (most recent call last):
+  File "run.py", line 105, in <module>
+    main()
+    main()
+  File "run.py", line 45, in main
+  File "run.py", line 45, in main
+    run_exp(**vars(args))
+    run_exp(**vars(args))
+  File "run.py", line 100, in run_exp
+  File "run.py", line 100, in run_exp
+    trainer.eval()
+    trainer.eval()
+  File "/data/kyungjun/VLN/ETP-R1/vlnce_baselines/common/base_il_trainer.py", line 805, in eval
+  File "/data/kyungjun/VLN/ETP-R1/vlnce_baselines/common/base_il_trainer.py", line 805, in eval
+    self.config.SIMULATOR_GPU_IDS = [self.config.SIMULATOR_GPU_IDS[self.config.local_rank]]
+    self.config.SIMULATOR_GPU_IDS = [self.config.SIMULATOR_GPU_IDS[self.config.local_rank]]
+IndexError: list index out of range
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "run.py", line 105, in <module>
+    main()
+  File "run.py", line 45, in main
+    run_exp(**vars(args))
+  File "run.py", line 100, in run_exp
+    trainer.eval()
+  File "/data/kyungjun/VLN/ETP-R1/vlnce_baselines/common/base_il_trainer.py", line 805, in eval
+    self.config.SIMULATOR_GPU_IDS = [self.config.SIMULATOR_GPU_IDS[self.config.local_rank]]
+IndexError: list index out of range
+2026-05-12 09:52:59,028 checkpoint_path: data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth
+2026-05-12 09:52:59,029 Initializing dataset VLN-CE-v2
+2026-05-12 09:52:59,075 SPLTI: val_unseen, NUMBER OF SCENES: 11
+WARNING:torch.distributed.elastic.multiprocessing.api:Sending process 587982 closing signal SIGTERM
+ERROR:torch.distributed.elastic.multiprocessing.api:failed (exitcode: 1) local_rank: 1 (pid: 587983) of binary: /home/kyungjun/anaconda3/envs/hnrvln/bin/python
+Traceback (most recent call last):
+  File "/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/runpy.py", line 193, in _run_module_as_main
+    "__main__", mod_spec)
+  File "/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/runpy.py", line 85, in _run_code
+    exec(code, run_globals)
+  File "/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/distributed/launch.py", line 193, in <module>
+    main()
+  File "/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/distributed/launch.py", line 189, in main
+    launch(args)
+  File "/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/distributed/launch.py", line 174, in launch
+    run(args)
+  File "/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/distributed/run.py", line 713, in run
+    )(*cmd_args)
+  File "/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/distributed/launcher/api.py", line 131, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/home/kyungjun/anaconda3/envs/hnrvln/lib/python3.6/site-packages/torch/distributed/launcher/api.py", line 261, in launch_agent
+    failures=result.failures,
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+run.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-05-12_09:53:00
+  host      : vgi1
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 587984)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-05-12_09:53:00
+  host      : vgi1
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 587985)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-05-12_09:53:00
+  host      : vgi1
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 587983)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

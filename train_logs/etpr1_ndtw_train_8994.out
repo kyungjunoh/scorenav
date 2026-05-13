@@ -1,0 +1,449 @@
+Job Started at Fri May  8 05:20:13 PM KST 2026
+SLURM_JOB_ID=8994
+SLURM_NTASKS=1
+SLURM_CPUS_PER_TASK=60
+SLURM_JOB_CPUS_PER_NODE=60
+SLURM_GPUS_ON_NODE=4
+CUDA_VISIBLE_DEVICES=0,1,2,3
+###### dagger train mode ######
+trainer_init
+ <class 'vlnce_baselines.ss_trainer_ETP_R1.RLTrainer'>
+[WM] WM config found, ENABLE=True
+init camera information: resize_config:[('rgb', (224, 298)), ('depth', (256, 341))], crop_config:[('rgb', (224, 224)), ('depth', (256, 256))], new_camera_heading:{'30': [0.0, 0.5235987755982988, 0.0], '60': [0.0, 1.0471975511965976, 0.0], '90': [0.0, 1.5707963267948966, 0.0], '120': [0.0, 2.0943951023931953, 0.0], '150': [0.0, 2.617993877991494, 0.0], '180': [0.0, 3.141592653589793, 0.0], '210': [0.0, 3.665191429188092, 0.0], '240': [0.0, 4.1887902047863905, 0.0], '270': [0.0, 4.71238898038469, 0.0], '300': [0.0, 5.235987755982988, 0.0], '330': [0.0, 5.759586531581287, 0.0]}
+trainer_init
+ <class 'vlnce_baselines.ss_trainer_ETP_R1.RLTrainer'>
+[WM] WM config found, ENABLE=True
+trainer_init
+ <class 'vlnce_baselines.ss_trainer_ETP_R1.RLTrainer'>
+[WM] WM config found, ENABLE=True
+init camera information: resize_config:[('rgb', (224, 298)), ('depth', (256, 341))], crop_config:[('rgb', (224, 224)), ('depth', (256, 256))], new_camera_heading:{'30': [0.0, 0.5235987755982988, 0.0], '60': [0.0, 1.0471975511965976, 0.0], '90': [0.0, 1.5707963267948966, 0.0], '120': [0.0, 2.0943951023931953, 0.0], '150': [0.0, 2.617993877991494, 0.0], '180': [0.0, 3.141592653589793, 0.0], '210': [0.0, 3.665191429188092, 0.0], '240': [0.0, 4.1887902047863905, 0.0], '270': [0.0, 4.71238898038469, 0.0], '300': [0.0, 5.235987755982988, 0.0], '330': [0.0, 5.759586531581287, 0.0]}
+init camera information: resize_config:[('rgb', (224, 298)), ('depth', (256, 341))], crop_config:[('rgb', (224, 224)), ('depth', (256, 256))], new_camera_heading:{'30': [0.0, 0.5235987755982988, 0.0], '60': [0.0, 1.0471975511965976, 0.0], '90': [0.0, 1.5707963267948966, 0.0], '120': [0.0, 2.0943951023931953, 0.0], '150': [0.0, 2.617993877991494, 0.0], '180': [0.0, 3.141592653589793, 0.0], '210': [0.0, 3.665191429188092, 0.0], '240': [0.0, 4.1887902047863905, 0.0], '270': [0.0, 4.71238898038469, 0.0], '300': [0.0, 5.235987755982988, 0.0], '330': [0.0, 5.759586531581287, 0.0]}
+trainer_init
+ <class 'vlnce_baselines.ss_trainer_ETP_R1.RLTrainer'>
+[WM] WM config found, ENABLE=True
+init camera information: resize_config:[('rgb', (224, 298)), ('depth', (256, 341))], crop_config:[('rgb', (224, 224)), ('depth', (256, 256))], new_camera_heading:{'30': [0.0, 0.5235987755982988, 0.0], '60': [0.0, 1.0471975511965976, 0.0], '90': [0.0, 1.5707963267948966, 0.0], '120': [0.0, 2.0943951023931953, 0.0], '150': [0.0, 2.617993877991494, 0.0], '180': [0.0, 3.141592653589793, 0.0], '210': [0.0, 3.665191429188092, 0.0], '240': [0.0, 4.1887902047863905, 0.0], '270': [0.0, 4.71238898038469, 0.0], '300': [0.0, 5.235987755982988, 0.0], '330': [0.0, 5.759586531581287, 0.0]}
+
+Initalizing the ETP model ...
+
+Initalizing the ETP model ...
+
+Initalizing the ETP model ...
+LANG EMBEDDING can be trained!!!!!!!!!!!!!!!!!!!!!!!!
+PANO EMBEDDING can be trained!!!!!!!!!!!!!!!!!!!!!!!!
+LANG EMBEDDING can be trained!!!!!!!!!!!!!!!!!!!!!!!!
+PANO EMBEDDING can be trained!!!!!!!!!!!!!!!!!!!!!!!!
+LANG EMBEDDING can be trained!!!!!!!!!!!!!!!!!!!!!!!!
+PANO EMBEDDING can be trained!!!!!!!!!!!!!!!!!!!!!!!!
+
+Initalizing the ETP model ...
+Using 4 GPU!
+LANG EMBEDDING can be trained!!!!!!!!!!!!!!!!!!!!!!!!
+PANO EMBEDDING can be trained!!!!!!!!!!!!!!!!!!!!!!!!
+Using 4 GPU!
+Using 4 GPU!
+Using 4 GPU!
+[WM] WM config found, ENABLE=True
+
+========================= Weight loading mismatch report =========================
+All network layers present in the model were found in the weight file.
+
+There are no extra network layers in the weight file.
+===========================================================================
+
+[WM] WM config found, ENABLE=True
+[WM] PanoWorldModel initialized: hidden=512, lr=0.0001, train_wm=False, freeze_base=False
+[WM] PanoWorldModel initialized: hidden=512, lr=0.0001, train_wm=False, freeze_base=False
+[SH] Base policy FROZEN — sh_score mode, only ScoringHead trains
+[SH] ScoringHead initialized: hidden=256, lr=0.0001, max_wp=8, train=True, eval_rerank=True
+[SH] Base policy FROZEN — sh_score mode, only ScoringHead trains
+[SH] ScoringHead initialized: hidden=256, lr=0.0001, max_wp=8, train=True, eval_rerank=True
+[WM] WM config found, ENABLE=True
+[WM] PanoWorldModel initialized: hidden=512, lr=0.0001, train_wm=False, freeze_base=False
+[SH] Base policy FROZEN — sh_score mode, only ScoringHead trains
+[SH] ScoringHead initialized: hidden=256, lr=0.0001, max_wp=8, train=True, eval_rerank=True
+[WM] WM config found, ENABLE=True
+[WM] PanoWorldModel initialized: hidden=512, lr=0.0001, train_wm=False, freeze_base=False
+[SH] Base policy FROZEN — sh_score mode, only ScoringHead trains
+[SH] ScoringHead initialized: hidden=256, lr=0.0001, max_wp=8, train=True, eval_rerank=True
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f20c258ca58>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7f471af4fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7ff54754fac8>
+[WM] rollout mode=train wm_eval_on=False wm_reranker=<vlnce_baselines.models.etp.world_model_reranker.WorldModelReranker object at 0x7fa926710ac8>

@@ -1,0 +1,38 @@
+episode_id: 573
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 59606
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Right ▁now ▁we ▁are ▁fac ing ▁a ▁white ▁color ed ▁chair . ▁Turn ▁slightly ▁towards ▁left ▁and ▁go ▁forward , ▁by ▁cross ing ▁the ▁fire place . ▁Now ▁enter ▁the ▁ar ch ▁which ▁is ▁in ▁front ▁of ▁you ▁and ▁again ▁exit ▁the ▁ar ch , ▁by ▁en tering ▁into ▁the ▁open ▁door ▁which ▁is ▁on ▁your ▁right . ▁Enter ▁the ▁room ▁and ▁go ▁forward ▁till ▁you ▁reach ▁the ▁kitchen ▁platform , ▁by ▁cross ing ▁the ▁cou ches , ▁fire place ▁and ▁plant s . ▁Take ▁a ▁s light ▁left ▁turn ▁and ▁enter ▁the ▁ar ch ▁which ▁is ▁be side ▁the ▁oven ▁and ▁go ▁forward ▁in ▁the ▁corri dor . ▁Take ▁the ▁second ▁left ▁and ▁enter ▁the ▁open ▁door . ▁At ▁this ▁point ▁you ▁have ▁reached ▁your ▁destination ▁and ▁we ▁are ▁in ▁the ▁bathroom . </s>
+
+[detokenized]
+Right now we are facing a white colored chair. Turn slightly towards left and go forward, by crossing the fireplace. Now enter the arch which is in front of you and again exit the arch, by entering into the open door which is on your right. Enter the room and go forward till you reach the kitchen platform, by crossing the couches, fireplace and plants. Take a slight left turn and enter the arch which is beside the oven and go forward in the corridor. Take the second left and enter the open door. At this point you have reached your destination and we are in the bathroom.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	and:0.121882 Turn:0.120361 slightly:0.100263 left:0.094970 towards:0.088327 go:0.045386 arch,:0.041392 arch:0.034237 forward,:0.018783 the:0.014604
+1	8	Now:0.105584 by:0.096524 the:0.082370 which:0.068317 exit:0.055531 again:0.042941 we:0.035689 fireplace.:0.033672 you:0.031257 arch:0.021888
+2	11	arch,:0.168851 the:0.130726 again:0.066387 which:0.046598 bathroom.:0.030184 plants.:0.027954 couches,:0.025220 in:0.023190 platform,:0.021603 is:0.018261
+3	12	right.:0.128894 by:0.118653 exit:0.088842 you:0.049448 this:0.044847 Right:0.042877 now:0.042493 your:0.041750 corridor.:0.027501 on:0.025366
+4	15	the:0.166285 arch,:0.106611 you:0.104638 again:0.067996 right.:0.047412 of:0.039238 exit:0.032534 your:0.024735 bathroom.:0.023298 in:0.021308
+5	17	forward:0.240363 go:0.079018 by:0.067303 entering:0.048967 the:0.043961 the:0.037043 arch:0.032261 again:0.031659 crossing:0.030911 corridor.:0.028629
+6	20	till:0.241858 the:0.062885 go:0.062691 arch:0.058546 forward:0.057115 corridor.:0.046927 fireplace:0.045972 left:0.044108 oven:0.027205 and:0.019916
+7	21	fireplace:0.072881 reach:0.071499 left:0.069215 crossing:0.060090 and:0.052267 you:0.050888 the:0.043916 in:0.041622 bathroom.:0.041103 oven:0.038723
+8	25	you:0.117619 the:0.079788 reach:0.078447 left:0.066664 arch:0.041394 in:0.033433 second:0.029446 crossing:0.029151 corridor.:0.028950 are:0.028854
+9	28	slight:0.078630 kitchen:0.043871 second:0.041948 arch:0.041548 the:0.039807 fireplace.:0.038292 and:0.038136 reach:0.036626 you:0.033487 in:0.033036
+10	31	and:0.105997 oven:0.076657 of:0.071037 slight:0.063094 and:0.051921 left:0.044149 fireplace:0.036455 are:0.031899 in:0.029205 the:0.027680
+11	36	and:0.213525 in:0.120773 bathroom.:0.096786 go:0.079335 forward:0.077206 in:0.059042 the:0.054654 second:0.054611 door.:0.028579 are:0.020025
+12	37	forward:0.170535 in:0.134940 exit:0.079223 second:0.058514 go:0.056365 bathroom.:0.035474 we:0.034537 and:0.033015 door.:0.031333 in:0.027955
+13	44	second:0.194775 left:0.107577 fireplace:0.086282 exit:0.041946 open:0.039537 the:0.037751 and:0.036312 enter:0.030793 the:0.030327 in:0.029897
+14	45	second:0.112773 fireplace:0.107113 left:0.104965 the:0.064993 in:0.053377 the:0.046433 open:0.042889 bathroom.:0.041027 and:0.040956 enter:0.040396
+15	47	in:0.262976 second:0.145323 are:0.088778 left:0.083725 in:0.028547 door.:0.025303 and:0.024392 bathroom.:0.022947 forward:0.022232 enter:0.020946
+16	51	second:0.213539 are:0.080152 in:0.077815 enter:0.051466 in:0.049640 the:0.049487 left:0.048990 the:0.046528 and:0.043964 open:0.038454
+17	51	in:0.164319 second:0.106468 turn:0.095176 again:0.081494 the:0.075766 a:0.075362 Take:0.063246 At:0.060805 Take:0.032485 and:0.022717
+18	56	are:0.084040 in:0.071151 enter:0.066359 Take:0.048267 fireplace:0.047849 door.:0.039500 in:0.036914 bathroom.:0.035405 second:0.033508 open:0.030812
+19	58	second:0.222603 are:0.088182 which:0.065351 in:0.047812 colored:0.042024 the:0.041649 Take:0.035744 corridor.:0.033671 in:0.030883 Take:0.027845
+20	60	second:0.150012 in:0.090659 again:0.084630 are:0.074995 enter:0.072947 the:0.036725 left:0.036257 the:0.030153 the:0.029755 arch:0.025918
+21	57	second:0.284142 the:0.058692 again:0.047469 in:0.044336 Take:0.040916 the:0.039534 slight:0.038261 colored:0.037408 which:0.030853 enter:0.030194
+22	58	in:0.093522 again:0.084773 are:0.059298 second:0.055677 enter:0.055450 and:0.045239 the:0.041323 left:0.032845 arch:0.030931 At:0.028966
+23	62	second:0.126405 are:0.104596 corridor.:0.087437 in:0.073602 Take:0.039547 in:0.034736 oven:0.032828 fireplace:0.029844 the:0.029718 go:0.029653
+24	63	in:0.206424 are:0.097890 go:0.070604 and:0.060797 forward:0.059307 enter:0.043852 left:0.034418 corridor.:0.033321 and:0.030718 in:0.029769

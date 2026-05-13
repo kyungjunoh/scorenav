@@ -1,0 +1,27 @@
+episode_id: 213
+scene_id: data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Ex it ▁the ▁study , ▁walk ▁through ▁the ▁living ▁room ▁to ▁the ▁kitchen ▁door way , ▁wait ▁at ▁the ▁kitchen ▁door way ▁to ▁the ▁left ▁of ▁the ▁lamp ▁under ▁the ▁stair s . </s>
+
+[detokenized]
+Exit the study, walk through the living room to the kitchen doorway, wait at the kitchen doorway to the left of the lamp under the stairs.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	7	to:0.111876 walk:0.097702 stairs.:0.097701 the:0.093072 doorway,:0.091845 through:0.073898 Exit:0.061044 study,:0.046451 under:0.033833 lamp:0.030087
+2	13	through:0.269484 doorway,:0.114096 to:0.094849 wait:0.079687 stairs.:0.058999 study,:0.046334 left:0.042767 Exit:0.038950 the:0.037286 the:0.035636
+3	14	to:0.162318 wait:0.127064 stairs.:0.124957 through:0.106417 the:0.079215 doorway,:0.074086 lamp:0.064398 the:0.041639 study,:0.040686 Exit:0.038184
+4	18	stairs.:0.259442 left:0.254236 study,:0.112802 doorway,:0.100629 the:0.068393 wait:0.049385 lamp:0.042385 to:0.018822 walk:0.013856 Exit:0.012889
+5	20	stairs.:0.449002 left:0.250389 doorway,:0.097737 study,:0.094249 wait:0.019869 the:0.017660 Exit:0.014379 through:0.012142 living:0.011816 room:0.010239
+6	23	stairs.:0.337930 doorway,:0.094548 left:0.088350 through:0.082090 the:0.069511 doorway:0.054676 to:0.053525 wait:0.042599 the:0.034849 the:0.029837
+7	25	stairs.:0.231268 doorway,:0.159363 to:0.138795 left:0.094574 the:0.068353 the:0.052559 doorway:0.045150 study,:0.040855 wait:0.030610 the:0.025583
+8	28	lamp:0.318954 stairs.:0.226195 doorway,:0.124919 the:0.090906 left:0.090736 study,:0.054468 through:0.032116 the:0.016626 wait:0.014626 to:0.008904
+9	33	stairs.:0.443817 left:0.134547 doorway,:0.094510 walk:0.067387 study,:0.053161 doorway:0.044604 to:0.037758 the:0.031643 at:0.025198 wait:0.019013
+10	35	the:0.229004 at:0.204537 stairs.:0.121901 left:0.097855 to:0.089506 doorway:0.052893 through:0.037956 doorway,:0.037770 living:0.030647 walk:0.022287
+11	38	stairs.:0.239511 doorway,:0.184909 to:0.112690 study,:0.090092 kitchen:0.077985 left:0.054962 doorway:0.044787 at:0.035843 the:0.023359 wait:0.021666
+12	32	stairs.:0.287866 doorway,:0.209024 study,:0.154880 the:0.070170 at:0.068404 wait:0.064189 the:0.058007 to:0.026121 kitchen:0.018367 to:0.015945
+13	32	doorway,:0.236286 study,:0.215284 stairs.:0.160216 the:0.117190 left:0.090713 wait:0.079180 to:0.040371 to:0.022941 the:0.020688 through:0.009398
+14	43	stairs.:0.407470 left:0.112685 doorway,:0.105419 at:0.063642 to:0.063238 kitchen:0.045945 doorway:0.036596 kitchen:0.033779 study,:0.027573 the:0.025647

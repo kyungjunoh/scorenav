@@ -1,0 +1,38 @@
+episode_id: 265
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 2838
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁fac ing ▁towards ▁the ▁she lv es , ▁turn ▁right ▁and ▁move ▁forward . ▁Keep ▁moving ▁forward . ▁You ▁can ▁see ▁an ▁ar ch ▁opposite ▁to ▁you ▁and ▁a ▁photo ▁frame , ▁move ▁towards ▁that ▁ar ch . ▁Continue ▁moving ▁forward . ▁Turn ▁right ▁you ▁can ▁see ▁a ▁n arrow ▁path , ▁move ▁in ▁the ▁path ▁till ▁you ▁see ▁white ▁cup board s ▁to ▁your ▁left . ▁Now ▁move ▁towards ▁the ▁white ▁cup board s . ▁Turn ▁left ▁and ▁move ▁forward , ▁you ▁are ▁fac ing ▁towards ▁the ▁sin k . ▁Turn ▁right ▁and ▁move ▁towards ▁the ▁brown ▁cup board s ▁which ▁is ▁opposite ▁to ▁you . ▁Turn ▁left ▁and ▁move ▁forward . ▁Turn ▁left ▁you ▁can ▁see ▁an ▁open ▁door , ▁move ▁out ▁of ▁the ▁room . ▁Turn ▁left ▁you ▁can ▁see ▁an ▁open ▁door ▁right ▁opposite ▁to ▁you , ▁move ▁towards ▁that ▁door . ▁Now ▁enter ▁into ▁the ▁room ▁and ▁move ▁towards ▁the ▁din ning ▁table . ▁Move ▁towards ▁the ▁mirror ▁which ▁is ▁to ▁your ▁left . ▁You ▁are ▁standing ▁near ▁the ▁din ning ▁table ▁fac ing ▁towards ▁the ▁ar ch , ▁the ▁position ▁you ▁are ▁standing ▁is ▁your ▁final ▁destination . </s>
+
+[detokenized]
+You are facing towards the shelves, turn right and move forward. Keep moving forward. You can see an arch opposite to you and a photo frame, move towards that arch. Continue moving forward. Turn right you can see a narrow path, move in the path till you see white cupboards to your left. Now move towards the white cupboards. Turn left and move forward, you are facing towards the sink. Turn right and move towards the brown cupboards which is opposite to you. Turn left and move forward. Turn left you can see an open door, move out of the room. Turn left you can see an open door right opposite to you, move towards that door. Now enter into the room and move towards the dinning table. Move towards the mirror which is to your left. You are standing near the dinning table facing towards the arch, the position you are standing is your final destination.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	right:0.410789 and:0.074605 shelves,:0.044638 are:0.042647 turn:0.038884 arch,:0.031775 facing:0.029216 forward,:0.014643 left.:0.014240 You:0.012257
+1	5	Keep:0.346901 move:0.097990 moving:0.072490 forward.:0.030730 forward.:0.028159 forward.:0.026623 photo:0.026025 dinning:0.023678 arch.:0.023015 sink.:0.019736
+2	8	Keep:0.211497 move:0.116593 towards:0.082884 turn:0.050246 photo:0.028134 a:0.027879 frame,:0.025764 moving:0.025120 forward.:0.020960 dinning:0.018862
+3	10	towards:0.200465 move:0.112878 frame,:0.108960 you:0.038090 You:0.032799 is:0.028902 Turn:0.028694 arch.:0.021666 see:0.021454 can:0.020509
+4	14	that:0.173499 frame,:0.069110 right:0.059323 dinning:0.044540 Continue:0.042163 move:0.034541 Turn:0.034233 table:0.033406 dinning:0.028785 a:0.024620
+5	15	moving:0.149086 Continue:0.110360 forward.:0.060174 dinning:0.039070 cupboards.:0.033511 dinning:0.030973 table:0.030423 to:0.025210 your:0.023836 table.:0.020214
+6	16	forward.:0.158703 see:0.110198 a:0.068956 right:0.066998 Turn:0.064669 moving:0.051332 can:0.045161 you:0.041505 dinning:0.026977 table:0.018923
+7	20	forward.:0.261923 in:0.096411 till:0.080736 move:0.061111 right:0.046773 table:0.034481 dinning:0.032044 Turn:0.031270 your:0.022249 the:0.020813
+8	22	till:0.164208 in:0.153193 forward.:0.084544 path:0.041288 cupboards.:0.033821 moving:0.033531 dinning:0.033261 table:0.031838 you:0.020728 the:0.020639
+9	24	forward.:0.165710 till:0.152346 right:0.041983 path,:0.039347 dinning:0.032081 table:0.029236 dinning:0.025680 the:0.025662 left.:0.022972 near:0.021295
+10	27	till:0.327291 you:0.048650 dinning:0.044236 table:0.031798 see:0.029964 cupboards.:0.028964 table.:0.028022 the:0.028005 left.:0.026557 near:0.024650
+11	29	see:0.179508 Now:0.087734 till:0.054097 dinning:0.045963 forward.:0.045819 Turn:0.044812 you:0.038176 table.:0.034439 table:0.033372 right:0.032343
+12	33	move:0.137858 see:0.116147 towards:0.092790 table:0.053754 move:0.041556 dinning:0.038568 towards:0.032045 the:0.028191 Now:0.027999 you:0.024122
+13	37	right:0.217904 left:0.103697 and:0.101481 Turn:0.094227 cupboards.:0.064440 Keep:0.054010 arch,:0.043219 Turn:0.036976 towards:0.026140 move:0.021423
+14	38	move:0.252600 you:0.085630 move:0.070740 cupboards:0.038637 arch.:0.038572 forward.:0.037599 left.:0.027098 forward.:0.026614 dinning:0.025603 dinning:0.021316
+15	40	sink.:0.173750 move:0.071768 move:0.049061 and:0.040449 move:0.040243 forward.:0.037185 arch.:0.027232 arch,:0.026995 white:0.024238 left.:0.022737
+16	41	and:0.134390 right:0.111168 Turn:0.062009 arch,:0.047229 left:0.046025 move:0.045200 move:0.044589 Turn:0.039265 opposite:0.026401 dinning:0.020805
+17	44	right:0.219933 Turn:0.150495 move:0.083841 sink.:0.066627 move:0.050888 forward.:0.043146 Turn:0.043040 left:0.035244 arch,:0.033872 and:0.032128
+18	48	see:0.163700 forward.:0.125392 door,:0.083860 left:0.059263 move:0.054783 dinning:0.053360 mirror:0.043274 Turn:0.037547 table:0.029759 Turn:0.022978
+19	52	left:0.293162 Turn:0.193793 Turn:0.049570 right:0.048175 you:0.028984 door,:0.026975 and:0.021297 mirror:0.020909 right:0.020625 table:0.020038
+20	55	to:0.252656 door,:0.186851 arch,:0.080874 mirror:0.059919 left:0.039990 Turn:0.037962 left.:0.036122 left:0.027001 an:0.026223 which:0.018475
+21	57	see:0.168430 left:0.129409 you:0.084265 can:0.069104 Turn:0.063408 dinning:0.044101 left.:0.039820 mirror:0.036143 Turn:0.035629 left:0.034908
+22	58	opposite:0.214956 right:0.212679 to:0.078630 left:0.050569 Move:0.043232 dinning:0.027781 left.:0.025571 Now:0.024739 towards:0.024734 arch,:0.018580
+23	60	opposite:0.188312 Now:0.128346 near:0.113618 move:0.097058 right:0.096225 arch,:0.060486 left:0.031650 enter:0.028215 mirror:0.025043 towards:0.023508
+24	64	move:0.169853 towards:0.101246 Now:0.081716 arch,:0.080426 near:0.057194 Move:0.050237 towards:0.045247 to:0.045082 left:0.034069 left.:0.033778

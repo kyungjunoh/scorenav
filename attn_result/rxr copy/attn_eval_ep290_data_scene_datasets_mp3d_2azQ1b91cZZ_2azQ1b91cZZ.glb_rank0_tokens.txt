@@ -1,0 +1,29 @@
+episode_id: 290
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 905
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Current ly ▁fac ing ▁towards ▁a ▁wall , ▁turn ▁slightly ▁right ▁and ▁exit ▁through ▁the ▁door , ▁Now ▁turn ▁towards ▁your ▁right ▁and ▁enter ▁the ▁open ▁ar ch ▁and ▁pass ▁through ▁the ▁other ▁open ▁ar ch . ▁Now ▁you ▁can ▁see ▁a ▁kitchen ▁counter ▁table , ▁move ▁towards ▁it , ▁turn ▁to ▁your ▁left , ▁you ▁can ▁see ▁a ▁hall way ▁of ▁open ▁ar ches , ▁move ▁towards ▁it , ▁turn ▁to ▁your ▁right ▁and ▁enter ▁the ▁first ▁room ▁on ▁the ▁right . ▁Can ▁see ▁a ▁di ning ▁table ▁with ▁some ▁chair s , ▁take ▁a ▁s light ▁left ▁and ▁move ▁towards ▁the ▁other ▁side ▁of ▁the ▁di ning ▁table , ▁now ▁you ▁are ▁near ▁a ▁lamp ▁ . ▁Turn ▁to ▁your ▁left ▁and ▁stand ▁near ▁the ▁entra nce ▁of ▁the ▁open ▁ar ch , ▁that ▁is ▁your ▁end ▁point . </s>
+
+[detokenized]
+Currently facing towards a wall, turn slightly right and exit through the door, Now turn towards your right and enter the open arch and pass through the other open arch. Now you can see a kitchen counter table, move towards it, turn to your left, you can see a hallway of open arches, move towards it, turn to your right and enter the first room on the right. Can see a dining table with some chairs, take a slight left and move towards the other side of the dining table, now you are near a lamp . Turn to your left and stand near the entrance of the open arch, that is your end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	3	right:0.146012 Now:0.095089 your:0.067397 slightly:0.064874 right:0.060962 towards:0.057920 turn:0.053963 and:0.042773 door,:0.030745 the:0.024355
+1	5	enter:0.140402 the:0.111474 and:0.087930 open:0.049152 arch:0.039285 is:0.027805 arch,:0.016722 chairs,:0.015901 that:0.015681 it,:0.015518
+2	7	the:0.120206 pass:0.094696 other:0.088130 through:0.061542 right:0.042358 arches,:0.040447 towards:0.037792 and:0.037386 move:0.031555 point.:0.031455
+3	8	move:0.265996 pass:0.096881 towards:0.040129 the:0.038222 and:0.037562 your:0.025371 right:0.020310 your:0.019349 turn:0.018355 through:0.017533
+4	12	move:0.121762 left,:0.114823 can:0.068312 turn:0.047518 chairs,:0.044417 to:0.042932 towards:0.040916 your:0.037605 towards:0.031502 you:0.030172
+5	15	towards:0.340036 move:0.127903 arch,:0.040575 left,:0.034639 on:0.032765 right.:0.029475 the:0.027254 other:0.026549 your:0.025638 side:0.019833
+6	17	towards:0.135434 your:0.096174 right:0.088400 to:0.075543 left,:0.061994 first:0.054471 turn:0.051210 right.:0.043699 enter:0.034603 the:0.031593
+7	19	first:0.146254 room:0.136092 enter:0.109888 the:0.091586 left,:0.039727 arch,:0.037900 slight:0.031459 near:0.029302 a:0.024246 side:0.023101
+8	20	right.:0.158209 dining:0.083404 Can:0.083115 first:0.082166 room:0.070151 on:0.046144 left,:0.037306 right:0.030930 the:0.029808 to:0.028238
+9	22	left:0.448859 dining:0.127405 a:0.060862 right.:0.052966 near:0.037834 and:0.029086 and:0.026983 are:0.021910 on:0.017082 right:0.015069
+10	23	move:0.080353 the:0.070238 and:0.057944 pass:0.056892 left,:0.054646 side:0.046532 other:0.032756 room:0.031622 your:0.031303 on:0.030456
+11	25	dining:0.177932 left:0.083870 table,:0.081235 of:0.079304 arch,:0.042862 your:0.034547 move:0.034023 a:0.034000 the:0.028441 near:0.024101
+12	29	table,:0.113542 the:0.069421 towards:0.058113 the:0.056529 dining:0.055547 of:0.047579 other:0.045949 entrance:0.040952 side:0.037555 left,:0.036976
+13	35	your:0.108294 arch,:0.083053 take:0.080571 left:0.080026 entrance:0.067407 Turn:0.062645 near:0.040702 a:0.037012 left,:0.032092 and:0.030540
+14	38	arch,:0.103318 near:0.062440 move:0.062152 table,:0.048781 .:0.047590 a:0.045693 left:0.043385 entrance:0.043123 you:0.040323 towards:0.038091
+15	0	arch,:0.367616 the:0.087450 .:0.066253 the:0.048360 entrance:0.047618 near:0.039407 of:0.036092 stand:0.031496 and:0.029553 you:0.021259

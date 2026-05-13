@@ -1,0 +1,23 @@
+episode_id: 1685
+scene_id: data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Go ▁through ▁the ▁living ▁room ▁and ▁turn ▁left ▁in ▁between ▁the ▁cou ches ▁and ▁the ▁kitchen ▁counter . ▁Go ▁down ▁the ▁hall ▁then ▁take ▁a ▁right ▁before ▁reach ing ▁the ▁front ▁door ▁and ▁stop ▁between ▁the ▁two ▁door s ▁to ▁the ▁side . </s>
+
+[detokenized]
+Go through the living room and turn left in between the couches and the kitchen counter. Go down the hall then take a right before reaching the front door and stop between the two doors to the side.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	through:0.202663 living:0.175799 couches:0.172091 stop:0.065327 side.:0.037812 the:0.031810 Go:0.030541 down:0.030153 then:0.029768 the:0.026835
+1	7	left:0.308875 turn:0.240920 down:0.085093 through:0.044229 in:0.040421 Go:0.032967 stop:0.031818 kitchen:0.024419 living:0.021284 then:0.018293
+2	11	left:0.164374 the:0.135072 turn:0.119002 counter.:0.082882 couches:0.070194 and:0.041261 Go:0.038817 stop:0.036815 and:0.032646 and:0.032518
+3	12	down:0.172601 hall:0.115611 the:0.103344 living:0.072907 doors:0.057531 counter.:0.054142 left:0.046320 and:0.044743 side.:0.044157 to:0.043674
+4	15	the:0.123218 down:0.116410 hall:0.102032 and:0.055844 to:0.051019 counter.:0.049715 the:0.045208 side.:0.044671 living:0.040585 room:0.038478
+5	19	the:0.179833 down:0.150128 doors:0.062001 counter.:0.061823 hall:0.061334 to:0.054922 the:0.054050 side.:0.046703 couches:0.045553 room:0.031106
+6	21	take:0.228895 down:0.112332 the:0.099055 right:0.076438 left:0.055673 a:0.051952 living:0.042348 counter.:0.035238 to:0.032569 Go:0.025014
+7	23	take:0.204783 a:0.113879 door:0.072803 right:0.065707 before:0.061423 doors:0.044772 down:0.039531 side.:0.039136 counter.:0.038578 couches:0.035132
+8	26	right:0.217829 a:0.151716 side.:0.140233 take:0.092579 front:0.038674 reaching:0.036277 the:0.035558 the:0.028542 to:0.026214 and:0.020616
+9	0	doors:0.362080 right:0.133087 reaching:0.131728 the:0.074007 front:0.073115 take:0.071885 a:0.051837 the:0.034280 to:0.021325 between:0.008444

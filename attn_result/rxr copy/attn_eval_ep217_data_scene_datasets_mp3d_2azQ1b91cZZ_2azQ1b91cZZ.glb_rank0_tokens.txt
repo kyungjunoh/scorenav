@@ -1,0 +1,38 @@
+episode_id: 217
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 589
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁are ▁fac ing ▁towards ▁a ▁wood en ▁table . ▁S light ly ▁turn ▁left ▁and ▁move ▁towards ▁the ▁cou ch . ▁Now ▁you ▁are ▁standing ▁behind ▁the ▁cou ch ▁fac ing ▁towards ▁the ▁fire ▁place . ▁Turn ▁left ▁and ▁walk ▁straight ly ▁behind ▁the ▁bar ▁chair s ▁till ▁you ▁find ▁a ▁wood en ▁table ▁in ▁front ▁of ▁you . ▁S light ly ▁turn ▁left ▁and ▁walk ▁through ▁the ▁open ▁door . ▁Now ▁walk ▁straight ly ▁towards ▁the ▁another ▁open ▁door ▁and ▁enter ▁into ▁the ▁room . ▁There ▁is ▁a ▁di ning ▁table ▁on ▁your ▁left ▁side . ▁Now ▁walk ▁straight ly ▁towards ▁the ▁cou ch . ▁S light ly ▁turn ▁right ▁and ▁move ▁towards ▁the ▁slid ing ▁glass ▁door . ▁Walk ▁through ▁the ▁door . ▁Now ▁turn ▁around ▁and ▁move ▁towards ▁the ▁first ▁glass ▁window . ▁Now ▁you ▁are ▁standing ▁in ▁front ▁of ▁the ▁glass ▁window . ▁There ▁is ▁a ▁tea - po i ▁on ▁your ▁left ▁side ▁and ▁a ▁TV ▁on ▁your ▁right ▁side . ▁That ▁will ▁be ▁the ▁end ▁point . </s>
+
+[detokenized]
+You are facing towards a wooden table. Slightly turn left and move towards the couch. Now you are standing behind the couch facing towards the fire place. Turn left and walk straightly behind the bar chairs till you find a wooden table in front of you. Slightly turn left and walk through the open door. Now walk straightly towards the another open door and enter into the room. There is a dining table on your left side. Now walk straightly towards the couch. Slightly turn right and move towards the sliding glass door. Walk through the door. Now turn around and move towards the first glass window. Now you are standing in front of the glass window. There is a tea-poi on your left side and a TV on your right side. That will be the end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	5	Slightly:0.240487 move:0.159033 and:0.078558 left:0.051769 the:0.046499 towards:0.022352 couch:0.021628 place.:0.018952 dining:0.018839 chairs:0.017792
+1	9	move:0.160890 couch.:0.132170 left:0.078285 towards:0.067871 chairs:0.060549 Turn:0.050452 place.:0.040724 a:0.040719 behind:0.029196 table:0.028110
+2	13	behind:0.098987 the:0.095325 couch:0.087805 place.:0.070872 side.:0.053491 left:0.049893 Turn:0.049130 and:0.039377 couch.:0.025257 chairs:0.024028
+3	14	walk:0.260229 straightly:0.181353 facing:0.057696 behind:0.034847 room.:0.030016 wooden:0.023821 dining:0.021034 you.:0.018513 a:0.016442 couch.:0.016337
+4	17	walk:0.228433 straightly:0.206028 dining:0.094745 Turn:0.045539 table:0.045394 behind:0.027140 left:0.026315 Slightly:0.025343 turn:0.021446 and:0.020200
+5	18	straightly:0.245970 walk:0.183713 dining:0.067775 Slightly:0.040707 table:0.032088 left:0.023399 door.:0.023176 open:0.019613 in:0.019476 and:0.019474
+6	20	walk:0.176230 straightly:0.171711 Slightly:0.106752 dining:0.083222 behind:0.051755 table:0.033050 left:0.027027 Turn:0.026775 and:0.025360 Now:0.019783
+7	21	straightly:0.276677 Slightly:0.104506 dining:0.074970 behind:0.065965 table:0.058071 walk:0.042604 room.:0.023249 door.:0.018292 you:0.017154 door.:0.016516
+8	24	Slightly:0.164637 straightly:0.150891 behind:0.059250 in:0.057147 dining:0.056683 left:0.046053 TV:0.039590 Turn:0.030510 turn:0.028343 table:0.026663
+9	25	left:0.155667 and:0.083733 Slightly:0.083605 turn:0.077143 bar:0.039387 chairs:0.029014 another:0.028469 door.:0.027892 open:0.027260 the:0.025214
+10	28	straightly:0.130085 walk:0.090502 towards:0.086387 Now:0.067481 left:0.062061 the:0.052840 couch.:0.050563 another:0.038275 tea-poi:0.034447 towards:0.024467
+11	29	straightly:0.237094 towards:0.123719 the:0.042311 couch.:0.035005 towards:0.033385 another:0.028362 front:0.028281 a:0.023793 the:0.022586 the:0.021073
+12	34	straightly:0.272091 towards:0.120477 TV:0.053896 tea-poi:0.052895 towards:0.040004 the:0.037501 a:0.032628 another:0.029707 left:0.026562 you.:0.024775
+13	35	towards:0.143203 TV:0.088862 straightly:0.079945 the:0.069585 a:0.064355 room.:0.042935 the:0.042499 left:0.037967 enter:0.036066 Slightly:0.028539
+14	39	There:0.076616 room.:0.062738 straightly:0.047855 TV:0.045439 table:0.045323 a:0.044114 dining:0.043143 left:0.039154 straightly:0.038423 tea-poi:0.033755
+15	41	Now:0.229329 straightly:0.164898 a:0.075040 There:0.055037 TV:0.051618 tea-poi:0.043221 Slightly:0.039327 a:0.038683 walk:0.027886 turn:0.025694
+16	45	straightly:0.234705 Now:0.141854 on:0.063183 right:0.062213 turn:0.059152 Slightly:0.032955 left:0.030144 walk:0.030053 tea-poi:0.028100 There:0.024395
+17	46	straightly:0.323034 towards:0.074252 turn:0.071001 TV:0.063098 There:0.039439 right:0.032510 a:0.029277 left:0.028606 couch.:0.021702 Slightly:0.021383
+18	50	straightly:0.287323 There:0.062177 towards:0.055814 turn:0.053095 couch.:0.048937 left:0.040476 glass:0.035213 right:0.033192 Turn:0.026398 glass:0.025909
+19	52	straightly:0.246469 There:0.084251 towards:0.078520 door.:0.038132 glass:0.037757 walk:0.032396 couch.:0.031825 Now:0.027168 glass:0.026066 left:0.025331
+20	54	door.:0.112450 Now:0.083591 move:0.065264 straightly:0.064525 door.:0.042701 of:0.033460 the:0.031872 towards:0.028438 window.:0.024885 window.:0.023724
+21	58	straightly:0.155912 door.:0.103380 towards:0.059840 window.:0.055231 Now:0.050385 move:0.041100 the:0.034322 glass:0.031579 tea-poi:0.030297 left:0.024236
+22	56	turn:0.133110 Slightly:0.073913 and:0.066316 Now:0.055791 right:0.052063 right:0.047934 around:0.045826 You:0.042702 and:0.034548 are:0.033351
+23	65	Now:0.183075 window.:0.129232 tea-poi:0.102313 straightly:0.079879 door.:0.043628 towards:0.040438 left:0.031548 glass:0.029973 and:0.024584 the:0.024399
+24	65	Now:0.241371 tea-poi:0.162321 door.:0.122175 left:0.047062 in:0.046475 standing:0.041712 turn:0.041300 of:0.032842 Turn:0.022137 and:0.019914

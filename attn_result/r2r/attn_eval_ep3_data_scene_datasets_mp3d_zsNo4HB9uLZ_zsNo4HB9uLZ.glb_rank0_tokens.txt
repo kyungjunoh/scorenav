@@ -1,0 +1,19 @@
+episode_id: 3
+scene_id: data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Go ▁out ▁of ▁the ▁room ▁you ' re ▁in . ▁Turn ▁left . ▁Go ▁po ast ▁the ▁di ning ▁room ▁and ▁into ▁the ▁living ▁room . ▁Wait ▁right ▁by ▁the ▁coffee ▁table . </s>
+
+[detokenized]
+Go out of the room you're in. Turn left. Go poast the dining room and into the living room. Wait right by the coffee table.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	4	Turn:0.220469 left.:0.195516 of:0.092747 out:0.060510 Wait:0.059345 the:0.057558 you're:0.049873 table.:0.038039 room.:0.032279 dining:0.031981
+1	5	left.:0.148800 Turn:0.128782 out:0.089988 dining:0.086494 room:0.068746 poast:0.061318 the:0.054561 Wait:0.052036 of:0.042716 in.:0.040553
+2	9	left.:0.263045 Turn:0.209843 you're:0.076263 table.:0.060242 in.:0.059946 room.:0.046318 Wait:0.045183 the:0.029294 dining:0.028228 poast:0.027740
+3	10	poast:0.381254 coffee:0.103266 dining:0.057493 table.:0.048035 you're:0.044756 living:0.041219 by:0.036790 the:0.035969 room.:0.031980 room:0.031655
+4	16	poast:0.235854 the:0.101565 dining:0.080984 room:0.070234 room:0.064010 table.:0.060362 coffee:0.049882 and:0.038637 of:0.038552 into:0.036340
+5	0	table.:0.243586 into:0.152857 by:0.147325 and:0.105731 the:0.088797 poast:0.080991 coffee:0.067493 room.:0.062994 the:0.026015 in.:0.012786

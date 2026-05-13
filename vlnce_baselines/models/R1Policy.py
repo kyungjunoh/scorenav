@@ -164,7 +164,8 @@ class ETP(Net):
                 nav_types=None, view_lens=None,
                 gmap_vp_ids=None, gmap_step_ids=None,
                 gmap_img_fts=None, gmap_pos_fts=None, 
-                gmap_masks=None, gmap_visited_masks=None, gmap_pair_dists=None, gmap_task_embeddings=None):
+                gmap_masks=None, gmap_visited_masks=None, gmap_pair_dists=None, gmap_task_embeddings=None,
+                return_attentions: bool = False):
 
         if mode == 'language':
             encoded_sentence = self.vln_bert.forward_txt(
@@ -357,7 +358,8 @@ class ETP(Net):
                 txt_embeds, txt_masks, 
                 gmap_vp_ids, gmap_step_ids,
                 gmap_img_fts, gmap_pos_fts, 
-                gmap_masks, gmap_visited_masks, gmap_pair_dists, gmap_task_embeddings
+                gmap_masks, gmap_visited_masks, gmap_pair_dists, gmap_task_embeddings,
+                return_attentions=return_attentions,
             )
             return outs
 

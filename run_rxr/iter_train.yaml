@@ -31,7 +31,7 @@ EVAL:
   EPISODE_COUNT: -1
   EPISODE_ID: None
   # EPISODE_COUNT: 10
-  # EPISODE_ID: ['1100','2100','3100','4100','5100','6100','7100','8100','9100','10100']
+  # EPISODE_ID: ['42']
   CKPT_PATH_DIR: ''
   fast_eval: False
 
@@ -98,6 +98,11 @@ GRPO:
 
 MODEL:
   task_type: rxr
+
+  # Attention dump (step x token) for analysis
+  DUMP_INSTR_ATTN: False
+  TOKENIZER_PATH: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+  INSTR_ATTN_DIR: /data/kyungjun/VLN/ETP-R1/attn_result
 
   policy_name: R1Policy
   NUM_ANGLES: 12

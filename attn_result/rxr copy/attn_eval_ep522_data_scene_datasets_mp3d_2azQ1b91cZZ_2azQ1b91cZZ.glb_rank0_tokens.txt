@@ -1,0 +1,38 @@
+episode_id: 522
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 94290
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Slide ▁little ▁right ▁and ▁walk ▁straight ▁along ▁the ▁path ▁towards ▁the ▁pot ted ▁plant , ▁now ▁slide ▁left , ▁now ▁again ▁slide ▁right ▁towards ▁the ▁stair case , ▁now ▁walk ▁up ▁the ▁steps , ▁now ▁slide ▁left ▁and ▁walk ▁straight , ▁now ▁again ▁slide ▁right ▁and ▁walk ▁straight ▁along ▁the ▁n arrow ▁path , ▁now ▁slide ▁left ▁and ▁enter ▁into ▁the ▁open ▁door ▁and ▁walk ▁straight ▁along ▁the ▁path ▁towards ▁the ▁sofa , ▁now ▁slide ▁little ▁left ▁near ▁in ▁between ▁the ▁sofa ▁and ▁walk ▁towards ▁the ▁open ▁door , ▁now ▁slide ▁right ▁and ▁walk ▁straight ▁towards ▁the ▁open ▁entra nce , ▁now ▁immediately ▁take ▁left ▁and ▁walk ▁straight ▁towards ▁the ▁open ▁door , ▁enter ▁into ▁the ▁bathroom , ▁now ▁walk ▁straight ▁towards ▁the ▁bath tub ▁and ▁you ▁have ▁reached ▁your ▁destination . </s>
+
+[detokenized]
+Slide little right and walk straight along the path towards the potted plant, now slide left, now again slide right towards the staircase, now walk up the steps, now slide left and walk straight, now again slide right and walk straight along the narrow path, now slide left and enter into the open door and walk straight along the path towards the sofa, now slide little left near in between the sofa and walk towards the open door, now slide right and walk straight towards the open entrance, now immediately take left and walk straight towards the open door, enter into the bathroom, now walk straight towards the bathtub and you have reached your destination.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	2	right:0.298043 little:0.105663 your:0.069049 and:0.065848 Slide:0.053530 bathtub:0.033589 left,:0.028338 path:0.021709 the:0.015978 towards:0.015640
+1	10	along:0.144663 path:0.092524 the:0.089595 bathtub:0.077298 towards:0.064618 towards:0.054438 your:0.035629 you:0.033414 right:0.031988 and:0.029411
+2	11	along:0.308960 towards:0.088518 left,:0.078129 right:0.060795 bathtub:0.058703 the:0.051485 now:0.035545 and:0.020989 slide:0.017758 towards:0.017660
+3	16	along:0.218378 the:0.116310 left,:0.078418 towards:0.070823 bathtub:0.066979 slide:0.062042 towards:0.051286 right:0.047856 the:0.019606 towards:0.015225
+4	20	the:0.178563 towards:0.136582 left,:0.084834 bathtub:0.070531 right:0.064393 staircase,:0.055162 towards:0.046865 walk:0.043581 along:0.039489 slide:0.017336
+5	22	right:0.288147 towards:0.217613 left,:0.206415 slide:0.033039 now:0.030368 staircase,:0.023471 path,:0.022192 straight,:0.021821 steps,:0.017581 plant,:0.016482
+6	27	staircase,:0.255852 walk:0.115941 straight,:0.086916 left,:0.072779 now:0.070472 bathtub:0.038628 the:0.022039 open:0.019128 bathroom,:0.017584 enter:0.016802
+7	30	staircase,:0.428614 left,:0.070447 now:0.067699 the:0.042327 bathtub:0.024754 slide:0.021703 left:0.015171 bathroom,:0.015091 along:0.012434 the:0.010957
+8	34	staircase,:0.165065 left,:0.116321 and:0.079272 left:0.053156 now:0.048210 now:0.042778 slide:0.037112 right:0.035811 slide:0.025401 bathtub:0.022220
+9	37	walk:0.130160 slide:0.123018 steps,:0.093808 up:0.088560 staircase,:0.073513 the:0.059866 the:0.047844 left:0.040228 now:0.019466 entrance,:0.016085
+10	39	walk:0.329191 walk:0.062698 straight,:0.054970 now:0.054319 and:0.054087 slide:0.042895 left:0.029121 now:0.026569 bathtub:0.016109 steps,:0.015296
+11	40	walk:0.299342 straight,:0.084368 walk:0.059969 left:0.053116 now:0.042726 now:0.041460 slide:0.033048 and:0.026140 bathtub:0.021482 right:0.019952
+12	42	walk:0.250307 slide:0.182660 straight,:0.121584 and:0.063266 walk:0.062437 right:0.034150 and:0.026343 the:0.022130 slide:0.018702 steps,:0.014774
+13	44	straight,:0.246295 walk:0.120215 along:0.086717 bathtub:0.034127 again:0.029246 and:0.028807 walk:0.025854 sofa,:0.025425 bathroom,:0.023706 now:0.022693
+14	47	straight,:0.169165 right:0.146581 walk:0.127490 slide:0.095286 along:0.079965 and:0.067886 left:0.066703 now:0.032702 now:0.020950 bathtub:0.020180
+15	50	straight,:0.251332 slide:0.123486 walk:0.093407 along:0.069599 right:0.069232 now:0.036363 and:0.029466 bathtub:0.023315 left:0.021424 bathroom,:0.020279
+16	52	right:0.172314 slide:0.146062 and:0.119706 left:0.110142 left,:0.078483 walk:0.067819 path,:0.047954 now:0.041593 straight,:0.039452 along:0.027356
+17	54	right:0.154685 now:0.121180 narrow:0.118281 slide:0.063206 and:0.048573 again:0.045947 left:0.037744 left,:0.035959 path,:0.033686 sofa,:0.033479
+18	55	along:0.111525 path,:0.105661 straight,:0.083391 bathtub:0.069896 straight:0.061637 walk:0.060572 and:0.035050 narrow:0.028100 slide:0.026703 bathroom,:0.026036
+19	57	along:0.167518 walk:0.135068 bathtub:0.080366 path,:0.049914 straight,:0.042964 slide:0.032517 straight:0.029883 bathroom,:0.026922 again:0.023960 sofa,:0.021201
+20	59	slide:0.255696 right:0.159170 slide:0.083297 now:0.065417 narrow:0.060583 along:0.048258 the:0.031168 sofa,:0.020975 bathtub:0.017789 path,:0.016869
+21	62	the:0.168432 right:0.105989 straight:0.082810 slide:0.082119 narrow:0.055470 slide:0.052566 along:0.044931 path,:0.041962 walk:0.038535 and:0.028814
+22	65	along:0.142110 straight:0.122630 path,:0.090007 the:0.083389 bathtub:0.046203 narrow:0.034984 slide:0.034196 now:0.027110 enter:0.026283 near:0.023607
+23	69	straight:0.163552 along:0.121844 slide:0.091490 now:0.080076 bathtub:0.068247 and:0.061912 left:0.047401 slide:0.040982 the:0.025462 between:0.016462
+24	71	path:0.163638 the:0.110932 towards:0.063701 bathtub:0.061347 left:0.059183 along:0.042254 the:0.035521 near:0.035014 along:0.034089 now:0.032706

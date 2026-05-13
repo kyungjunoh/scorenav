@@ -351,20 +351,29 @@ def draw_mp3d_nodes(
     episode: VLNEpisode,
     graph: nx.Graph,
     meters_per_px: float,
+    current_position: Optional[List[float]] = None, # [추가] 현재 위치를 받음
 ) -> None:
-    n = get_nearest_node(
-        graph, (episode.start_position[0], episode.start_position[2])
-    )
-    starting_height = graph.nodes[n]["position"][1]
+    # 1. 기준 높이 설정 (현재 위치가 있으면 사용, 없으면 기존처럼 시작 위치 사용)
+    if current_position is not None:
+        ref_height = current_position[1]
+    else:
+        n = get_nearest_node(
+            graph, (episode.start_position[0], episode.start_position[2])
+        )
+        ref_height = graph.nodes[n]["position"][1]
+
     for node in graph:
         pos = graph.nodes[node]["position"]
 
-        # no obvious way to differentiate between floors. Use this for now.
-        if abs(pos[1] - starting_height) < 1.0:
+        # 2. [핵심 수정] 현재 층(높이)과 비슷한 노드만 그리기
+        # 높이 차이가 1.5m 이내인 것만 같은 층으로 간주
+        if abs(pos[1] - ref_height) < 1.5:
             r_x, r_y = habitat_maps.to_grid(
                 pos[2], pos[0], img.shape[0:2], sim
             )
 
-            # only paint if over a valid point
-            if img[r_x, r_y]:
-                drawpoint(img, (r_x, r_y), MAP_MP3D_WAYPOINT, meters_per_px)
+            # 3. 이미지 범위 체크 (안전장치)
+            if 0 <= r_x < img.shape[0] and 0 <= r_y < img.shape[1]:
+                # 지도상에 유효한 점일 때만 그리기 (선택 사항)
+                if img[r_x, r_y] != MAP_INVALID_POINT:
+                    drawpoint(img, (r_x, r_y), MAP_MP3D_WAYPOINT, meters_per_px)

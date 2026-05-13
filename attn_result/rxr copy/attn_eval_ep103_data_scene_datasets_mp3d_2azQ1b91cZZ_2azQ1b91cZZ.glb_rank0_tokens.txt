@@ -1,0 +1,19 @@
+episode_id: 103
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 13689
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ▁begin ▁in ▁a ▁room ▁with ▁a ▁mirror ▁on ▁the ▁right ▁and ▁a ▁brown , ▁tall ▁cabinet ▁directly ▁in ▁front ▁of ▁you . ▁Just ▁to ▁the ▁left ▁of ▁the ▁cabinet , ▁you ' re ▁going ▁to ▁see ▁a ▁door ▁to ▁another ▁room . ▁Walk ▁through ▁that ▁door , ▁and ▁you ' re ▁going ▁to ▁enter ▁a ▁room ▁with ▁a ▁white ▁carpet ▁with ▁a ▁combination ▁of ▁gra y , ▁green , ▁black ▁and ▁orang e ▁pattern s ▁on ▁it ▁and ▁a ▁dress er ▁in ▁front ▁of ▁you ▁to ▁the ▁right . ▁And ▁if ▁you ▁turn ▁to ▁the ▁left , ▁you ' re ▁going ▁to ▁see ▁a ▁set ▁of ▁closed ▁door s ▁just ▁beyond ▁the ▁carpet . ▁Walk ▁up ▁to ▁these ▁closed ▁door s ▁and ▁you ▁are ▁done . </s>
+
+[detokenized]
+You begin in a room with a mirror on the right and a brown, tall cabinet directly in front of you. Just to the left of the cabinet, you're going to see a door to another room. Walk through that door, and you're going to enter a room with a white carpet with a combination of gray, green, black and orange patterns on it and a dresser in front of you to the right. And if you turn to the left, you're going to see a set of closed doors just beyond the carpet. Walk up to these closed doors and you are done.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	5	left:0.174573 front:0.127799 Walk:0.114671 in:0.048047 to:0.042252 a:0.039388 left,:0.038737 carpet:0.031112 the:0.028651 you:0.028410
+1	7	left,:0.176306 white:0.111508 through:0.095391 to:0.055059 left:0.049880 turn:0.044732 you're:0.041973 the:0.041903 to:0.031589 a:0.025315
+2	9	left,:0.180740 white:0.111634 room:0.081633 patterns:0.072177 a:0.059746 enter:0.059274 to:0.043348 through:0.037387 turn:0.033976 the:0.024205
+3	11	turn:0.205367 left,:0.169861 to:0.156771 the:0.105082 you're:0.078987 you're:0.028000 doors:0.027197 going:0.024421 combination:0.019493 to:0.018152
+4	13	left,:0.136339 you're:0.124815 to:0.085084 the:0.070183 doors:0.068172 right.:0.064575 to:0.060127 going:0.052799 turn:0.050388 up:0.033093
+5	0	doors:0.231250 to:0.083194 to:0.080229 left,:0.064936 these:0.055503 done.:0.053314 doors:0.048132 turn:0.044524 up:0.043209 closed:0.028862

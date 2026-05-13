@@ -1,0 +1,38 @@
+episode_id: 218
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: 590
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁You ' re ▁fac ing ▁a ▁open ▁space ▁and ▁be side ▁you , ▁it ' s ▁a ▁kitchen ▁area ▁and ▁when ▁you ▁go ▁straight , ▁you ▁will ▁see ▁the ▁chair s ▁and ▁on ▁your ▁right ▁side ▁you ▁will ▁see ▁the ▁cou ch . ▁Go ▁in ▁between ▁the ▁chair s ▁and ▁the ▁cou ch ▁and ▁go ▁near ▁the ▁n arrow ▁ar ch ▁and ▁enter ▁to ▁the ▁next ▁room ▁and ▁take ▁left , ▁go ▁straight , ▁continue ▁going ▁straight . ▁On ▁the ▁way , ▁you ▁will ▁see ▁a ▁di ning ▁table ▁on ▁your ▁left , ▁keep ▁going ▁forward . ▁Now ▁you ▁can ▁see ▁a ▁sofa ▁set ▁on ▁your ▁left , ▁keep ▁going ▁forward ▁to ▁the ▁open ▁glass ▁door ▁and ▁exit ▁the ▁room . ▁Now ▁you ▁can ▁see ▁a ▁gre y ▁sofa ▁in ▁front ▁of ▁you ▁and ▁a ▁small ▁ rack ▁above ▁which ▁you ▁can ▁see ▁a ▁TV , ▁go ▁straight . ▁You ▁can ▁see ▁two ▁windows , ▁go ▁near ▁the ▁right ▁window , ▁it ▁is ▁your ▁end ▁point . </s>
+
+[detokenized]
+You're facing a open space and beside you, it's a kitchen area and when you go straight, you will see the chairs and on your right side you will see the couch. Go in between the chairs and the couch and go near the narrow arch and enter to the next room and take left, go straight, continue going straight. On the way, you will see a dining table on your left, keep going forward. Now you can see a sofa set on your left, keep going forward to the open glass door and exit the room. Now you can see a grey sofa in front of you and a small rack above which you can see a TV, go straight. You can see two windows, go near the right window, it is your end point.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+0	5	straight,:0.246389 go:0.224350 chairs:0.066606 between:0.034275 Go:0.024345 your:0.021828 dining:0.020096 you:0.016972 window,:0.014277 will:0.013568
+1	9	Go:0.146182 right:0.122253 on:0.065710 and:0.054215 open:0.047386 couch.:0.038245 go:0.031262 chairs:0.029789 when:0.023026 see:0.020609
+2	10	Go:0.167987 and:0.150505 dining:0.059639 table:0.041680 between:0.039185 window,:0.037335 next:0.032247 and:0.028504 left,:0.024812 windows,:0.024624
+3	14	and:0.191462 go:0.092685 dining:0.071331 left,:0.058323 chairs:0.043910 narrow:0.039675 and:0.037336 the:0.034380 table:0.033126 will:0.031128
+4	17	next:0.171328 enter:0.092252 to:0.089069 left,:0.066856 and:0.048197 the:0.039439 take:0.036168 chairs:0.021315 window,:0.019088 narrow:0.018010
+5	21	left,:0.378265 go:0.170728 take:0.086098 right:0.066967 window,:0.031018 and:0.025141 windows,:0.021138 two:0.012582 and:0.010296 arch:0.009828
+6	23	left,:0.139186 straight,:0.099057 continue:0.088516 keep:0.061139 going:0.059495 and:0.050099 enter:0.036879 way,:0.036119 window,:0.035217 straight.:0.027197
+7	20	right:0.106118 TV,:0.097187 near:0.076192 straight.:0.073365 straight,:0.064121 facing:0.049137 straight,:0.046651 left,:0.035925 forward.:0.033124 left,:0.032529
+8	22	straight,:0.111540 go:0.099480 left,:0.070953 straight,:0.060396 right:0.059546 go:0.035675 your:0.034307 side:0.032415 You're:0.027370 you:0.026437
+9	29	straight,:0.121693 right:0.079547 arch:0.074091 left,:0.071020 You're:0.044792 narrow:0.042779 straight,:0.041766 go:0.026798 go:0.025889 straight.:0.025184
+10	30	straight,:0.161961 You're:0.083504 your:0.078657 On:0.077422 left,:0.059204 on:0.054176 room:0.047249 right:0.039980 narrow:0.039827 side:0.037659
+11	32	straight,:0.098587 forward.:0.049470 You're:0.045763 between:0.035996 TV,:0.032351 couch.:0.031858 straight.:0.027834 straight,:0.025870 chairs:0.025364 go:0.023952
+12	33	go:0.098610 go:0.088503 You're:0.081512 room:0.057227 chairs:0.050632 straight,:0.041134 keep:0.038378 forward.:0.032224 your:0.026061 You:0.023865
+13	32	go:0.093059 You're:0.080325 room:0.069388 couch:0.050672 chairs:0.048753 straight,:0.048230 and:0.044612 the:0.044494 go:0.037459 keep:0.028686
+14	34	straight,:0.119485 arch:0.068514 go:0.060969 keep:0.060140 You're:0.055703 between:0.045825 Go:0.035693 left,:0.034880 narrow:0.026928 left,:0.021459
+15	32	straight,:0.082245 room:0.053345 narrow:0.051336 and:0.048774 go:0.046080 TV,:0.042074 arch:0.040472 way,:0.027717 the:0.025143 straight,:0.024320
+16	36	side:0.059426 right:0.056113 TV,:0.045096 You're:0.044333 facing:0.039940 straight,:0.035042 straight.:0.032831 straight,:0.030442 you:0.026790 couch:0.024068
+17	35	straight,:0.104791 room:0.075775 TV,:0.066811 straight,:0.055086 and:0.054151 you:0.031043 left,:0.029969 go:0.026450 the:0.025550 narrow:0.021974
+18	37	straight,:0.151312 right:0.046768 arch:0.046036 You're:0.045524 go:0.041910 TV,:0.040442 keep:0.034327 left,:0.033836 straight,:0.031674 side:0.030488
+19	38	straight,:0.096999 straight,:0.088607 you:0.044590 and:0.041658 room:0.038084 left,:0.033886 go:0.030410 going:0.028251 set:0.025092 sofa:0.023777
+20	41	chairs:0.072341 go:0.056199 straight,:0.039705 and:0.037492 the:0.030884 You're:0.030433 room:0.024717 couch:0.023775 couch.:0.023222 arch:0.022055
+21	35	straight,:0.091174 going:0.072039 arch:0.055213 between:0.054379 continue:0.053042 and:0.048857 left,:0.040329 couch:0.035044 near:0.028584 narrow:0.024583
+22	37	You're:0.073425 between:0.053552 arch:0.042994 left,:0.041573 room:0.036470 the:0.030280 right:0.027720 go:0.026091 narrow:0.025077 couch:0.023911
+23	43	straight.:0.080751 exit:0.079114 narrow:0.063091 between:0.048696 chairs:0.044052 straight,:0.043977 arch:0.038549 TV,:0.038506 couch.:0.031576 the:0.024015
+24	40	straight.:0.049191 exit:0.048225 and:0.045698 You're:0.044619 narrow:0.038956 straight,:0.038729 right:0.038284 TV,:0.036252 between:0.035186 arch:0.032367

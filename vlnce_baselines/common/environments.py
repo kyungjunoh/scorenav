@@ -51,6 +51,11 @@ class VLNCEDaggerEnv(habitat.RLEnv):
         self.video_dir = config.VIDEO_DIR
         self.video_frames = []
         self.plan_frames = []
+        self.pano_frames = []
+        self.front_frames = []
+        self.topdown_frames = []
+        self.no_gt_video_frames = []
+        self.no_gt_no_stop_video_frames = []
 
     def get_reward_range(self) -> Tuple[float, float]:
         # We don't use a reward for DAgger, but the baseline_registry requires
@@ -152,6 +157,109 @@ class VLNCEDaggerEnv(habitat.RLEnv):
         sim.set_agent_state(init_state.position, init_state.rotation)
         
         return post_pose
+
+    def _preview_turn(self, sim, ang):
+        act_l = HabitatSimActions.TURN_LEFT
+        act_r = HabitatSimActions.TURN_RIGHT
+        uni_l = sim.get_agent(0).agent_config.action_space[act_l].actuation.amount
+        ang_degree = math.degrees(ang)
+        ang_degree = round(ang_degree / uni_l) * uni_l
+
+        if 180 < ang_degree <= 360:
+            ang_degree -= 360
+        if ang_degree >= 0:
+            turns = [act_l] * (ang_degree // uni_l)
+        else:
+            turns = [act_r] * (-ang_degree // uni_l)
+
+        for turn in turns:
+            sim.step_without_obs(turn)
+
+    def _preview_single_step_control(self, sim, pos, tryout, path_positions=None):
+        act_f = HabitatSimActions.MOVE_FORWARD
+        uni_f = sim.get_agent(0).agent_config.action_space[act_f].actuation.amount
+        agent_state = sim.get_agent_state()
+        ang, dis = calculate_vp_rel_pos(
+            agent_state.position,
+            pos,
+            heading_from_quaternion(agent_state.rotation),
+        )
+
+        self._preview_turn(sim, ang)
+
+        ksteps = int(dis // uni_f)
+        if not tryout:
+            for _ in range(ksteps):
+                sim.step_without_obs(act_f)
+                if path_positions is not None:
+                    path_positions.append(sim.get_agent_state().position.tolist())
+            return
+
+        cnt = 0
+        for _ in range(ksteps):
+            sim.step_without_obs(act_f)
+            if sim.previous_step_collided:
+                break
+            cnt += 1
+            if path_positions is not None:
+                path_positions.append(sim.get_agent_state().position.tolist())
+
+        ksteps = ksteps - cnt
+        if ksteps <= 0:
+            return
+
+        try_ang = random.choice([math.radians(90), math.radians(270)])
+        self._preview_turn(sim, try_ang)
+        if try_ang == math.radians(90):
+            turn_seqs = [(0, 270), (330, 300), (330, 330), (300, 30), (330, 60), (330, 90)]
+        else:
+            turn_seqs = [(0, 90), (30, 60), (30, 30), (60, 330), (30, 300), (30, 270)]
+
+        for head_turn, tail_turn in turn_seqs:
+            self._preview_turn(sim, math.radians(head_turn))
+            prev_position = sim.get_agent_state().position
+            sim.step_without_obs(act_f)
+            post_position = sim.get_agent_state().position
+            if list(prev_position) != list(post_position):
+                if path_positions is not None:
+                    path_positions.append(post_position.tolist())
+                self._preview_turn(sim, math.radians(tail_turn))
+                for _ in range(ksteps):
+                    sim.step_without_obs(act_f)
+                    if sim.previous_step_collided:
+                        break
+                    if path_positions is not None:
+                        path_positions.append(sim.get_agent_state().position.tolist())
+                break
+
+    def preview_nav_observation(self, source_pos, source_ori, back_path, ghost_pos, tryout):
+        """Temporarily execute a nav action and restore the original simulator state."""
+        sim = self._env.sim
+        init_state = sim.get_agent_state()
+        try:
+            source_rotation = np.quaternion(source_ori[3], source_ori[0], source_ori[1], source_ori[2])
+            sim.set_agent_state(source_pos, source_rotation)
+            path_positions = []
+
+            if back_path is not None:
+                for path_pos in back_path:
+                    self._preview_single_step_control(sim, np.asarray(path_pos), tryout, path_positions)
+            self._preview_single_step_control(sim, np.asarray(ghost_pos), tryout, path_positions)
+
+            final_state = sim.get_agent_state()
+            observations = self.get_observation_at(final_state.position, final_state.rotation)
+            final_ori = np.array(
+                [*(final_state.rotation.imag), final_state.rotation.real],
+                dtype=np.float32,
+            )
+            return {
+                "observation": observations,
+                "position": final_state.position.tolist(),
+                "orientation": final_ori.tolist(),
+                "path_positions": path_positions,
+            }
+        finally:
+            sim.set_agent_state(init_state.position, init_state.rotation)
 
     def current_dist_to_refpath(self, path):
         sim = self._env.sim
@@ -319,12 +427,26 @@ class VLNCEDaggerEnv(habitat.RLEnv):
         observations = self._env.reset()
         if self.video_option:
             info = self.get_info(observations)
-            self.video_frames = [
-                navigator_video_frame(
-                    observations, 
-                    info,
-                )
-            ]
+            frame, pano, frame_no_gt, frame_no_gt_nostop = navigator_video_frame(
+                observations, info,
+            )
+            self.video_frames = [frame]
+            self.pano_frames = [pano]
+            self.no_gt_video_frames = [frame_no_gt]
+            self.no_gt_no_stop_video_frames = [frame_no_gt_nostop]
+            if "rgbfront" in observations:
+                self.front_frames = [observations["rgbfront"].copy()]
+            elif "rgb" in observations:
+                self.front_frames = [observations["rgb"].copy()]
+
+            # ← 추가: reset 시 초기 topdown 프레임
+            map_k = "top_down_map_vlnce" if "top_down_map_vlnce" in info else "top_down_map"
+            if map_k in info:
+                from habitat_extensions.utils import colorize_draw_agent_and_fit_to_height
+                topdown = colorize_draw_agent_and_fit_to_height(info[map_k], 224, None)
+                self.topdown_frames = [topdown]
+            else:
+                self.topdown_frames = []
         return observations
     
     def reset_current_episode(self):
@@ -337,24 +459,130 @@ class VLNCEDaggerEnv(habitat.RLEnv):
         )
         return observations
 
+    def _maybe_generate_gt_walk_video(
+        self,
+        vis_info: Optional[Dict[str, Any]],
+        metrics: Dict[str, float],
+        fps: int = 8,
+    ) -> None:
+        """Generate a simple video where the agent walks along gt_path.
+
+        This is intended for debugging/visualization. It does not change the
+        returned (obs, reward, done, info) of the original rollout.
+        """
+        if not self.video_option:
+            return
+        if vis_info is None:
+            return
+
+        gt_path = vis_info.get("gt_path", None)
+        if not gt_path:
+            return
+
+        # Keep original buffers intact; collect GT-walk frames separately.
+        prev_video_frames = self.video_frames
+        prev_pano_frames = self.pano_frames
+        prev_front_frames = self.front_frames
+        prev_no_gt_video_frames = self.no_gt_video_frames
+        prev_no_gt_no_stop_video_frames = self.no_gt_no_stop_video_frames
+        prev_plan_frames = self.plan_frames
+
+        try:
+            self.video_frames = []
+            self.pano_frames = []
+            self.front_frames = []
+            self.topdown_frames = []
+            self.no_gt_video_frames = []
+            self.no_gt_no_stop_video_frames = []
+            self.plan_frames = []
+
+            # Restart the same episode so we can step again even if the main
+            # rollout already ended.
+            observations = self.reset_current_episode()
+
+            # Add the initial frame (same style as normal videos).
+            info = self.get_info(observations)
+            obs_for_vis = {
+                k: (v.copy() if isinstance(v, np.ndarray) else v)
+                for k, v in observations.items()
+            }
+            base_vis = {"gt_path": gt_path}
+            frame, pano, frame_no_gt, frame_no_gt_nostop = navigator_video_frame(
+                obs_for_vis, info, base_vis
+            )
+            self.video_frames.append(frame)
+            self.pano_frames.append(pano)
+            self.no_gt_video_frames.append(frame_no_gt)
+            self.no_gt_no_stop_video_frames.append(frame_no_gt_nostop)
+
+            # Walk along the GT waypoints.
+            for wp in gt_path[1:]:
+                # wp is expected to be [x, y, z]
+                self.single_step_control(wp, tryout=False, vis_info=base_vis)
+
+            # Explicitly call STOP at the end so the GT-walk video reaches stop.
+            # (Without this, we only walk waypoints and never issue the stop action.)
+            stop_vis = {**base_vis, "is_stop": True}
+            self.wrap_act(0, stop_vis)
+
+            episode_id = self._env.current_episode.episode_id
+            scene_id = self._env.current_episode.scene_id.split('/')[-1].split('.')[-2]
+
+            # generate_video(
+            #     video_option=self.video_option,
+            #     video_dir=self.video_dir,
+            #     images=self.video_frames,
+            #     episode_id=f"{episode_id}-gtwalk",
+            #     scene_id=scene_id,
+            #     checkpoint_idx=0,
+            #     metrics=metrics,
+            #     tb_writer=None,
+            #     fps=fps,
+            # )
+
+            # generate_video(
+            #     video_option=self.video_option,
+            #     video_dir=self.video_dir,
+            #     images=self.no_gt_no_stop_video_frames,
+            #     episode_id=f"{episode_id}-gtwalk-nogt-nostop",
+            #     scene_id=scene_id,
+            #     checkpoint_idx=0,
+            #     metrics=metrics,
+            #     tb_writer=None,
+            #     fps=fps,
+            # )
+        finally:
+            self.video_frames = prev_video_frames
+            self.pano_frames = prev_pano_frames
+            self.front_frames = prev_front_frames
+            self.no_gt_video_frames = prev_no_gt_video_frames
+            self.no_gt_no_stop_video_frames = prev_no_gt_no_stop_video_frames
+            self.plan_frames = prev_plan_frames
+
     # def wrap_act(self, act, ang, dis, cand_wp, action_wp, oracle_wp, start_p, start_h):
     def wrap_act(self, act, vis_info):
-        ''' wrap action, get obs if video_option '''
         observations = None
         if self.video_option:
             observations = self._env.step(act)
             info = self.get_info(observations)
-            self.video_frames.append(
-                navigator_video_frame(
-                    observations,
-                    info,
-                    vis_info,
-                )
+            frame, pano, frame_no_gt, frame_no_gt_nostop = navigator_video_frame(
+                observations, info, vis_info,
             )
+            self.video_frames.append(frame)
+            self.pano_frames.append(pano)
+            self.no_gt_video_frames.append(frame_no_gt)
+            self.no_gt_no_stop_video_frames.append(frame_no_gt_nostop)
+
+            # top-down map: info는 이미 있으니 바로 사용
+            map_k = "top_down_map_vlnce" if "top_down_map_vlnce" in info else "top_down_map"
+            if map_k in info:
+                from habitat_extensions.utils import colorize_draw_agent_and_fit_to_height
+                topdown = colorize_draw_agent_and_fit_to_height(info[map_k], 224, vis_info)
+                self.topdown_frames.append(topdown)
         else:
             self._env.sim.step_without_obs(act)
             self._env._task.measurements.update_measures(
-                episode=self._env.current_episode, action=act, task=self._env.task 
+                episode=self._env.current_episode, action=act, task=self._env.task
             )
         return observations
 
@@ -386,16 +614,23 @@ class VLNCEDaggerEnv(habitat.RLEnv):
         uni_f = self._env.sim.get_agent(0).agent_config.action_space[act_f].actuation.amount
         agent_state = self._env.sim.get_agent_state()
         ang, dis = calculate_vp_rel_pos(agent_state.position, pos, heading_from_quaternion(agent_state.rotation))
-        self.turn(ang, vis_info)
+
+        # 회전 중: 목표 방향 각도로 화살표
+        # 직진 중: 정면(0)으로 화살표
+        base = vis_info if vis_info is not None else {}
+        vis_info_turn = {**base, 'target_ang': ang}
+        vis_info_fwd  = {**base, 'target_ang': 0.0}
+
+        self.turn(ang, vis_info_turn)
 
         ksteps = int(dis // uni_f)
         if not tryout:
             for _ in range(ksteps):
-                self.wrap_act(act_f, vis_info)
+                self.wrap_act(act_f, vis_info_fwd)
         else:
-            cnt = 0 
+            cnt = 0
             for _ in range(ksteps):
-                self.wrap_act(act_f, vis_info)
+                self.wrap_act(act_f, vis_info_fwd)
                 if self._env.sim.previous_step_collided:
                     break
                 else:
@@ -404,7 +639,7 @@ class VLNCEDaggerEnv(habitat.RLEnv):
             ksteps = ksteps - cnt
             if ksteps > 0:
                 try_ang = random.choice([math.radians(90), math.radians(270)]) # left or right randomly
-                self.turn(try_ang, vis_info)
+                self.turn(try_ang, {**base, 'target_ang': try_ang})
                 if try_ang == math.radians(90):     # from left to right
                     turn_seqs = [
                         (0, 270),   # 90, turn_left=30, turn_right=330
@@ -426,17 +661,17 @@ class VLNCEDaggerEnv(habitat.RLEnv):
                 # try each direction, if pos change, do tail_turns, then do left forward actions
                 for turn_seq in turn_seqs:
                     # do head_turns
-                    self.turn(math.radians(turn_seq[0]), vis_info)
+                    self.turn(math.radians(turn_seq[0]), {**base, 'target_ang': math.radians(turn_seq[0])})
                     prev_position = self._env.sim.get_agent_state().position
-                    self.wrap_act(act_f, vis_info)
+                    self.wrap_act(act_f, vis_info_fwd)
                     post_posiiton = self._env.sim.get_agent_state().position
                     # pos change
                     if list(prev_position) != list(post_posiiton):
                         # do tail_turns
-                        self.turn(math.radians(turn_seq[1]), vis_info)
+                        self.turn(math.radians(turn_seq[1]), {**base, 'target_ang': math.radians(turn_seq[1])})
                         # do left forward actions
                         for _ in range(ksteps):
-                            self.wrap_act(act_f, vis_info)
+                            self.wrap_act(act_f, vis_info_fwd)
                             if self._env.sim.previous_step_collided:
                                 break
                         break
@@ -450,8 +685,9 @@ class VLNCEDaggerEnv(habitat.RLEnv):
         observations = self.get_observation_at(agent_state.position, agent_state.rotation)
         info = self.get_info(observations)
 
-        frame = planner_video_frame(observations, info, vis_info)
+        frame, topdown_only = planner_video_frame(observations, info, vis_info)
         frame = cv2.copyMakeBorder(frame, 6,6,5,5, cv2.BORDER_CONSTANT, value=(255,255,255))
+        topdown_only = cv2.cvtColor(topdown_only, cv2.COLOR_RGB2BGR)
         self.plan_frames.append(frame)
 
     def step(self, action, vis_info, *args, **kwargs):
@@ -488,14 +724,16 @@ class VLNCEDaggerEnv(habitat.RLEnv):
             observations = self._env.step(act) 
             if self.video_option:
                 info = self.get_info(observations)
-                self.video_frames.append(
-                    navigator_video_frame(
-                        observations,
-                        info,
-                        vis_info,
-                        
-                    )
+                stop_vis_info = {**(vis_info or {}), 'is_stop': True}
+                frame, pano, frame_no_gt, frame_no_gt_nostop = navigator_video_frame(
+                    observations,
+                    info,
+                    stop_vis_info,
                 )
+                self.video_frames.append(frame)
+                self.pano_frames.append(pano)
+                self.no_gt_video_frames.append(frame_no_gt)
+                self.no_gt_no_stop_video_frames.append(frame_no_gt_nostop)
                 self.get_plan_frame(vis_info)
 
         else:
@@ -518,6 +756,59 @@ class VLNCEDaggerEnv(habitat.RLEnv):
                 tb_writer=None,
                 fps=8,
             )
+            # generate_video(
+            #     video_option=self.video_option,
+            #     video_dir=self.video_dir,
+            #     images=self.no_gt_video_frames,
+            #     episode_id=f"{self._env.current_episode.episode_id}-nogt",
+            #     scene_id=self._env.current_episode.scene_id.split('/')[-1].split('.')[-2],
+            #     checkpoint_idx=0,
+            #     metrics={"SPL": round(info["spl"], 3)},
+            #     tb_writer=None,
+            #     fps=8,
+            # )
+            
+            # Additionally, generate a simple GT-walk video if gt_path is provided.
+            # self._maybe_generate_gt_walk_video(
+            #     vis_info=vis_info,
+            #     metrics={"SPL": round(info["spl"], 3)},
+            #     fps=8,
+            # )
+            # generate_video(
+            #     video_option=self.video_option,
+            #     video_dir=self.video_dir,
+            #     images=self.pano_frames, # 파노라마 프레임 리스트 전달
+            #     episode_id=f"{self._env.current_episode.episode_id}-pano", # 이름 변경
+            #     scene_id=self._env.current_episode.scene_id.split('/')[-1].split('.')[-2],
+            #     checkpoint_idx=0,
+            #     metrics={"SPL": round(info["spl"], 3)},
+            #     tb_writer=None,
+            #     fps=8,
+            # )
+            # if len(self.front_frames) > 0:
+            #     generate_video(
+            #         video_option=self.video_option,
+            #         video_dir=self.video_dir,
+            #         images=self.front_frames, # 따로 모은 프레임 사용
+            #         episode_id=f"{self._env.current_episode.episode_id}_front", # 파일명 구분
+            #         scene_id=self._env.current_episode.scene_id.split('/')[-1].split('.')[-2],
+            #         checkpoint_idx=0,
+            #         metrics={"SPL": round(info["spl"], 3)},
+            #         tb_writer=None,
+            #         fps=8,
+            #     )
+            # generate_video(
+            #     video_option=self.video_option,
+            #     video_dir=self.video_dir,
+            #     images=self.topdown_frames,
+            #     episode_id=f"{self._env.current_episode.episode_id}-topdown",
+            #     scene_id=self._env.current_episode.scene_id.split('/')[-1].split('.')[-2],
+            #     checkpoint_idx=0,
+            #     metrics={"SPL": round(info["spl"], 3)},
+            #     tb_writer=None,
+            #     fps=8,
+            # )
+            self.topdown_frames = []
             # for pano visualization
             metrics={
                         # "sr": round(info["success"], 3), 
@@ -536,6 +827,10 @@ class VLNCEDaggerEnv(habitat.RLEnv):
             tmp = np.concatenate(self.plan_frames, axis=0)
             cv2.imwrite(tmp_fn, tmp)
             self.plan_frames = []
+            self.pano_frames = []
+            self.front_frames = []
+            self.no_gt_video_frames = []
+            self.no_gt_no_stop_video_frames = []
 
         return observations, reward, done, info
 

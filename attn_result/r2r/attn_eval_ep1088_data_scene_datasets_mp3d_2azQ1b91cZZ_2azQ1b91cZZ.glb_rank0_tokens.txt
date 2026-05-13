@@ -1,0 +1,16 @@
+episode_id: 1088
+scene_id: data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb
+instruction_id: None
+tokenizer_path: /data/kyungjun/VLN/ETP-R1/bert_config/xlm-roberta-base
+tokenizer_backend: transformers
+
+[tokens_masked]
+<s> ▁Stand ▁with ▁the ▁wood en ▁door ▁behind ▁you . ▁Walk ▁straight , ▁past ▁the ▁oven ▁and ▁through ▁the ▁door ▁to ▁the ▁next ▁room . ▁Walk ▁through ▁the ▁room ▁past ▁the ▁sin k ▁and ▁micro wa ves . ▁Stop ▁after ▁pas sing ▁through ▁the ▁last ▁door way ▁of ▁the ▁room ▁with ▁the ▁micro wa ves ▁and ▁into ▁the ▁hall . </s>
+
+[detokenized]
+Stand with the wooden door behind you. Walk straight, past the oven and through the door to the next room. Walk through the room past the sink and microwaves. Stop after passing through the last doorway of the room with the microwaves and into the hall.
+
+[action_cross_attn_per_step]  # step	action_idx	top_tokens (token:weight)
+1	6	through:0.191374 past:0.186251 the:0.084352 of:0.065466 into:0.046912 the:0.044898 you.:0.041940 doorway:0.040859 the:0.030498 oven:0.027642
+2	7	the:0.147197 of:0.106400 past:0.093693 doorway:0.082675 past:0.067482 through:0.066314 through:0.051353 last:0.039857 oven:0.038207 into:0.036469
+3	11	through:0.166284 of:0.110160 hall.:0.102096 past:0.088651 the:0.083002 into:0.074732 the:0.048955 wooden:0.025048 you.:0.024294 door:0.024253

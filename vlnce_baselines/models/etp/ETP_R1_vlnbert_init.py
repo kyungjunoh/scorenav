@@ -62,8 +62,19 @@ def get_vlnbert_models(config=None, dropout_rate=0.1):
     vis_config.max_txt_task_embeddings = 4
     vis_config.max_gmap_task_embeddings = 3
 
-    visual_model = model_class.from_pretrained(
-        pretrained_model_name_or_path=None, 
-        config=vis_config, 
-        state_dict=new_ckpt_weights)
+    # NOTE: transformers>=4.x does not accept pretrained_model_name_or_path=None.
+    # Use the local HF-style directory under bert_config to avoid network access.
+    if model_name_or_path is not None:
+        visual_model = model_class.from_pretrained(
+            pretrained_model_name_or_path=cfg_name,
+            config=vis_config,
+            state_dict=new_ckpt_weights,
+            local_files_only=True,
+        )
+    else:
+        visual_model = model_class.from_pretrained(
+            pretrained_model_name_or_path=cfg_name,
+            config=vis_config,
+            local_files_only=True,
+        )
     return visual_model
