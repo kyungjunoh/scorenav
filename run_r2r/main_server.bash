@@ -80,10 +80,10 @@ flag2="--exp_name release_r2r_grpo
 flag3=" --exp_name eval
       --run-type eval
       --exp-config run_r2r/iter_train.yaml
-      SIMULATOR_GPU_IDS [0]
-      TORCH_GPU_IDS [0]
-      GPU_NUMBERS 1
-      NUM_ENVIRONMENTS 1
+      SIMULATOR_GPU_IDS [0,1,2,3]
+      TORCH_GPU_IDS [0,1,2,3]
+      GPU_NUMBERS 4
+      NUM_ENVIRONMENTS 8
       TASK_CONFIG.SIMULATOR.HABITAT_SIM_V0.ALLOW_SLIDING True
       EVAL.CKPT_PATH_DIR data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth
       IL.back_algo control

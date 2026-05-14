@@ -5,10 +5,10 @@
 #SBATCH --nodes=1
 #SBATCH -w vgi1
 #SBATCH -p batch
-#SBATCH --gres=gpu:rtx_4090:1
+#SBATCH --gres=gpu:rtx_4090:4
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=10         # 총 CPU 32개
-#SBATCH --mem=15G                  # 메모리 45GB
+#SBATCH --cpus-per-task=40         # 총 CPU 32개
+#SBATCH --mem=50G                  # 메모리 45GB
 #SBATCH --time=14-0
 #SBATCH -o ./train_logs/%x_%j.out
 #SBATCH -e ./train_logs/%x_%j.err

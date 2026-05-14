@@ -210,7 +210,9 @@ _C.MODEL.WM.SH_HIDDEN_DIM = 256
 _C.MODEL.WM.SH_DROPOUT = 0.1
 _C.MODEL.WM.SH_LR = 3e-5
 _C.MODEL.WM.SH_ETP_DIM = 768
-_C.MODEL.WM.SH_EXTRA_FEAT_DIM = 8
+_C.MODEL.WM.SH_EXTRA_FEAT_DIM = 7
+_C.MODEL.WM.SH_T_TARGET = 1.0        # temperature for oracle delta softmax
+_C.MODEL.WM.SH_T_PRED = 1.0          # temperature for pred log_softmax
 # -----------------------------------------------------------------------------
 # Joint Score FT (J1)
 # -----------------------------------------------------------------------------

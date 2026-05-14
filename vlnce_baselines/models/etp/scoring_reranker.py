@@ -28,17 +28,10 @@ class ScoringReranker:
     @staticmethod
     def _score_head_extra_feats(
         pos_fts: torch.Tensor,
-        ghost_logits: torch.Tensor,
+        ghost_logits: Optional[torch.Tensor] = None,
         ref_logits: Optional[torch.Tensor] = None,
     ) -> torch.Tensor:
-        pos = pos_fts.detach().float()
-        g = ghost_logits.detach().float()
-        ref = g if ref_logits is None else ref_logits.detach().float()
-        if g.numel() > 1:
-            logit_z = (g - ref.mean()) / ref.std().clamp(min=1e-4)
-        else:
-            logit_z = torch.zeros_like(g)
-        return torch.cat([pos, logit_z.unsqueeze(-1)], dim=-1)
+        return pos_fts.detach().float()
 
     def _normalize_scores(self, scores: List[float]) -> np.ndarray:
         """Robust z-score, scaled by lambda_fusion."""
@@ -129,6 +122,112 @@ class ScoringReranker:
             'scoring_bonus': bonus,
             'debug': {},
         }
+
+    def diagnose_sh(
+        self,
+        nav_outs: Dict[str, torch.Tensor],
+        txt_masks: torch.Tensor,
+        trainer: Any,
+        nav_inputs: Dict,
+        gmaps: List,
+        cur_pos: List,
+        scoring_head: Any,
+    ) -> Dict[str, List[float]]:
+        """Compute SH quality metrics vs oracle without modifying logits.
+
+        Returns per-step lists for:
+          spearman_pred_oracle  : Spearman(pred_score, oracle_delta) over top-k ghosts
+          top1_match_rate       : pred top-1 == oracle top-1
+          pred_top1_delta_gain  : oracle_delta[pred_top1] - oracle_delta[base_top1]
+          pred_top1_oracle_delta: oracle_delta of pred top-1 ghost
+          base_top1_oracle_delta: oracle_delta of base logit top-1 ghost
+          spearman_pred_base    : Spearman(pred_score, base_logit) over top-k
+        """
+        from scipy.stats import spearmanr
+
+        cfg = self.cfg
+        B = len(nav_inputs['gmap_vp_ids'])
+        base_logits = nav_outs['global_logits']
+        gmap_embeds = nav_outs.get('gmap_embeds')
+        diag: Dict[str, List[float]] = {
+            'spearman_pred_oracle': [],
+            'top1_match_rate': [],
+            'pred_top1_delta_gain': [],
+            'pred_top1_oracle_delta': [],
+            'base_top1_oracle_delta': [],
+            'spearman_pred_base': [],
+        }
+
+        for b in range(B):
+            vp_ids = nav_inputs['gmap_vp_ids'][b]
+            gmap = gmaps[b]
+            ghost_idxs = [
+                i for i, vp in enumerate(vp_ids)
+                if vp is not None and vp.startswith('g') and vp in gmap.ghost_aug_pos
+            ]
+            if len(ghost_idxs) < 2 or gmap_embeds is None:
+                continue
+
+            g_logits = base_logits[b, ghost_idxs]
+            k = min(cfg.rerank_topk, len(ghost_idxs))
+            if k < 2:
+                continue
+
+            topk_loc = torch.topk(g_logits, k).indices.cpu().tolist()
+            topk_gidx = [ghost_idxs[i] for i in topk_loc]
+
+            ghost_etps = gmap_embeds[b, topk_gidx]
+            n_g = len(topk_gidx)
+            pos_fts = nav_inputs['gmap_pos_fts'][b, topk_gidx]
+            topk_logits = base_logits[b, topk_gidx]
+            extra_feats = self._score_head_extra_feats(pos_fts, topk_logits, ref_logits=g_logits)
+            txt_rep = nav_inputs['txt_embeds'][b:b+1].expand(n_g, -1, -1)
+            tmask_rep = txt_masks[b:b+1].expand(n_g, -1)
+
+            with torch.no_grad():
+                pred_scores = scoring_head(
+                    txt_rep, tmask_rep, ghost_etp=ghost_etps, extra_feats=extra_feats,
+                ).float().cpu().numpy()
+
+            ep_id = str(trainer.envs.current_episodes()[b].episode_id)
+            gt_path = trainer.gt_data.get(ep_id, {}).get('locations', None)
+            if gt_path is None:
+                continue
+
+            gt_arr = np.asarray(gt_path)
+            cur_p = list(cur_pos[b]) if hasattr(cur_pos[b], '__iter__') else cur_pos[b]
+            gt_index = int(np.argmin(np.linalg.norm(gt_arr - np.asarray(cur_p), axis=1)))
+            baseline = trainer._scoring_compute_local_ndtw(gt_path, gt_index, [cur_p, cur_p])
+
+            oracle_deltas = np.array([
+                trainer._scoring_compute_local_ndtw(
+                    gt_path, gt_index,
+                    [cur_p, gmap.ghost_aug_pos[vp_ids[g_idx]].tolist()]
+                ) - baseline
+                for g_idx in topk_gidx
+            ], dtype=np.float32)
+
+            base_logits_arr = topk_logits.float().cpu().numpy()
+
+            pred_top1 = int(np.argmax(pred_scores))
+            oracle_top1 = int(np.argmax(oracle_deltas))
+
+            diag['top1_match_rate'].append(float(pred_top1 == oracle_top1))
+            diag['pred_top1_delta_gain'].append(
+                float(oracle_deltas[pred_top1]) - float(oracle_deltas[0])  # vs base top-1
+            )
+            diag['pred_top1_oracle_delta'].append(float(oracle_deltas[pred_top1]))
+            diag['base_top1_oracle_delta'].append(float(oracle_deltas[0]))
+
+            corr_po = float(spearmanr(pred_scores, oracle_deltas).correlation)
+            if np.isfinite(corr_po):
+                diag['spearman_pred_oracle'].append(corr_po)
+
+            corr_pb = float(spearmanr(pred_scores, base_logits_arr).correlation)
+            if np.isfinite(corr_pb):
+                diag['spearman_pred_base'].append(corr_pb)
+
+        return diag
 
     def _rerank_oracle_ndtw(
         self, B, base_logits, bonus, nav_inputs, gmaps,

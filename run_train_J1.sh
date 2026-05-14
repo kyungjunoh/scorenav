@@ -55,7 +55,7 @@ echo "SLURM_JOB_ID=$SLURM_JOB_ID"
 BASE_CKPT=/data/kyungjun/VLN/ETP-R1/data/logs/checkpoints/release_r2r_grpo/store/ckpt.iter270.pth
 
 python -m torch.distributed.launch --nproc_per_node=4 --master_port 2452 run.py \
-    --exp_name J1_score_joint_partial_unfreeze_stage2_only \
+    --exp_name SH_freeze_base_kl_ranking \
     --run-type dagger \
     --exp-config run_r2r/iter_train.yaml \
     SIMULATOR_GPU_IDS [0,1,2,3] \
@@ -80,9 +80,8 @@ python -m torch.distributed.launch --nproc_per_node=4 --master_port 2452 run.py 
     MODEL.WM.TRAIN_SCORE_HEAD True \
     MODEL.WM.SCORE_MODE sh_score \
     \
-    MODEL.WM.JOINT_SCORE_FT True \
-    MODEL.WM.SCORE_ALPHA 1.0 \
+    MODEL.WM.JOINT_SCORE_FT False \
     \
-    MODEL.WM.JOINT_LR 1e-5
+    MODEL.WM.SH_LR 3e-5
 
 echo "Job Finished at $(date)"

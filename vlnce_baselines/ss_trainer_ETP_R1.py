@@ -82,6 +82,7 @@ class RLTrainer(BaseVLNCETrainer):
         self.teacher_vln_bert = None
         self.joint_optimizer = None    # per-module-LR optimizer
         self._joint_ft_mode = False    # True when JOINT_SCORE_FT=True
+        self._sh_only_mode  = False    # True when TRAIN_SCORE_HEAD=True, JOINT_SCORE_FT=False
         self._joint_train_iter = 0     # tracks steps for beta/alpha scheduling
         self._init_scoring_reranker()
 
@@ -173,6 +174,7 @@ class RLTrainer(BaseVLNCETrainer):
             # Phase 1 (sh_score): ETPNav fixed, only ScoringHead learns
             for param in self.policy.parameters():
                 param.requires_grad_(False)
+            self._sh_only_mode = True
             print("[SH] Base policy FROZEN — sh_score mode, only ScoringHead trains", flush=True)
         elif train_sh and joint_mode:
             # Joint mode: optimizer and freeze handled by _init_joint_score_ft()
@@ -816,27 +818,21 @@ class RLTrainer(BaseVLNCETrainer):
         return self._scoring_compute_local_ndtw(gt_path, gt_index, [cur, cur])
 
     @staticmethod
-    def _score_head_extra_feat(pos_fts_row, ghost_logit, ghost_logits):
-        pos_row = pos_fts_row.detach().float()
-        g = ghost_logits.detach().float()
-        if g.numel() > 1:
-            logit_z = (ghost_logit.detach().float() - g.mean()) / g.std().clamp(min=1e-4)
-        else:
-            logit_z = ghost_logit.detach().float() * 0.0
-        return torch.cat([pos_row, logit_z.view(1)], dim=0)
+    def _score_head_extra_feat(pos_fts_row, ghost_logit=None, ghost_logits=None):
+        return pos_fts_row.detach().float()
 
     def _scoring_candidate_score_targets(
         self, nav_logits, nav_outs, nav_inputs, cur_vp, cur_pos, cur_ori, task_type, stepk, teacher_actions=None
     ):
+        """Collect top-k ghost oracle deltas per batch element for KL ranking loss."""
         if self.scoring_head is None or self.scoring_reranker is None:
             return None
-
         if not hasattr(self, "gt_data"):
             return None
 
         B = nav_logits.size(0)
-        targets = [None for _ in range(B)]
-        topk_cap = max(self._scoring_topk(), 1)
+        topk_cap = max(self._scoring_topk(), 2)
+        groups = []
 
         for b in range(B):
             vp_ids = nav_inputs['gmap_vp_ids'][b]
@@ -848,119 +844,132 @@ class RLTrainer(BaseVLNCETrainer):
             if len(ghost_idxs) < 2:
                 continue
 
-            if self._joint_ft_mode:
-                gmap_embeds_b = nav_outs['gmap_embeds'][b:b+1]
-            else:
-                gmap_embeds_b = nav_outs['gmap_embeds'][b:b+1].detach()
+            # top-k ghosts by base logit
+            g_logits = nav_logits[b, ghost_idxs]
+            k = min(topk_cap, len(ghost_idxs))
+            topk_loc  = torch.topk(g_logits, k).indices.cpu().tolist()
+            topk_gidx = [ghost_idxs[i] for i in topk_loc]
 
             ep_id = str(self.envs.current_episodes()[b].episode_id)
             gt_path = self.gt_data.get(ep_id, {}).get('locations', None)
-            gt_index = 0
-            if gt_path is not None and len(gt_path) > 0:
-                gt_arr = np.asarray(gt_path)
-                gt_index = int(np.argmin(np.linalg.norm(gt_arr - np.asarray(cur_pos[b]), axis=1)))
+            if gt_path is None:
+                continue
+            gt_arr = np.asarray(gt_path)
             cur_p = list(cur_pos[b]) if hasattr(cur_pos[b], '__iter__') else cur_pos[b]
-            baseline_ndtw = self._scoring_compute_local_ndtw(gt_path, gt_index, [cur_p, cur_p])
+            gt_index = int(np.argmin(np.linalg.norm(gt_arr - np.asarray(cur_p), axis=1)))
+            baseline = self._scoring_compute_local_ndtw(gt_path, gt_index, [cur_p, cur_p])
 
-            # teacher action ghost only
-            t_action = int(teacher_actions[b].item()) if teacher_actions is not None else -100
-            if t_action <= 0 or t_action >= len(vp_ids):  # 0=STOP, -100=ignore
-                continue
-            t_vp = vp_ids[t_action]
-            if t_vp is None or not t_vp.startswith('g') or t_vp not in gmap_b.ghost_aug_pos:
-                continue
+            oracle_deltas = [
+                self._scoring_compute_local_ndtw(
+                    gt_path, gt_index,
+                    [cur_p, gmap_b.ghost_aug_pos[vp_ids[g_idx]].tolist()]
+                ) - baseline
+                for g_idx in topk_gidx
+            ]
 
-            ghost_logits = nav_logits[b, ghost_idxs]
-            ghost_pos = gmap_b.ghost_aug_pos[t_vp].tolist()
-            next_ndtw = self._scoring_compute_local_ndtw(gt_path, gt_index, [cur_p, ghost_pos])
-            target_score = next_ndtw - baseline_ndtw  # raw delta nDTW
-
-            extra_feat = self._score_head_extra_feat(
-                nav_inputs['gmap_pos_fts'][b, t_action],
-                nav_logits[b, t_action],
-                ghost_logits,
-            )
             if self._joint_ft_mode:
-                pair_ghost_etp  = gmap_embeds_b[:, t_action]
-                pair_txt_embeds = nav_inputs['txt_embeds'][b:b+1]
+                ghost_etps  = nav_outs['gmap_embeds'][b][topk_gidx]
+                txt_embeds  = nav_inputs['txt_embeds'][b:b+1]
             else:
-                pair_ghost_etp  = gmap_embeds_b[:, t_action].detach()
-                pair_txt_embeds = nav_inputs['txt_embeds'][b:b+1].detach()
+                ghost_etps  = nav_outs['gmap_embeds'][b][topk_gidx].detach()
+                txt_embeds  = nav_inputs['txt_embeds'][b:b+1].detach()
 
-            scoring_pairs_b = [{
-                'txt_embeds':   pair_txt_embeds,
-                'txt_masks':    nav_inputs['txt_masks'][b:b+1],
-                'ghost_etp':    pair_ghost_etp,
-                'extra_feat':   extra_feat.unsqueeze(0),
-                'target_score': float(target_score),
-                'group_id':     int(b),
-            }]
+            extra_feats = torch.stack([
+                self._score_head_extra_feat(nav_inputs['gmap_pos_fts'][b, g_idx])
+                for g_idx in topk_gidx
+            ])
 
-            targets[b] = {
-                "indices": ghost_idxs,
-                "scoring_pairs": scoring_pairs_b,
-            }
+            groups.append({
+                'txt_embeds':    txt_embeds,
+                'txt_masks':     nav_inputs['txt_masks'][b:b+1],
+                'ghost_etps':    ghost_etps,
+                'extra_feats':   extra_feats,
+                'oracle_deltas': torch.tensor(oracle_deltas, dtype=torch.float32),
+            })
 
-        return targets
+        return groups if groups else None
 
     def _scoring_aux_loss(self, nav_logits, nav_outs, nav_inputs, cur_vp, cur_pos, cur_ori, task_type, stepk, teacher_actions=None):
-        targets = self._scoring_candidate_score_targets(
+        groups = self._scoring_candidate_score_targets(
             nav_logits, nav_outs, nav_inputs, cur_vp, cur_pos, cur_ori, task_type, stepk, teacher_actions=teacher_actions
         )
-        if targets is None:
-            return None
+        if not groups:
+            return {}
 
-        sh_stats = None
-        num_scoring_pairs_val = None
-        sh_loss_tensor = None
+        wm_cfg    = self._cfg_get(self.config.MODEL, "WM", None)
+        t_target  = float(self._cfg_get(wm_cfg, "SH_T_TARGET", 1.0)) if wm_cfg else 1.0
+        t_pred    = float(self._cfg_get(wm_cfg, "SH_T_PRED",   1.0)) if wm_cfg else 1.0
 
-        all_sh_pairs = []
-        for target in targets:
-            if target is not None:
-                all_sh_pairs.extend(target.get("scoring_pairs", []))
-        if all_sh_pairs:
-            wm_cfg = self._cfg_get(self.config.MODEL, "WM", None)
-            sh_n_update = int(self._cfg_get(wm_cfg, "SH_UPDATE_STEPS", 1)) if wm_cfg is not None else 1
-            txt_embeds  = torch.cat([p['txt_embeds']  for p in all_sh_pairs], dim=0)
-            txt_masks   = torch.cat([p['txt_masks']   for p in all_sh_pairs], dim=0)
-            ghost_etps  = torch.cat([p['ghost_etp']   for p in all_sh_pairs], dim=0)
-            extra_feats = torch.cat([p['extra_feat']  for p in all_sh_pairs], dim=0)
-            target_scores = torch.tensor(
-                [p['target_score'] for p in all_sh_pairs], dtype=torch.float32, device=txt_embeds.device
-            )
-            num_scoring_pairs_val = int(len(all_sh_pairs))
-            if self._joint_ft_mode:
-                pred_logit = self.scoring_head(
-                    txt_embeds, txt_masks,
-                    ghost_etp=ghost_etps, extra_feats=extra_feats,
+        def _run_groups(groups):
+            loss_list = []
+            for grp in groups:
+                K = grp['ghost_etps'].shape[0]
+                txt_rep = grp['txt_embeds'].expand(K, -1, -1)
+                tmask   = grp['txt_masks'].expand(K, -1)
+                pred    = self.scoring_head(
+                    txt_rep, tmask,
+                    ghost_etp=grp['ghost_etps'], extra_feats=grp['extra_feats'],
                 )
-                sh_loss_tensor = self.scoring_head.compute_loss(pred_logit, target_scores)
-            else:
-                for update_i in range(sh_n_update):
-                    self.sh_optimizer.zero_grad()
-                    pred_logit = self.scoring_head(
-                        txt_embeds, txt_masks,
-                        ghost_etp=ghost_etps, extra_feats=extra_feats,
-                    )
-                    sh_loss = self.scoring_head.compute_loss(pred_logit, target_scores)
-                    sh_loss.backward()
-                    if torch.distributed.is_initialized():
-                        world_size = torch.distributed.get_world_size()
-                        for param in self.scoring_head.parameters():
-                            if param.grad is not None:
-                                torch.distributed.all_reduce(param.grad, op=torch.distributed.ReduceOp.SUM)
-                                param.grad /= world_size
-                    self.sh_optimizer.step()
-            sh_stats = ScoringHead.stats(pred_logit, target_scores)
+                delta = grp['oracle_deltas'].to(pred.device)
+                loss_list.append(ScoringHead.kl_ranking_loss(pred, delta, t_target, t_pred))
+            return torch.stack(loss_list).mean()
+
+        sh_loss_tensor = None
+        last_sh_loss_val = None
+        if self._joint_ft_mode:
+            sh_loss_tensor = _run_groups(groups)
+        else:
+            sh_n_update = int(self._cfg_get(wm_cfg, "SH_UPDATE_STEPS", 1)) if wm_cfg else 1
+            for _ in range(sh_n_update):
+                self.sh_optimizer.zero_grad()
+                sh_loss = _run_groups(groups)
+                last_sh_loss_val = float(sh_loss.detach())
+                sh_loss.backward()
+                if torch.distributed.is_initialized():
+                    world_size = torch.distributed.get_world_size()
+                    for param in self.scoring_head.parameters():
+                        if param.grad is not None:
+                            torch.distributed.all_reduce(param.grad, op=torch.distributed.ReduceOp.SUM)
+                            param.grad /= world_size
+                self.sh_optimizer.step()
+
+        # ── Training diagnostics ─────────────────────────────────────────────
+        spearmans, pred_top1_deltas, base_top1_deltas = [], [], []
+        pred_stds, oracle_stds, top1_accs = [], [], []
+        with torch.no_grad():
+            for grp in groups:
+                K = grp['ghost_etps'].shape[0]
+                txt_rep = grp['txt_embeds'].expand(K, -1, -1)
+                tmask   = grp['txt_masks'].expand(K, -1)
+                pred    = self.scoring_head(
+                    txt_rep, tmask,
+                    ghost_etp=grp['ghost_etps'], extra_feats=grp['extra_feats'],
+                ).float().cpu().numpy()
+                delta = grp['oracle_deltas'].numpy()
+                if len(pred) >= 2:
+                    from scipy.stats import spearmanr
+                    r = float(spearmanr(pred, delta).correlation)
+                    if np.isfinite(r):
+                        spearmans.append(r)
+                    pred_stds.append(float(pred.std()))
+                    oracle_stds.append(float(delta.std()))
+                    top1_accs.append(float(int(np.argmax(pred)) == int(np.argmax(delta))))
+                pred_top1_deltas.append(float(delta[int(np.argmax(pred))]))
+                base_top1_deltas.append(float(delta[0]))  # topk_gidx[0] = base logit top-1
 
         out = {}
         if sh_loss_tensor is not None:
             out["sh_loss_tensor"] = sh_loss_tensor
-            out["sh_mse_loss"] = float(sh_loss_tensor.detach())
-        if sh_stats is not None:
-            out.update(sh_stats)
-        if num_scoring_pairs_val is not None:
-            out["num_scoring_pairs"] = num_scoring_pairs_val
+            out["sh_kl_loss"] = float(sh_loss_tensor.detach())
+        elif last_sh_loss_val is not None:
+            out["sh_kl_loss"] = last_sh_loss_val
+        out["num_scoring_groups"]        = len(groups)
+        out["sh_spearman_train"]         = float(np.mean(spearmans))         if spearmans         else 0.0
+        out["sh_pred_top1_oracle_delta"] = float(np.mean(pred_top1_deltas))  if pred_top1_deltas  else 0.0
+        out["sh_base_top1_oracle_delta"] = float(np.mean(base_top1_deltas))  if base_top1_deltas  else 0.0
+        out["sh_pred_std"]               = float(np.mean(pred_stds))         if pred_stds         else 0.0
+        out["sh_oracle_delta_std"]       = float(np.mean(oracle_stds))       if oracle_stds       else 0.0
+        out["sh_top1_acc"]               = float(np.mean(top1_accs))         if top1_accs         else 0.0
         return out
 
     def _scoring_actual_forward_step(self, b_idx, state, action_idx, task_type):
@@ -1169,13 +1178,17 @@ class RLTrainer(BaseVLNCETrainer):
                 self.save_checkpoint(cur_iter)
         
     def _train_interval(self, interval, ml_weight, sample_ratio):
-        self.policy.train()
-        if self.world_size > 1:
-            self.policy.net.module.rgb_encoder.eval()
-            self.policy.net.module.depth_encoder.eval()
+        if self._sh_only_mode:
+            # Phase 1: base fully frozen — eval mode for deterministic features
+            self.policy.eval()
         else:
-            self.policy.net.rgb_encoder.eval()
-            self.policy.net.depth_encoder.eval()
+            self.policy.train()
+            if self.world_size > 1:
+                self.policy.net.module.rgb_encoder.eval()
+                self.policy.net.module.depth_encoder.eval()
+            else:
+                self.policy.net.rgb_encoder.eval()
+                self.policy.net.depth_encoder.eval()
         self.waypoint_predictor.eval()
 
         # In joint mode, also keep the teacher frozen and in eval
@@ -1192,13 +1205,16 @@ class RLTrainer(BaseVLNCETrainer):
         for idx in pbar:
             if self._joint_ft_mode:
                 self.joint_optimizer.zero_grad()
-            else:
+            elif not self._sh_only_mode:
                 self.optimizer.zero_grad()
             self.loss = 0.
 
             with autocast():
                 self.rollout('train', ml_weight, sample_ratio)
-            if isinstance(self.loss, torch.Tensor) and self.loss.requires_grad:
+            if self._sh_only_mode:
+                # Phase 1: SH already updated inside rollout via sh_optimizer; skip base IL update
+                pass
+            elif isinstance(self.loss, torch.Tensor) and self.loss.requires_grad:
                 self.scaler.scale(self.loss).backward()
                 if self._joint_ft_mode:
                     self.scaler.step(self.joint_optimizer)
@@ -1206,9 +1222,6 @@ class RLTrainer(BaseVLNCETrainer):
                     self.scaler.step(self.optimizer)
                     self.scheduler.step()
                 self.scaler.update()
-            else:
-                # WM-only / frozen-base training
-                pass
 
             if self.local_rank < 1:
                 pbar.set_postfix({'iter': f'{idx+1}/{interval}'})
@@ -1308,6 +1321,14 @@ class RLTrainer(BaseVLNCETrainer):
             self._load_gt_data()
             print(f"[oracle_ndtw] gt_data loaded: {len(self.gt_data)} episodes", flush=True)
 
+        # SH diagnostics: load gt_data whenever SH is present (regardless of rerank mode)
+        self.sh_diag = defaultdict(list)
+        if self.scoring_head is not None and not hasattr(self, 'gt_data'):
+            if not hasattr(self, 'split'):
+                self.split = self.config.TASK_CONFIG.DATASET.SPLIT
+            self._load_gt_data()
+            print(f"[SH diag] gt_data loaded: {len(self.gt_data)} episodes", flush=True)
+
         if self.config.EVAL.EPISODE_COUNT == -1:
             eps_to_eval = sum(self.envs.number_of_episodes)
         else:
@@ -1319,6 +1340,12 @@ class RLTrainer(BaseVLNCETrainer):
             self.rollout('eval')
 
         self.envs.close()
+
+        if self.sh_diag and self.local_rank < 1:
+            print("\n[SH Diagnostics]", flush=True)
+            for k, vs in self.sh_diag.items():
+                if vs:
+                    print(f"  {k}: {np.mean(vs):.4f} (n={len(vs)})", flush=True)
 
         if self.world_size > 1:
             distr.barrier()
@@ -1959,6 +1986,22 @@ class RLTrainer(BaseVLNCETrainer):
                 self._log_scoring_debug(stepk, nav_outs, scoring_out)
                 nav_logits = scoring_out['reranked_logits']
 
+            if (mode == 'eval'
+                    and self.scoring_head is not None
+                    and self.scoring_reranker is not None
+                    and hasattr(self, 'gt_data')):
+                step_diag = self.scoring_reranker.diagnose_sh(
+                    nav_outs=nav_outs,
+                    txt_masks=all_txt_masks,
+                    trainer=self,
+                    nav_inputs=nav_inputs,
+                    gmaps=self.gmaps,
+                    cur_pos=cur_pos,
+                    scoring_head=self.scoring_head,
+                )
+                for k, vs in step_diag.items():
+                    self.sh_diag[k].extend(vs)
+
             if mode in ['eval', 'infer']:
                 # instruction 블라인드 처리 → visual bias 추출
                 empty_masks = torch.zeros_like(txt_masks, dtype=torch.bool)
@@ -1995,13 +2038,13 @@ class RLTrainer(BaseVLNCETrainer):
                     if aux_out is None:
                         aux_out = {}
                     for k in (
-                        "sh_mse_loss",
-                        "sh_pred_ndtw_mean",
-                        "sh_pred_ndtw_std",
-                        "sh_real_ndtw_mean",
-                        "sh_real_ndtw_std",
-                        "sh_ndtw_corr_spearman",
-                        "num_scoring_pairs",
+                        "sh_kl_loss", "num_scoring_groups",
+                        "sh_spearman_train",
+                        "sh_pred_top1_oracle_delta",
+                        "sh_base_top1_oracle_delta",
+                        "sh_pred_std",
+                        "sh_oracle_delta_std",
+                        "sh_top1_acc",
                     ):
                         self.logs[k].append(aux_out.get(k, 0.0))
 
@@ -2013,7 +2056,7 @@ class RLTrainer(BaseVLNCETrainer):
                         sh_loss_t = aux_out.get("sh_loss_tensor")
                         if sh_loss_t is not None and isinstance(sh_loss_t, torch.Tensor):
                             loss = loss + score_alpha * sh_loss_t
-                            self.logs["joint_sh_loss"].append(float(sh_loss_t.detach()))
+                            self.logs["joint_sh_kl_loss"].append(float(sh_loss_t.detach()))
 
                         self._joint_train_iter += 1
 
